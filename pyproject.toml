@@ -1,0 +1,25 @@
+[project]
+name = "constraint-first-theory"
+version = "0.2.0"
+description = "Constraint-First Theory of Objects, Locality, and Persistence (v0.1 -> v0.2): formal proofs, pure-Python Stage I-V simulations (26/26 verified), and interactive visual labs."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "Alexdere" }
+]
+dependencies = []
+keywords = [
+  "physics",
+  "solitons",
+  "sine-gordon",
+  "cellular-automata",
+  "constraints",
+  "casimir",
+  "bound-states-in-continuum",
+  "emergence",
+]
+
+[project.urls]
+Repository = "https://github.com/Alexdere/constraint-first-theory"
+Issues = "https://github.com/Alexdere/constraint-first-theory/issues"

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0d1117;
+      --content: #0d1117;
+      --card: #161b22;
+      --card-border: #30363d;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --primary: #60a5fa;
+      --primary-foreground: #0d1117;
+      --secondary: #21262d;
+      --secondary-foreground: #e6edf3;
+      --success: #22c55e;
+      --warning: #eab308;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #ef4444;
+      --chart-5: #a855f7;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --success: #16a34a;
+      --warning: #ca8a04;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #dc2626;
+      --chart-5: #9333ea;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+    }
+    .cft-floating-nav {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .cft-floating-nav a,
+    .cft-floating-nav button {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .cft-floating-nav a:hover,
+    .cft-floating-nav button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-8 max-w-4xl mx-auto">
+  <div class="py-2 space-y-2 min-w-0">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex flex-wrap items-center gap-1" id="modeBtns">
+        <button data-mode="free" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">Unconstrained</button>
+        <button data-mode="kink" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">Kink (§5)</button>
+        <button data-mode="breather" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors">Breather (H2)</button>
+        <button data-mode="kbark" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">K–K̄ Force (H3)</button>
+      </div>
+      <div class="flex items-center gap-2 font-mono tabular-nums">
+        <button id="toggleRun" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Pause</button>
+        <button id="resetBtn" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Reset</button>
+        <span id="readout" class="text-[var(--muted-foreground)]">t=0.0 E=3.200</span>
+      </div>
+    </div>
+
+    <div class="w-full relative">
+      <canvas id="simCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:218px;"></canvas>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+      <span id="caption">Two free linear wave fields (m₁=1, m₂=√2) + circle constraint ψ₁²+ψ₂²=1 (RATTLE) → exact self-localizing breather in trivial vacuum.</span>
+      <span id="errReadout" class="font-mono tabular-nums">max|‖Ψ‖²−1|=0</span>
+    </div>
+  </div>
+
+  <script>
+    const Nx = 201, L = 16.0, dx = (2 * L) / (Nx - 1), dt = 0.025;
+    const m1 = 1.0, m2 = Math.SQRT2, m1sq = m1 * m1, m2sq = m2 * m2, mu = Math.sqrt(m2sq - m1sq);
+    const invDx2 = 1.0 / (dx * dx);
+
+    let p1 = new Float64Array(Nx), p2 = new Float64Array(Nx);
+    let v1 = new Float64Array(Nx), v2 = new Float64Array(Nx);
+    let f1 = new Float64Array(Nx), f2 = new Float64Array(Nx);
+    let eDen = new Float64Array(Nx);
+    let mode = 'breather', constrained = true, running = true, t = 0.0, E0 = 0.0;
+
+    const captions = {
+      free: 'Control (constraint OFF): free Gaussian wavepacket disperses rapidly across space.',
+      kink: 'Constraint ON (ψ₁²+ψ₂²=1): static non-oscillating kink holds exact rest mass M_K = 2μ = 2.00.',
+      breather: 'Constraint ON (ψ₁²+ψ₂²=1): oscillating breather stays locked in trivial vacuum (+1,0) — Hypothesis H2.',
+      kbark: 'Constraint ON (ψ₁²+ψ₂²=1): no force term in L_free, yet Lagrange multiplier λ pulls K+K̄ together — H3.'
+    };
+
+    function xAt(j) { return -L + j * dx; }
+
+    function initSim(newMode) {
+      mode = newMode;
+      t = 0.0;
+      constrained = (mode !== 'free');
+      for (let j = 0; j < Nx; j++) {
+        const x = xAt(j);
+        v1[j] = 0; v2[j] = 0;
+        if (mode === 'free') {
+          p1[j] = 1.0;
+          p2[j] = Math.exp(-0.5 * x * x);
+        } else if (mode === 'kink') {
+          const th = 2 * Math.atan(Math.exp(mu * x));
+          p1[j] = Math.cos(th); p2[j] = Math.sin(th);
+        } else if (mode === 'breather') {
+          const w = 0.6, eta = Math.sqrt(1 - w * w);
+          const th = 2 * Math.atan((eta / w) / Math.cosh(eta * mu * x));
+          p1[j] = Math.cos(th); p2[j] = Math.sin(th);
+        } else {
+          const R = 5.0;
+          const th = 2 * Math.atan(Math.exp(mu * (x + R / 2))) - 2 * Math.atan(Math.exp(mu * (x - R / 2)));
+          p1[j] = Math.cos(th); p2[j] = Math.sin(th);
+        }
+      }
+      computeEnergy();
+      E0 = totalEnergy;
+      document.getElementById('caption').textContent = captions[mode];
+      updateButtons();
+      draw();
+    }
+
+    function computeForces() {
+      for (let j = 0; j < Nx; j++) {
+        const jl = j === 0 ? 1 : j - 1;
+        const jr = j === Nx - 1 ? Nx - 2 : j + 1;
+        f1[j] = (p1[jl] - 2 * p1[j] + p1[jr]) * invDx2 - m1sq * p1[j];
+        f2[j] = (p2[jl] - 2 * p2[j] + p2[jr]) * invDx2 - m2sq * p2[j];
+      }
+    }
+
+    function step() {
+      computeForces();
+      if (!constrained) {
+        for (let j = 0; j < Nx; j++) {
+          v1[j] += 0.5 * dt * f1[j];
+          v2[j] += 0.5 * dt * f2[j];
+          p1[j] += dt * v1[j];
+          p2[j] += dt * v2[j];
+        }
+        computeForces();
+        for (let j = 0; j < Nx; j++) {
+          v1[j] += 0.5 * dt * f1[j];
+          v2[j] += 0.5 * dt * f2[j];
+        }
+      } else {
+        for (let j = 0; j < Nx; j++) {
+          const q1 = p1[j], q2 = p2[j];
+          const w1 = q1 + dt * (v1[j] + 0.5 * dt * f1[j]);
+          const w2 = q2 + dt * (v2[j] + 0.5 * dt * f2[j]);
+          const dot = w1 * q1 + w2 * q2;
+          const wsq = w1 * w1 + w2 * w2;
+          const disc = Math.max(0, dot * dot - (wsq - 1.0));
+          const alpha = -dot + Math.sqrt(disc);
+          const nq1 = w1 + alpha * q1, nq2 = w2 + alpha * q2;
+          v1[j] = (nq1 - q1) / dt;
+          v2[j] = (nq2 - q2) / dt;
+          p1[j] = nq1; p2[j] = nq2;
+        }
+        computeForces();
+        for (let j = 0; j < Nx; j++) {
+          const tv1 = v1[j] + 0.5 * dt * f1[j];
+          const tv2 = v2[j] + 0.5 * dt * f2[j];
+          const nq1 = p1[j], nq2 = p2[j];
+          const proj = tv1 * nq1 + tv2 * nq2;
+          v1[j] = tv1 - proj * nq1;
+          v2[j] = tv2 - proj * nq2;
+        }
+      }
+      t += dt;
+    }
+
+    let totalEnergy = 0, maxCErr = 0;
+    function computeEnergy() {
+      let sumE = 0, mErr = 0;
+      for (let j = 0; j < Nx; j++) {
+        const jl = j === 0 ? 0 : j - 1;
+        const jr = j === Nx - 1 ? Nx - 1 : j + 1;
+        const span = (jr - jl) * dx;
+        const d1 = (p1[jr] - p1[jl]) / span;
+        const d2 = (p2[jr] - p2[jl]) / span;
+        const e = 0.5 * (v1[j]*v1[j] + v2[j]*v2[j] + d1*d1 + d2*d2 + m1sq*p1[j]*p1[j] + m2sq*p2[j]*p2[j]) - 0.5 * m1sq;
+        eDen[j] = e;
+        sumE += e * dx * (j === 0 || j === Nx - 1 ? 0.5 : 1.0);
+        const ce = Math.abs(p1[j]*p1[j] + p2[j]*p2[j] - 1.0);
+        if (ce > mErr) mErr = ce;
+      }
+      totalEnergy = sumE;
+      maxCErr = mErr;
+    }
+
+    function themeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const get = (k, fb) => (cs.getPropertyValue(k) || '').trim() || fb;
+      return {
+        bg: get('--card', '#161b22'),
+        fg: get('--foreground', '#e6edf3'),
+        muted: get('--muted-foreground', '#8b949e'),
+        border: get('--card-border', '#30363d'),
+        c1: get('--chart-1', '#3b82f6'),
+        c2: get('--chart-2', '#10b981'),
+        c3: get('--chart-3', '#f59e0b'),
+        primary: get('--primary', '#60a5fa'),
+      };
+    }
+
+    function draw() {
+      const canvas = document.getElementById('simCanvas');
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 640, h = canvas.clientHeight || 218;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const col = themeColors();
+
+      ctx.fillStyle = col.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const insetR = w >= 420 ? Math.min(54, h * 0.27) : 0;
+      const padL = 30, padR = insetR ? insetR * 2 + 28 : 12, padT = 18, padB = 22;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const zeroY = padT + ph * 0.62;
+
+      // Grid
+      ctx.strokeStyle = col.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, zeroY); ctx.lineTo(padL + pw, zeroY);
+      ctx.moveTo(padL + pw / 2, padT); ctx.lineTo(padL + pw / 2, padT + ph);
+      ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = col.muted;
+      ctx.font = '12px ui-monospace, monospace';
+      ctx.fillText('−16', padL, h - 6);
+      ctx.fillText('x = 0', padL + pw / 2 - 16, h - 6);
+      ctx.fillText('+16', padL + pw - 24, h - 6);
+
+      // Energy density fill
+      const eScale = mode === 'breather' || mode === 'kbark' ? 2.6 : 1.6;
+      ctx.beginPath();
+      ctx.moveTo(padL, zeroY);
+      for (let j = 0; j < Nx; j++) {
+        const px = padL + (j / (Nx - 1)) * pw;
+        const val = Math.max(0, Math.min(eScale, eDen[j]));
+        const py = zeroY - (val / eScale) * (ph * 0.62);
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(padL + pw, zeroY);
+      ctx.closePath();
+      ctx.fillStyle = col.c3 + '33';
+      ctx.fill();
+      ctx.strokeStyle = col.c3;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let j = 0; j < Nx; j++) {
+        const px = padL + (j / (Nx - 1)) * pw;
+        const val = Math.max(0, Math.min(eScale, eDen[j]));
+        const py = zeroY - (val / eScale) * (ph * 0.62);
+        if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // psi_1 and psi_2 waves
+      const waveAmp = ph * 0.30;
+      const drawWave = (arr, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let j = 0; j < Nx; j++) {
+          const px = padL + (j / (Nx - 1)) * pw;
+          const py = zeroY - Math.max(-1.25, Math.min(1.25, arr[j])) * waveAmp;
+          if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      };
+      drawWave(p1, col.c1);
+      drawWave(p2, col.c2);
+
+      // Legend
+      ctx.font = '12px ui-monospace, monospace';
+      ctx.fillStyle = col.c1; ctx.fillText('ψ₁', padL + 4, padT + 2);
+      ctx.fillStyle = col.c2; ctx.fillText('ψ₂', padL + 28, padT + 2);
+      ctx.fillStyle = col.c3; ctx.fillText('E(x)', padL + 52, padT + 2);
+
+      // S^1 manifold inset
+      if (insetR > 0) {
+        const cx = w - insetR - 14, cy = h / 2 + 4;
+        ctx.strokeStyle = col.border;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(cx, cy, insetR, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = col.primary;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let j = 0; j < Nx; j += 2) {
+          const sx = cx + Math.max(-1.2, Math.min(1.2, p1[j])) * insetR;
+          const sy = cy - Math.max(-1.2, Math.min(1.2, p2[j])) * insetR;
+          if (j === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+        ctx.fillStyle = col.muted;
+        ctx.font = '12px ui-monospace, monospace';
+        ctx.fillText('S¹ map', cx - 22, cy - insetR - 8);
+      }
+
+      document.getElementById('readout').textContent = `t=${t.toFixed(1)}  E=${totalEnergy.toFixed(3)}`;
+      document.getElementById('errReadout').textContent = constrained
+        ? `max|‖Ψ‖²−1|=${maxCErr.toExponential(1)}`
+        : 'C_circle OFF';
+    }
+
+    function updateButtons() {
+      document.querySelectorAll('#modeBtns button').forEach(b => {
+        const active = b.dataset.mode === mode;
+        b.className = active
+          ? 'px-2 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors'
+          : 'px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors';
+      });
+    }
+
+    document.querySelectorAll('#modeBtns button').forEach(b => {
+      b.addEventListener('click', () => initSim(b.dataset.mode));
+    });
+    document.getElementById('toggleRun').addEventListener('click', (e) => {
+      running = !running;
+      e.target.textContent = running ? 'Pause' : 'Play';
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => initSim(mode));
+    window.addEventListener('themechange', draw);
+    window.addEventListener('resize', draw);
+
+    function loop() {
+      if (running) {
+        for (let k = 0; k < 4; k++) step();
+        computeEnergy();
+        draw();
+      }
+      requestAnimationFrame(loop);
+    }
+    initSim('breather');
+    requestAnimationFrame(loop);
+  </script>
+  <div class="cft-floating-nav">
+    <a href="./index.html" title="Back to Visual Labs Hub">← All Labs</a>
+    <button id="cftThemeToggle" type="button" aria-label="Toggle Light/Dark Theme">Light Mode</button>
+  </div>
+  <script>
+    (function() {
+      const btn = document.getElementById("cftThemeToggle");
+      if (!btn) return;
+      const saved = localStorage.getItem("cft-theme");
+      if (saved === "light") document.documentElement.classList.add("light");
+      function sync() {
+        btn.textContent = document.documentElement.classList.contains("light") ? "Dark Mode" : "Light Mode";
+      }
+      sync();
+      btn.addEventListener("click", function() {
+        document.documentElement.classList.toggle("light");
+        localStorage.setItem("cft-theme", document.documentElement.classList.contains("light") ? "light" : "dark");
+        sync();
+        window.dispatchEvent(new Event("themechange"));
+      });
+    })();
+  </script>
+</body>
+</html>

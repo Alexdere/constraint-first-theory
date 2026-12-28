@@ -1,0 +1,36 @@
+name: Verify Stage I-V Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check no hardcoded local paths remain
+        run: |
+          if grep -rn "/home/antigravity" simulations/ docs/ web/ README.md; then
+            echo "Found hardcoded /home/antigravity path!"
+            exit 1
+          fi
+          echo "Path portability check passed."
+
+      - name: Run full Stage I-V simulation & assertion suite (26 checks)
+        run: python3 simulations/run_all.py
+
+      - name: Verify web HTML pages are present
+        run: |
+          for f in index.html intuitive_constraint_guide.html intuitive_rope_demo.html constraint_first_visual_lab.html constraint_field_widget.html; do
+            test -s "web/$f" || { echo "Missing web/$f"; exit 1; }
+          done
+          echo "All 5 web pages verified."

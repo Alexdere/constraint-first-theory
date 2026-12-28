@@ -1,0 +1,3518 @@
+{
+  "metadata": {
+    "stage": "Stage I \u2014 Discrete Toy Universe",
+    "version": "0.2",
+    "ring_size_N": 8,
+    "omega_size": 256,
+    "num_classes": 36,
+    "burnside_check": 36,
+    "equivalence_relation": "x ~ y <=> exists r in {0..7}: y_i = x_{(i+r) mod 8}",
+    "indexing_convention": "MSB-first bit ordering matching f'{x:08b}'",
+    "hamming_perturbation_distance": 1,
+    "hamming_return_horizon_steps": 8,
+    "robustness_return_threshold": 0.5,
+    "census_k_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "num_primitive_restrictions": 14,
+    "total_combinations_per_rule": 3472,
+    "rules_tested": [
+      232,
+      184,
+      54,
+      30
+    ]
+  },
+  "equivalence_classes": [
+    {
+      "class_index": 0,
+      "canonical_int": 0,
+      "canonical_bin": "00000000",
+      "size": 1,
+      "ones_count": 0
+    },
+    {
+      "class_index": 1,
+      "canonical_int": 1,
+      "canonical_bin": "00000001",
+      "size": 8,
+      "ones_count": 1
+    },
+    {
+      "class_index": 2,
+      "canonical_int": 3,
+      "canonical_bin": "00000011",
+      "size": 8,
+      "ones_count": 2
+    },
+    {
+      "class_index": 3,
+      "canonical_int": 5,
+      "canonical_bin": "00000101",
+      "size": 8,
+      "ones_count": 2
+    },
+    {
+      "class_index": 4,
+      "canonical_int": 7,
+      "canonical_bin": "00000111",
+      "size": 8,
+      "ones_count": 3
+    },
+    {
+      "class_index": 5,
+      "canonical_int": 9,
+      "canonical_bin": "00001001",
+      "size": 8,
+      "ones_count": 2
+    },
+    {
+      "class_index": 6,
+      "canonical_int": 11,
+      "canonical_bin": "00001011",
+      "size": 8,
+      "ones_count": 3
+    },
+    {
+      "class_index": 7,
+      "canonical_int": 13,
+      "canonical_bin": "00001101",
+      "size": 8,
+      "ones_count": 3
+    },
+    {
+      "class_index": 8,
+      "canonical_int": 15,
+      "canonical_bin": "00001111",
+      "size": 8,
+      "ones_count": 4
+    },
+    {
+      "class_index": 9,
+      "canonical_int": 17,
+      "canonical_bin": "00010001",
+      "size": 4,
+      "ones_count": 2
+    },
+    {
+      "class_index": 10,
+      "canonical_int": 19,
+      "canonical_bin": "00010011",
+      "size": 8,
+      "ones_count": 3
+    },
+    {
+      "class_index": 11,
+      "canonical_int": 21,
+      "canonical_bin": "00010101",
+      "size": 8,
+      "ones_count": 3
+    },
+    {
+      "class_index": 12,
+      "canonical_int": 23,
+      "canonical_bin": "00010111",
+      "size": 8,
+      "ones_count": 4
+    },
+    {
+      "class_index": 13,
+      "canonical_int": 25,
+      "canonical_bin": "00011001",
+      "size": 8,
+      "ones_count": 3
+    },
+    {
+      "class_index": 14,
+      "canonical_int": 27,
+      "canonical_bin": "00011011",
+      "size": 8,
+      "ones_count": 4
+    },
+    {
+      "class_index": 15,
+      "canonical_int": 29,
+      "canonical_bin": "00011101",
+      "size": 8,
+      "ones_count": 4
+    },
+    {
+      "class_index": 16,
+      "canonical_int": 31,
+      "canonical_bin": "00011111",
+      "size": 8,
+      "ones_count": 5
+    },
+    {
+      "class_index": 17,
+      "canonical_int": 37,
+      "canonical_bin": "00100101",
+      "size": 8,
+      "ones_count": 3
+    },
+    {
+      "class_index": 18,
+      "canonical_int": 39,
+      "canonical_bin": "00100111",
+      "size": 8,
+      "ones_count": 4
+    },
+    {
+      "class_index": 19,
+      "canonical_int": 43,
+      "canonical_bin": "00101011",
+      "size": 8,
+      "ones_count": 4
+    },
+    {
+      "class_index": 20,
+      "canonical_int": 45,
+      "canonical_bin": "00101101",
+      "size": 8,
+      "ones_count": 4
+    },
+    {
+      "class_index": 21,
+      "canonical_int": 47,
+      "canonical_bin": "00101111",
+      "size": 8,
+      "ones_count": 5
+    },
+    {
+      "class_index": 22,
+      "canonical_int": 51,
+      "canonical_bin": "00110011",
+      "size": 4,
+      "ones_count": 4
+    },
+    {
+      "class_index": 23,
+      "canonical_int": 53,
+      "canonical_bin": "00110101",
+      "size": 8,
+      "ones_count": 4
+    },
+    {
+      "class_index": 24,
+      "canonical_int": 55,
+      "canonical_bin": "00110111",
+      "size": 8,
+      "ones_count": 5
+    },
+    {
+      "class_index": 25,
+      "canonical_int": 59,
+      "canonical_bin": "00111011",
+      "size": 8,
+      "ones_count": 5
+    },
+    {
+      "class_index": 26,
+      "canonical_int": 61,
+      "canonical_bin": "00111101",
+      "size": 8,
+      "ones_count": 5
+    },
+    {
+      "class_index": 27,
+      "canonical_int": 63,
+      "canonical_bin": "00111111",
+      "size": 8,
+      "ones_count": 6
+    },
+    {
+      "class_index": 28,
+      "canonical_int": 85,
+      "canonical_bin": "01010101",
+      "size": 2,
+      "ones_count": 4
+    },
+    {
+      "class_index": 29,
+      "canonical_int": 87,
+      "canonical_bin": "01010111",
+      "size": 8,
+      "ones_count": 5
+    },
+    {
+      "class_index": 30,
+      "canonical_int": 91,
+      "canonical_bin": "01011011",
+      "size": 8,
+      "ones_count": 5
+    },
+    {
+      "class_index": 31,
+      "canonical_int": 95,
+      "canonical_bin": "01011111",
+      "size": 8,
+      "ones_count": 6
+    },
+    {
+      "class_index": 32,
+      "canonical_int": 111,
+      "canonical_bin": "01101111",
+      "size": 8,
+      "ones_count": 6
+    },
+    {
+      "class_index": 33,
+      "canonical_int": 119,
+      "canonical_bin": "01110111",
+      "size": 4,
+      "ones_count": 6
+    },
+    {
+      "class_index": 34,
+      "canonical_int": 127,
+      "canonical_bin": "01111111",
+      "size": 8,
+      "ones_count": 7
+    },
+    {
+      "class_index": 35,
+      "canonical_int": 255,
+      "canonical_bin": "11111111",
+      "size": 1,
+      "ones_count": 8
+    }
+  ],
+  "ca_rules": {
+    "rule_232": {
+      "rule": 232,
+      "rule_binary": "11101000",
+      "name": "Rule 232",
+      "regime": "Local Majority Vote",
+      "description": "Coarsens into non-oscillating contiguous domain fixed points (plus the period-2 checkerboard 01010101).",
+      "equivariance_verified": true,
+      "num_fixed_point_classes": 8,
+      "num_translating_class_fixed": 1,
+      "num_class_attractors": 9,
+      "class_attractors": [
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000000"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000011"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00001111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00011111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00110011"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00111111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 2,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "01010101"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "11111111"
+          ]
+        }
+      ]
+    },
+    "rule_184": {
+      "rule": 184,
+      "rule_binary": "10111000",
+      "name": "Rule 184",
+      "regime": "Particle-Conserving Ballistic Flow",
+      "description": "Conserves particle count N_1; jam-free states translate ballistically so [\u03a6_1(x)] = [x] while microscopic states cycle.",
+      "equivariance_verified": true,
+      "num_fixed_point_classes": 2,
+      "num_translating_class_fixed": 13,
+      "num_class_attractors": 15,
+      "class_attractors": [
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000000"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00000001"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00000101"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00001001"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 4,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00010001"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00010101"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00100101"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 2,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "01010101"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "01010111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "01011011"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "01011111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "01101111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 4,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "01110111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "01111111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "11111111"
+          ]
+        }
+      ]
+    },
+    "rule_54": {
+      "rule": 54,
+      "rule_binary": "00110110",
+      "name": "Rule 54",
+      "regime": "Localized Oscillatory / Glider Structures",
+      "description": "Complex Class-IV-like rule exhibiting localized breathers, translating gliders, and multi-class oscillatory attractors.",
+      "equivariance_verified": true,
+      "num_fixed_point_classes": 1,
+      "num_translating_class_fixed": 3,
+      "num_class_attractors": 7,
+      "class_attractors": [
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000000"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00010111"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00011101"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 2,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": true,
+          "class_cycle_bin": [
+            "00110011"
+          ]
+        },
+        {
+          "class_period": 2,
+          "micro_period": 4,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000101",
+            "00011111"
+          ]
+        },
+        {
+          "class_period": 2,
+          "micro_period": 4,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00010001",
+            "01110111"
+          ]
+        },
+        {
+          "class_period": 3,
+          "micro_period": 6,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000011",
+            "00001001",
+            "00111111"
+          ]
+        }
+      ]
+    },
+    "rule_30": {
+      "rule": 30,
+      "rule_binary": "00011110",
+      "name": "Rule 30",
+      "regime": "Chaotic Control",
+      "description": "Aperiodic/chaotic mixing on large rings; on N=8 admits two fragile fixed points and multi-class cycles.",
+      "equivariance_verified": true,
+      "num_fixed_point_classes": 2,
+      "num_translating_class_fixed": 0,
+      "num_class_attractors": 4,
+      "class_attractors": [
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000000"
+          ]
+        },
+        {
+          "class_period": 1,
+          "micro_period": 1,
+          "is_fixed_point": true,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "01010101"
+          ]
+        },
+        {
+          "class_period": 2,
+          "micro_period": 8,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00010001",
+            "01110111"
+          ]
+        },
+        {
+          "class_period": 5,
+          "micro_period": 40,
+          "is_fixed_point": false,
+          "is_translating_class_fixed": false,
+          "class_cycle_bin": [
+            "00000111",
+            "00011001",
+            "01101111",
+            "00001001",
+            "00111111"
+          ]
+        }
+      ]
+    }
+  },
+  "funnels": {
+    "rule_232": {
+      "funnel_name": "Rule 232 \u2014 Majority-Vote Domain Selection Funnel",
+      "rule": 232,
+      "rule_name": "Rule 232",
+      "baseline_A0": {
+        "step": 0,
+        "label": "\u03a9",
+        "restriction_added": null,
+        "restriction_description": "Unconstrained possibility space \u03a9 = {0,1}^8.",
+        "cumulative_restrictions": [],
+        "compatible": true,
+        "state_count": 256,
+        "normalized_spread_W": 1.0,
+        "class_count": 36,
+        "class_representatives_bin": [
+          "00000000",
+          "00000001",
+          "00000011",
+          "00000101",
+          "00000111",
+          "00001001",
+          "00001011",
+          "00001101",
+          "00001111",
+          "00010001",
+          "00010011",
+          "00010101",
+          "00010111",
+          "00011001",
+          "00011011",
+          "00011101",
+          "00011111",
+          "00100101",
+          "00100111",
+          "00101011",
+          "00101101",
+          "00101111",
+          "00110011",
+          "00110101",
+          "00110111",
+          "00111011",
+          "00111101",
+          "00111111",
+          "01010101",
+          "01010111",
+          "01011011",
+          "01011111",
+          "01101111",
+          "01110111",
+          "01111111",
+          "11111111"
+        ],
+        "single_identity": false,
+        "forward_invariant": true,
+        "exact_attractor": false,
+        "all_fixed_points": false,
+        "oscillating_or_translating": true,
+        "pointwise_class_fixed": false,
+        "translating_class_fixed": false,
+        "class_set_preserved": false,
+        "non_trivial_invariant": true,
+        "hamming1_boundary_size": 0,
+        "hamming1_return_count": 0,
+        "hamming1_return_fraction": 1.0,
+        "perturbation_robust": true,
+        "non_trivial_robust": true,
+        "dynamics_label": "invariant_recurrent_or_mixed"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "label": "A_1",
+          "restriction_added": "density_2_to_6",
+          "restriction_description": "2 \u2264 N_1 \u2264 6 (exclude vacuum, full ring, and single-bit states).",
+          "cumulative_restrictions": [
+            "density_2_to_6"
+          ],
+          "note": "Compatible but non-invariant; 1-bit flips push boundary states outside [2, 6].",
+          "return_time_histogram": {},
+          "compatible": true,
+          "state_count": 238,
+          "normalized_spread_W": 0.9296875,
+          "class_count": 32,
+          "class_representatives_bin": [
+            "00000011",
+            "00000101",
+            "00000111",
+            "00001001",
+            "00001011",
+            "00001101",
+            "00001111",
+            "00010001",
+            "00010011",
+            "00010101",
+            "00010111",
+            "00011001",
+            "00011011",
+            "00011101",
+            "00011111",
+            "00100101",
+            "00100111",
+            "00101011",
+            "00101101",
+            "00101111",
+            "00110011",
+            "00110101",
+            "00110111",
+            "00111011",
+            "00111101",
+            "00111111",
+            "01010101",
+            "01010111",
+            "01011011",
+            "01011111",
+            "01101111",
+            "01110111"
+          ],
+          "single_identity": false,
+          "forward_invariant": false,
+          "exact_attractor": false,
+          "all_fixed_points": false,
+          "oscillating_or_translating": false,
+          "pointwise_class_fixed": false,
+          "translating_class_fixed": false,
+          "class_set_preserved": false,
+          "non_trivial_invariant": false,
+          "hamming1_boundary_size": 16,
+          "hamming1_return_count": 0,
+          "hamming1_return_fraction": 0.0,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "non_invariant"
+        },
+        {
+          "step": 2,
+          "label": "A_2",
+          "restriction_added": "no_010",
+          "restriction_description": "Forbid cyclic 3-bit motif 010 (no isolated 1s).",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_010"
+          ],
+          "note": "Still transient (e.g., isolated 0s vanish next step), yet attractor return jumps to 64.7%.",
+          "return_time_histogram": {
+            "t=1": 72,
+            "t=2": 16
+          },
+          "compatible": true,
+          "state_count": 80,
+          "normalized_spread_W": 0.3125,
+          "class_count": 11,
+          "class_representatives_bin": [
+            "00000011",
+            "00000111",
+            "00001111",
+            "00011011",
+            "00011111",
+            "00110011",
+            "00110111",
+            "00111011",
+            "00111111",
+            "01101111",
+            "01110111"
+          ],
+          "single_identity": false,
+          "forward_invariant": false,
+          "exact_attractor": false,
+          "all_fixed_points": false,
+          "oscillating_or_translating": false,
+          "pointwise_class_fixed": false,
+          "translating_class_fixed": false,
+          "class_set_preserved": false,
+          "non_trivial_invariant": false,
+          "hamming1_boundary_size": 136,
+          "hamming1_return_count": 88,
+          "hamming1_return_fraction": 0.6470588235294118,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "non_invariant"
+        },
+        {
+          "step": 3,
+          "label": "A_3",
+          "restriction_added": "no_101",
+          "restriction_description": "Forbid cyclic 3-bit motif 101 (no isolated 0s).",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_010",
+            "no_101"
+          ],
+          "note": "Robust invariant sweet spot: 6 fixed-point domain classes with 75.0% 1-bit self-healing.",
+          "return_time_histogram": {
+            "t=1": 96
+          },
+          "compatible": true,
+          "state_count": 44,
+          "normalized_spread_W": 0.171875,
+          "class_count": 6,
+          "class_representatives_bin": [
+            "00000011",
+            "00000111",
+            "00001111",
+            "00011111",
+            "00110011",
+            "00111111"
+          ],
+          "single_identity": false,
+          "forward_invariant": true,
+          "exact_attractor": true,
+          "all_fixed_points": true,
+          "oscillating_or_translating": false,
+          "pointwise_class_fixed": true,
+          "translating_class_fixed": false,
+          "class_set_preserved": true,
+          "non_trivial_invariant": true,
+          "hamming1_boundary_size": 128,
+          "hamming1_return_count": 96,
+          "hamming1_return_fraction": 0.75,
+          "perturbation_robust": true,
+          "non_trivial_robust": true,
+          "dynamics_label": "invariant_fixed_point"
+        },
+        {
+          "step": 4,
+          "label": "A_4",
+          "restriction_added": "density_eq_4",
+          "restriction_description": "Exact half-filling N_1 = 4.",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_010",
+            "no_101",
+            "density_eq_4"
+          ],
+          "note": "Still invariant fixed points ({00001111, 00110011}), but exact density destroys healing (0.0%).",
+          "return_time_histogram": {},
+          "compatible": true,
+          "state_count": 12,
+          "normalized_spread_W": 0.046875,
+          "class_count": 2,
+          "class_representatives_bin": [
+            "00001111",
+            "00110011"
+          ],
+          "single_identity": false,
+          "forward_invariant": true,
+          "exact_attractor": true,
+          "all_fixed_points": true,
+          "oscillating_or_translating": false,
+          "pointwise_class_fixed": true,
+          "translating_class_fixed": false,
+          "class_set_preserved": true,
+          "non_trivial_invariant": true,
+          "hamming1_boundary_size": 80,
+          "hamming1_return_count": 0,
+          "hamming1_return_fraction": 0.0,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "invariant_fixed_point"
+        },
+        {
+          "step": 5,
+          "label": "A_5",
+          "restriction_added": "max_2_walls",
+          "restriction_description": "At most 2 cyclic domain walls (single contiguous block).",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_010",
+            "no_101",
+            "density_eq_4",
+            "max_2_walls"
+          ],
+          "note": "Single-identity non-oscillating fixed-point object [00001111] (8 microscopic states, 1 class).",
+          "return_time_histogram": {},
+          "compatible": true,
+          "state_count": 8,
+          "normalized_spread_W": 0.03125,
+          "class_count": 1,
+          "class_representatives_bin": [
+            "00001111"
+          ],
+          "single_identity": true,
+          "forward_invariant": true,
+          "exact_attractor": true,
+          "all_fixed_points": true,
+          "oscillating_or_translating": false,
+          "pointwise_class_fixed": true,
+          "translating_class_fixed": false,
+          "class_set_preserved": true,
+          "non_trivial_invariant": true,
+          "hamming1_boundary_size": 48,
+          "hamming1_return_count": 0,
+          "hamming1_return_fraction": 0.0,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "invariant_fixed_point"
+        },
+        {
+          "step": 6,
+          "label": "A_6",
+          "restriction_added": "max_run_le_3",
+          "restriction_description": "Every contiguous run of 0s or 1s has length \u2264 3.",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_010",
+            "no_101",
+            "density_eq_4",
+            "max_2_walls",
+            "max_run_le_3"
+          ],
+          "note": "\u00a714 over-selection / empty collapse: N_1 = 4 with \u2264 2 walls forces run length 4, yielding \u2205.",
+          "return_time_histogram": {},
+          "compatible": false,
+          "state_count": 0,
+          "normalized_spread_W": 0.0,
+          "class_count": 0,
+          "class_representatives_bin": [],
+          "single_identity": false,
+          "forward_invariant": false,
+          "exact_attractor": false,
+          "all_fixed_points": false,
+          "oscillating_or_translating": false,
+          "pointwise_class_fixed": false,
+          "translating_class_fixed": false,
+          "class_set_preserved": false,
+          "non_trivial_invariant": false,
+          "hamming1_boundary_size": 0,
+          "hamming1_return_count": 0,
+          "hamming1_return_fraction": null,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "empty"
+        }
+      ]
+    },
+    "rule_184": {
+      "funnel_name": "Rule 184 \u2014 Ballistic Flow Jam-Elimination Funnel",
+      "rule": 184,
+      "rule_name": "Rule 184",
+      "baseline_A0": {
+        "step": 0,
+        "label": "\u03a9",
+        "restriction_added": null,
+        "restriction_description": "Unconstrained possibility space \u03a9 = {0,1}^8.",
+        "cumulative_restrictions": [],
+        "compatible": true,
+        "state_count": 256,
+        "normalized_spread_W": 1.0,
+        "class_count": 36,
+        "class_representatives_bin": [
+          "00000000",
+          "00000001",
+          "00000011",
+          "00000101",
+          "00000111",
+          "00001001",
+          "00001011",
+          "00001101",
+          "00001111",
+          "00010001",
+          "00010011",
+          "00010101",
+          "00010111",
+          "00011001",
+          "00011011",
+          "00011101",
+          "00011111",
+          "00100101",
+          "00100111",
+          "00101011",
+          "00101101",
+          "00101111",
+          "00110011",
+          "00110101",
+          "00110111",
+          "00111011",
+          "00111101",
+          "00111111",
+          "01010101",
+          "01010111",
+          "01011011",
+          "01011111",
+          "01101111",
+          "01110111",
+          "01111111",
+          "11111111"
+        ],
+        "single_identity": false,
+        "forward_invariant": true,
+        "exact_attractor": false,
+        "all_fixed_points": false,
+        "oscillating_or_translating": true,
+        "pointwise_class_fixed": false,
+        "translating_class_fixed": false,
+        "class_set_preserved": false,
+        "non_trivial_invariant": true,
+        "hamming1_boundary_size": 0,
+        "hamming1_return_count": 0,
+        "hamming1_return_fraction": 1.0,
+        "perturbation_robust": true,
+        "non_trivial_robust": true,
+        "dynamics_label": "invariant_recurrent_or_mixed"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "label": "A_1",
+          "restriction_added": "density_2_to_6",
+          "restriction_description": "2 \u2264 N_1 \u2264 6 (exclude trivial vacuum/full and single-defect rings).",
+          "cumulative_restrictions": [
+            "density_2_to_6"
+          ],
+          "note": "Invariant because Rule 184 conserves N_1, yet mixes jammed and free-flow states; 0% flip return.",
+          "return_time_histogram": {},
+          "compatible": true,
+          "state_count": 238,
+          "normalized_spread_W": 0.9296875,
+          "class_count": 32,
+          "class_representatives_bin": [
+            "00000011",
+            "00000101",
+            "00000111",
+            "00001001",
+            "00001011",
+            "00001101",
+            "00001111",
+            "00010001",
+            "00010011",
+            "00010101",
+            "00010111",
+            "00011001",
+            "00011011",
+            "00011101",
+            "00011111",
+            "00100101",
+            "00100111",
+            "00101011",
+            "00101101",
+            "00101111",
+            "00110011",
+            "00110101",
+            "00110111",
+            "00111011",
+            "00111101",
+            "00111111",
+            "01010101",
+            "01010111",
+            "01011011",
+            "01011111",
+            "01101111",
+            "01110111"
+          ],
+          "single_identity": false,
+          "forward_invariant": true,
+          "exact_attractor": false,
+          "all_fixed_points": false,
+          "oscillating_or_translating": true,
+          "pointwise_class_fixed": false,
+          "translating_class_fixed": false,
+          "class_set_preserved": false,
+          "non_trivial_invariant": true,
+          "hamming1_boundary_size": 16,
+          "hamming1_return_count": 0,
+          "hamming1_return_fraction": 0.0,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "invariant_recurrent_or_mixed"
+        },
+        {
+          "step": 2,
+          "label": "A_2",
+          "restriction_added": "no_111",
+          "restriction_description": "Forbid cyclic 3-bit motif 111 (cap consecutive traffic jams at 2).",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_111"
+          ],
+          "note": "Still invariant and mixed, now allowing partial jam-dissolving recovery (42.9%).",
+          "return_time_histogram": {
+            "t=1": 32,
+            "t=2": 16
+          },
+          "compatible": true,
+          "state_count": 122,
+          "normalized_spread_W": 0.4765625,
+          "class_count": 17,
+          "class_representatives_bin": [
+            "00000011",
+            "00000101",
+            "00001001",
+            "00001011",
+            "00001101",
+            "00010001",
+            "00010011",
+            "00010101",
+            "00011001",
+            "00011011",
+            "00100101",
+            "00101011",
+            "00101101",
+            "00110011",
+            "00110101",
+            "01010101",
+            "01011011"
+          ],
+          "single_identity": false,
+          "forward_invariant": true,
+          "exact_attractor": false,
+          "all_fixed_points": false,
+          "oscillating_or_translating": true,
+          "pointwise_class_fixed": false,
+          "translating_class_fixed": false,
+          "class_set_preserved": false,
+          "non_trivial_invariant": true,
+          "hamming1_boundary_size": 112,
+          "hamming1_return_count": 48,
+          "hamming1_return_fraction": 0.42857142857142855,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "invariant_recurrent_or_mixed"
+        },
+        {
+          "step": 3,
+          "label": "A_3",
+          "restriction_added": "no_110",
+          "restriction_description": "Forbid cyclic 3-bit motif 110 (ban all 2..7-particle jams).",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_111",
+            "no_110"
+          ],
+          "note": "Robust ballistic sweet spot: 6 free-flow translating classes ([\u03a6_1(x)] = [x]) with 84.6% flip return!",
+          "return_time_histogram": {
+            "t=2": 32,
+            "t=1": 32,
+            "t=3": 24
+          },
+          "compatible": true,
+          "state_count": 38,
+          "normalized_spread_W": 0.1484375,
+          "class_count": 6,
+          "class_representatives_bin": [
+            "00000101",
+            "00001001",
+            "00010001",
+            "00010101",
+            "00100101",
+            "01010101"
+          ],
+          "single_identity": false,
+          "forward_invariant": true,
+          "exact_attractor": true,
+          "all_fixed_points": false,
+          "oscillating_or_translating": true,
+          "pointwise_class_fixed": true,
+          "translating_class_fixed": true,
+          "class_set_preserved": true,
+          "non_trivial_invariant": true,
+          "hamming1_boundary_size": 104,
+          "hamming1_return_count": 88,
+          "hamming1_return_fraction": 0.8461538461538461,
+          "perturbation_robust": true,
+          "non_trivial_robust": true,
+          "dynamics_label": "invariant_translating_class_fixed"
+        },
+        {
+          "step": 4,
+          "label": "A_4",
+          "restriction_added": "spacing_1s_ge_2",
+          "restriction_description": "Isolated-1 spacing \u2265 2 (forbid 11 and 101).",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_111",
+            "no_110",
+            "spacing_1s_ge_2"
+          ],
+          "note": "Narrowed to 2 translating classes ({00001001, 00010001}); spacing rule blocks 1-bit recovery (0.0%).",
+          "return_time_histogram": {},
+          "compatible": true,
+          "state_count": 12,
+          "normalized_spread_W": 0.046875,
+          "class_count": 2,
+          "class_representatives_bin": [
+            "00001001",
+            "00010001"
+          ],
+          "single_identity": false,
+          "forward_invariant": true,
+          "exact_attractor": true,
+          "all_fixed_points": false,
+          "oscillating_or_translating": true,
+          "pointwise_class_fixed": true,
+          "translating_class_fixed": true,
+          "class_set_preserved": true,
+          "non_trivial_invariant": true,
+          "hamming1_boundary_size": 56,
+          "hamming1_return_count": 0,
+          "hamming1_return_fraction": 0.0,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "invariant_translating_class_fixed"
+        },
+        {
+          "step": 5,
+          "label": "A_5",
+          "restriction_added": "max_run_le_3",
+          "restriction_description": "Every contiguous run of 0s or 1s has length \u2264 3.",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_111",
+            "no_110",
+            "spacing_1s_ge_2",
+            "max_run_le_3"
+          ],
+          "note": "Single-identity translating object [00010001] (4 states, micro period 4, class period 1).",
+          "return_time_histogram": {},
+          "compatible": true,
+          "state_count": 4,
+          "normalized_spread_W": 0.015625,
+          "class_count": 1,
+          "class_representatives_bin": [
+            "00010001"
+          ],
+          "single_identity": true,
+          "forward_invariant": true,
+          "exact_attractor": true,
+          "all_fixed_points": false,
+          "oscillating_or_translating": true,
+          "pointwise_class_fixed": true,
+          "translating_class_fixed": true,
+          "class_set_preserved": true,
+          "non_trivial_invariant": true,
+          "hamming1_boundary_size": 32,
+          "hamming1_return_count": 0,
+          "hamming1_return_fraction": 0.0,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "invariant_translating_class_fixed"
+        },
+        {
+          "step": 6,
+          "label": "A_6",
+          "restriction_added": "no_000",
+          "restriction_description": "Forbid cyclic 3-bit motif 000 (max 0-run \u2264 2).",
+          "cumulative_restrictions": [
+            "density_2_to_6",
+            "no_111",
+            "no_110",
+            "spacing_1s_ge_2",
+            "max_run_le_3",
+            "no_000"
+          ],
+          "note": "\u00a714 over-selection / empty collapse: spacing \u2265 2 with N_1 = 2 forces a 0-run of length 3, yielding \u2205.",
+          "return_time_histogram": {},
+          "compatible": false,
+          "state_count": 0,
+          "normalized_spread_W": 0.0,
+          "class_count": 0,
+          "class_representatives_bin": [],
+          "single_identity": false,
+          "forward_invariant": false,
+          "exact_attractor": false,
+          "all_fixed_points": false,
+          "oscillating_or_translating": false,
+          "pointwise_class_fixed": false,
+          "translating_class_fixed": false,
+          "class_set_preserved": false,
+          "non_trivial_invariant": false,
+          "hamming1_boundary_size": 0,
+          "hamming1_return_count": 0,
+          "hamming1_return_fraction": null,
+          "perturbation_robust": false,
+          "non_trivial_robust": false,
+          "dynamics_label": "empty"
+        }
+      ]
+    }
+  },
+  "primitive_restrictions": [
+    {
+      "index": 0,
+      "id": "no_111",
+      "category": "motif_3bit",
+      "description": "Forbid cyclic 3-bit motif 111 (max 1-run \u2264 2).",
+      "state_count": 131,
+      "class_count": 19,
+      "normalized_spread_W": 0.51171875,
+      "translation_invariant": true
+    },
+    {
+      "index": 1,
+      "id": "no_000",
+      "category": "motif_3bit",
+      "description": "Forbid cyclic 3-bit motif 000 (max 0-run \u2264 2).",
+      "state_count": 131,
+      "class_count": 19,
+      "normalized_spread_W": 0.51171875,
+      "translation_invariant": true
+    },
+    {
+      "index": 2,
+      "id": "no_110",
+      "category": "motif_3bit",
+      "description": "Forbid cyclic 3-bit motif 110 (ring-equivalent to forbidding 011; bans 1-blocks of length 2..7).",
+      "state_count": 48,
+      "class_count": 9,
+      "normalized_spread_W": 0.1875,
+      "translation_invariant": true
+    },
+    {
+      "index": 3,
+      "id": "no_100",
+      "category": "motif_3bit",
+      "description": "Forbid cyclic 3-bit motif 100 (ring-equivalent to forbidding 001; bans 0-blocks of length 2..7).",
+      "state_count": 48,
+      "class_count": 9,
+      "normalized_spread_W": 0.1875,
+      "translation_invariant": true
+    },
+    {
+      "index": 4,
+      "id": "no_101",
+      "category": "motif_3bit",
+      "description": "Forbid cyclic 3-bit motif 101 (no isolated 0s).",
+      "state_count": 90,
+      "class_count": 14,
+      "normalized_spread_W": 0.3515625,
+      "translation_invariant": true
+    },
+    {
+      "index": 5,
+      "id": "no_010",
+      "category": "motif_3bit",
+      "description": "Forbid cyclic 3-bit motif 010 (no isolated 1s).",
+      "state_count": 90,
+      "class_count": 14,
+      "normalized_spread_W": 0.3515625,
+      "translation_invariant": true
+    },
+    {
+      "index": 6,
+      "id": "density_le_4",
+      "category": "density",
+      "description": "Particle count N_1 \u2264 4 (at most half-filled ring).",
+      "state_count": 163,
+      "class_count": 23,
+      "normalized_spread_W": 0.63671875,
+      "translation_invariant": true
+    },
+    {
+      "index": 7,
+      "id": "density_2_to_6",
+      "category": "density",
+      "description": "Particle count 2 \u2264 N_1 \u2264 6 (excludes empty, 1-particle, 7-particle, and full rings).",
+      "state_count": 238,
+      "class_count": 32,
+      "normalized_spread_W": 0.9296875,
+      "translation_invariant": true
+    },
+    {
+      "index": 8,
+      "id": "even_parity",
+      "category": "parity",
+      "description": "Even total particle count (N_1 mod 2 = 0).",
+      "state_count": 128,
+      "class_count": 20,
+      "normalized_spread_W": 0.5,
+      "translation_invariant": true
+    },
+    {
+      "index": 9,
+      "id": "spacing_1s_ge_2",
+      "category": "spacing",
+      "description": "Isolated-1 spacing \u2265 2 (forbids cyclic motifs 11 and 101).",
+      "state_count": 21,
+      "class_count": 4,
+      "normalized_spread_W": 0.08203125,
+      "translation_invariant": true
+    },
+    {
+      "index": 10,
+      "id": "max_run_le_3",
+      "category": "run_length",
+      "description": "Every contiguous cyclic run of 0s or 1s has length \u2264 3.",
+      "state_count": 134,
+      "class_count": 19,
+      "normalized_spread_W": 0.5234375,
+      "translation_invariant": true
+    },
+    {
+      "index": 11,
+      "id": "no_1010",
+      "category": "alternating_avoidance",
+      "description": "Forbid alternating 4-bit cyclic motif 1010.",
+      "state_count": 158,
+      "class_count": 23,
+      "normalized_spread_W": 0.6171875,
+      "translation_invariant": true
+    },
+    {
+      "index": 12,
+      "id": "no_1100",
+      "category": "motif_4bit",
+      "description": "Forbid symmetric domain-wall 4-bit cyclic motif 1100.",
+      "state_count": 132,
+      "class_count": 20,
+      "normalized_spread_W": 0.515625,
+      "translation_invariant": true
+    },
+    {
+      "index": 13,
+      "id": "max_2_walls",
+      "category": "domain_structure",
+      "description": "At most 2 cyclic domain walls (single contiguous block or homogeneous).",
+      "state_count": 58,
+      "class_count": 9,
+      "normalized_spread_W": 0.2265625,
+      "translation_invariant": true
+    }
+  ],
+  "census_compatibility_and_identity": {
+    "k=1": {
+      "k": 1,
+      "total_combinations": 14,
+      "compatible_count": 14,
+      "empty_count": 0,
+      "compatible_frac_of_total": 1.0,
+      "empty_frac_of_total": 0.0,
+      "single_identity_count": 0,
+      "single_identity_frac_of_total": 0.0,
+      "single_identity_frac_of_compatible": 0.0
+    },
+    "k=2": {
+      "k": 2,
+      "total_combinations": 91,
+      "compatible_count": 89,
+      "empty_count": 2,
+      "compatible_frac_of_total": 0.978021978021978,
+      "empty_frac_of_total": 0.02197802197802198,
+      "single_identity_count": 3,
+      "single_identity_frac_of_total": 0.03296703296703297,
+      "single_identity_frac_of_compatible": 0.033707865168539325
+    },
+    "k=3": {
+      "k": 3,
+      "total_combinations": 364,
+      "compatible_count": 326,
+      "empty_count": 38,
+      "compatible_frac_of_total": 0.8956043956043956,
+      "empty_frac_of_total": 0.1043956043956044,
+      "single_identity_count": 62,
+      "single_identity_frac_of_total": 0.17032967032967034,
+      "single_identity_frac_of_compatible": 0.1901840490797546
+    },
+    "k=4": {
+      "k": 4,
+      "total_combinations": 1001,
+      "compatible_count": 714,
+      "empty_count": 287,
+      "compatible_frac_of_total": 0.7132867132867133,
+      "empty_frac_of_total": 0.2867132867132867,
+      "single_identity_count": 290,
+      "single_identity_frac_of_total": 0.2897102897102897,
+      "single_identity_frac_of_compatible": 0.4061624649859944
+    },
+    "k=5": {
+      "k": 5,
+      "total_combinations": 2002,
+      "compatible_count": 984,
+      "empty_count": 1018,
+      "compatible_frac_of_total": 0.4915084915084915,
+      "empty_frac_of_total": 0.5084915084915085,
+      "single_identity_count": 604,
+      "single_identity_frac_of_total": 0.3016983016983017,
+      "single_identity_frac_of_compatible": 0.6138211382113821
+    }
+  },
+  "census": {
+    "rule_232": {
+      "rule": 232,
+      "rule_name": "Rule 232",
+      "regime": "Local Majority Vote",
+      "by_k": {
+        "k=1": {
+          "total_combinations": 14,
+          "compatible_count": 14,
+          "empty_count": 0,
+          "compatible_frac_of_total": 1.0,
+          "empty_frac_of_total": 0.0,
+          "metrics": {
+            "single_identity": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "forward_invariant": {
+              "count": 7,
+              "frac_of_total": 0.5,
+              "frac_of_compatible": 0.5
+            },
+            "invariant_fixed_point": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 7,
+              "frac_of_total": 0.5,
+              "frac_of_compatible": 0.5
+            },
+            "pointwise_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "translating_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "class_set_preserved": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "exact_attractor": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_invariant": {
+              "count": 7,
+              "frac_of_total": 0.5,
+              "frac_of_compatible": 0.5
+            },
+            "perturbation_robust": {
+              "count": 4,
+              "frac_of_total": 0.2857142857142857,
+              "frac_of_compatible": 0.2857142857142857
+            },
+            "non_trivial_robust": {
+              "count": 4,
+              "frac_of_total": 0.2857142857142857,
+              "frac_of_compatible": 0.2857142857142857
+            }
+          },
+          "k": 1
+        },
+        "k=2": {
+          "total_combinations": 91,
+          "compatible_count": 89,
+          "empty_count": 2,
+          "compatible_frac_of_total": 0.978021978021978,
+          "empty_frac_of_total": 0.02197802197802198,
+          "metrics": {
+            "single_identity": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "forward_invariant": {
+              "count": 43,
+              "frac_of_total": 0.4725274725274725,
+              "frac_of_compatible": 0.48314606741573035
+            },
+            "invariant_fixed_point": {
+              "count": 7,
+              "frac_of_total": 0.07692307692307693,
+              "frac_of_compatible": 0.07865168539325842
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 36,
+              "frac_of_total": 0.3956043956043956,
+              "frac_of_compatible": 0.4044943820224719
+            },
+            "pointwise_class_fixed": {
+              "count": 9,
+              "frac_of_total": 0.0989010989010989,
+              "frac_of_compatible": 0.10112359550561797
+            },
+            "translating_class_fixed": {
+              "count": 2,
+              "frac_of_total": 0.02197802197802198,
+              "frac_of_compatible": 0.02247191011235955
+            },
+            "class_set_preserved": {
+              "count": 9,
+              "frac_of_total": 0.0989010989010989,
+              "frac_of_compatible": 0.10112359550561797
+            },
+            "exact_attractor": {
+              "count": 9,
+              "frac_of_total": 0.0989010989010989,
+              "frac_of_compatible": 0.10112359550561797
+            },
+            "non_trivial_invariant": {
+              "count": 39,
+              "frac_of_total": 0.42857142857142855,
+              "frac_of_compatible": 0.43820224719101125
+            },
+            "perturbation_robust": {
+              "count": 22,
+              "frac_of_total": 0.24175824175824176,
+              "frac_of_compatible": 0.24719101123595505
+            },
+            "non_trivial_robust": {
+              "count": 18,
+              "frac_of_total": 0.1978021978021978,
+              "frac_of_compatible": 0.20224719101123595
+            }
+          },
+          "k": 2
+        },
+        "k=3": {
+          "total_combinations": 364,
+          "compatible_count": 326,
+          "empty_count": 38,
+          "compatible_frac_of_total": 0.8956043956043956,
+          "empty_frac_of_total": 0.1043956043956044,
+          "metrics": {
+            "single_identity": {
+              "count": 62,
+              "frac_of_total": 0.17032967032967034,
+              "frac_of_compatible": 0.1901840490797546
+            },
+            "forward_invariant": {
+              "count": 185,
+              "frac_of_total": 0.5082417582417582,
+              "frac_of_compatible": 0.5674846625766872
+            },
+            "invariant_fixed_point": {
+              "count": 82,
+              "frac_of_total": 0.22527472527472528,
+              "frac_of_compatible": 0.25153374233128833
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 103,
+              "frac_of_total": 0.28296703296703296,
+              "frac_of_compatible": 0.3159509202453988
+            },
+            "pointwise_class_fixed": {
+              "count": 97,
+              "frac_of_total": 0.2664835164835165,
+              "frac_of_compatible": 0.29754601226993865
+            },
+            "translating_class_fixed": {
+              "count": 15,
+              "frac_of_total": 0.04120879120879121,
+              "frac_of_compatible": 0.046012269938650305
+            },
+            "class_set_preserved": {
+              "count": 97,
+              "frac_of_total": 0.2664835164835165,
+              "frac_of_compatible": 0.29754601226993865
+            },
+            "exact_attractor": {
+              "count": 97,
+              "frac_of_total": 0.2664835164835165,
+              "frac_of_compatible": 0.29754601226993865
+            },
+            "non_trivial_invariant": {
+              "count": 131,
+              "frac_of_total": 0.3598901098901099,
+              "frac_of_compatible": 0.401840490797546
+            },
+            "perturbation_robust": {
+              "count": 120,
+              "frac_of_total": 0.32967032967032966,
+              "frac_of_compatible": 0.36809815950920244
+            },
+            "non_trivial_robust": {
+              "count": 66,
+              "frac_of_total": 0.1813186813186813,
+              "frac_of_compatible": 0.20245398773006135
+            }
+          },
+          "k": 3
+        },
+        "k=4": {
+          "total_combinations": 1001,
+          "compatible_count": 714,
+          "empty_count": 287,
+          "compatible_frac_of_total": 0.7132867132867133,
+          "empty_frac_of_total": 0.2867132867132867,
+          "metrics": {
+            "single_identity": {
+              "count": 290,
+              "frac_of_total": 0.2897102897102897,
+              "frac_of_compatible": 0.4061624649859944
+            },
+            "forward_invariant": {
+              "count": 456,
+              "frac_of_total": 0.45554445554445555,
+              "frac_of_compatible": 0.6386554621848739
+            },
+            "invariant_fixed_point": {
+              "count": 288,
+              "frac_of_total": 0.28771228771228774,
+              "frac_of_compatible": 0.40336134453781514
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 168,
+              "frac_of_total": 0.16783216783216784,
+              "frac_of_compatible": 0.23529411764705882
+            },
+            "pointwise_class_fixed": {
+              "count": 333,
+              "frac_of_total": 0.33266733266733267,
+              "frac_of_compatible": 0.46638655462184875
+            },
+            "translating_class_fixed": {
+              "count": 45,
+              "frac_of_total": 0.04495504495504495,
+              "frac_of_compatible": 0.06302521008403361
+            },
+            "class_set_preserved": {
+              "count": 333,
+              "frac_of_total": 0.33266733266733267,
+              "frac_of_compatible": 0.46638655462184875
+            },
+            "exact_attractor": {
+              "count": 333,
+              "frac_of_total": 0.33266733266733267,
+              "frac_of_compatible": 0.46638655462184875
+            },
+            "non_trivial_invariant": {
+              "count": 247,
+              "frac_of_total": 0.24675324675324675,
+              "frac_of_compatible": 0.34593837535014005
+            },
+            "perturbation_robust": {
+              "count": 306,
+              "frac_of_total": 0.30569430569430567,
+              "frac_of_compatible": 0.42857142857142855
+            },
+            "non_trivial_robust": {
+              "count": 97,
+              "frac_of_total": 0.0969030969030969,
+              "frac_of_compatible": 0.13585434173669467
+            }
+          },
+          "k": 4
+        },
+        "k=5": {
+          "total_combinations": 2002,
+          "compatible_count": 984,
+          "empty_count": 1018,
+          "compatible_frac_of_total": 0.4915084915084915,
+          "empty_frac_of_total": 0.5084915084915085,
+          "metrics": {
+            "single_identity": {
+              "count": 604,
+              "frac_of_total": 0.3016983016983017,
+              "frac_of_compatible": 0.6138211382113821
+            },
+            "forward_invariant": {
+              "count": 683,
+              "frac_of_total": 0.34115884115884115,
+              "frac_of_compatible": 0.6941056910569106
+            },
+            "invariant_fixed_point": {
+              "count": 511,
+              "frac_of_total": 0.25524475524475526,
+              "frac_of_compatible": 0.5193089430894309
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 172,
+              "frac_of_total": 0.08591408591408592,
+              "frac_of_compatible": 0.17479674796747968
+            },
+            "pointwise_class_fixed": {
+              "count": 582,
+              "frac_of_total": 0.2907092907092907,
+              "frac_of_compatible": 0.5914634146341463
+            },
+            "translating_class_fixed": {
+              "count": 71,
+              "frac_of_total": 0.035464535464535464,
+              "frac_of_compatible": 0.07215447154471545
+            },
+            "class_set_preserved": {
+              "count": 582,
+              "frac_of_total": 0.2907092907092907,
+              "frac_of_compatible": 0.5914634146341463
+            },
+            "exact_attractor": {
+              "count": 582,
+              "frac_of_total": 0.2907092907092907,
+              "frac_of_compatible": 0.5914634146341463
+            },
+            "non_trivial_invariant": {
+              "count": 283,
+              "frac_of_total": 0.14135864135864135,
+              "frac_of_compatible": 0.28760162601626016
+            },
+            "perturbation_robust": {
+              "count": 469,
+              "frac_of_total": 0.23426573426573427,
+              "frac_of_compatible": 0.4766260162601626
+            },
+            "non_trivial_robust": {
+              "count": 69,
+              "frac_of_total": 0.034465534465534464,
+              "frac_of_compatible": 0.0701219512195122
+            }
+          },
+          "k": 5
+        }
+      },
+      "totals_k1_to_5": {
+        "total_combinations": 3472,
+        "compatible_count": 2127,
+        "empty_count": 1345,
+        "compatible_frac_of_total": 0.6126152073732719,
+        "empty_frac_of_total": 0.3873847926267281,
+        "metrics": {
+          "single_identity": {
+            "count": 959,
+            "frac_of_total": 0.2762096774193548,
+            "frac_of_compatible": 0.4508697696285849
+          },
+          "forward_invariant": {
+            "count": 1374,
+            "frac_of_total": 0.3957373271889401,
+            "frac_of_compatible": 0.6459802538787024
+          },
+          "invariant_fixed_point": {
+            "count": 888,
+            "frac_of_total": 0.2557603686635945,
+            "frac_of_compatible": 0.41748942172073344
+          },
+          "invariant_oscillating_or_translating": {
+            "count": 486,
+            "frac_of_total": 0.1399769585253456,
+            "frac_of_compatible": 0.22849083215796898
+          },
+          "pointwise_class_fixed": {
+            "count": 1021,
+            "frac_of_total": 0.2940668202764977,
+            "frac_of_compatible": 0.4800188058298072
+          },
+          "translating_class_fixed": {
+            "count": 133,
+            "frac_of_total": 0.038306451612903226,
+            "frac_of_compatible": 0.06252938410907381
+          },
+          "class_set_preserved": {
+            "count": 1021,
+            "frac_of_total": 0.2940668202764977,
+            "frac_of_compatible": 0.4800188058298072
+          },
+          "exact_attractor": {
+            "count": 1021,
+            "frac_of_total": 0.2940668202764977,
+            "frac_of_compatible": 0.4800188058298072
+          },
+          "non_trivial_invariant": {
+            "count": 707,
+            "frac_of_total": 0.20362903225806453,
+            "frac_of_compatible": 0.3323930418429713
+          },
+          "perturbation_robust": {
+            "count": 921,
+            "frac_of_total": 0.26526497695852536,
+            "frac_of_compatible": 0.4330042313117066
+          },
+          "non_trivial_robust": {
+            "count": 254,
+            "frac_of_total": 0.07315668202764977,
+            "frac_of_compatible": 0.11941701927597555
+          }
+        }
+      }
+    },
+    "rule_184": {
+      "rule": 184,
+      "rule_name": "Rule 184",
+      "regime": "Particle-Conserving Ballistic Flow",
+      "by_k": {
+        "k=1": {
+          "total_combinations": 14,
+          "compatible_count": 14,
+          "empty_count": 0,
+          "compatible_frac_of_total": 1.0,
+          "empty_frac_of_total": 0.0,
+          "metrics": {
+            "single_identity": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "forward_invariant": {
+              "count": 10,
+              "frac_of_total": 0.7142857142857143,
+              "frac_of_compatible": 0.7142857142857143
+            },
+            "invariant_fixed_point": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 10,
+              "frac_of_total": 0.7142857142857143,
+              "frac_of_compatible": 0.7142857142857143
+            },
+            "pointwise_class_fixed": {
+              "count": 3,
+              "frac_of_total": 0.21428571428571427,
+              "frac_of_compatible": 0.21428571428571427
+            },
+            "translating_class_fixed": {
+              "count": 3,
+              "frac_of_total": 0.21428571428571427,
+              "frac_of_compatible": 0.21428571428571427
+            },
+            "class_set_preserved": {
+              "count": 3,
+              "frac_of_total": 0.21428571428571427,
+              "frac_of_compatible": 0.21428571428571427
+            },
+            "exact_attractor": {
+              "count": 3,
+              "frac_of_total": 0.21428571428571427,
+              "frac_of_compatible": 0.21428571428571427
+            },
+            "non_trivial_invariant": {
+              "count": 10,
+              "frac_of_total": 0.7142857142857143,
+              "frac_of_compatible": 0.7142857142857143
+            },
+            "perturbation_robust": {
+              "count": 3,
+              "frac_of_total": 0.21428571428571427,
+              "frac_of_compatible": 0.21428571428571427
+            },
+            "non_trivial_robust": {
+              "count": 3,
+              "frac_of_total": 0.21428571428571427,
+              "frac_of_compatible": 0.21428571428571427
+            }
+          },
+          "k": 1
+        },
+        "k=2": {
+          "total_combinations": 91,
+          "compatible_count": 89,
+          "empty_count": 2,
+          "compatible_frac_of_total": 0.978021978021978,
+          "empty_frac_of_total": 0.02197802197802198,
+          "metrics": {
+            "single_identity": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "forward_invariant": {
+              "count": 60,
+              "frac_of_total": 0.6593406593406593,
+              "frac_of_compatible": 0.6741573033707865
+            },
+            "invariant_fixed_point": {
+              "count": 4,
+              "frac_of_total": 0.04395604395604396,
+              "frac_of_compatible": 0.0449438202247191
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 56,
+              "frac_of_total": 0.6153846153846154,
+              "frac_of_compatible": 0.6292134831460674
+            },
+            "pointwise_class_fixed": {
+              "count": 39,
+              "frac_of_total": 0.42857142857142855,
+              "frac_of_compatible": 0.43820224719101125
+            },
+            "translating_class_fixed": {
+              "count": 35,
+              "frac_of_total": 0.38461538461538464,
+              "frac_of_compatible": 0.39325842696629215
+            },
+            "class_set_preserved": {
+              "count": 39,
+              "frac_of_total": 0.42857142857142855,
+              "frac_of_compatible": 0.43820224719101125
+            },
+            "exact_attractor": {
+              "count": 39,
+              "frac_of_total": 0.42857142857142855,
+              "frac_of_compatible": 0.43820224719101125
+            },
+            "non_trivial_invariant": {
+              "count": 56,
+              "frac_of_total": 0.6153846153846154,
+              "frac_of_compatible": 0.6292134831460674
+            },
+            "perturbation_robust": {
+              "count": 14,
+              "frac_of_total": 0.15384615384615385,
+              "frac_of_compatible": 0.15730337078651685
+            },
+            "non_trivial_robust": {
+              "count": 14,
+              "frac_of_total": 0.15384615384615385,
+              "frac_of_compatible": 0.15730337078651685
+            }
+          },
+          "k": 2
+        },
+        "k=3": {
+          "total_combinations": 364,
+          "compatible_count": 326,
+          "empty_count": 38,
+          "compatible_frac_of_total": 0.8956043956043956,
+          "empty_frac_of_total": 0.1043956043956044,
+          "metrics": {
+            "single_identity": {
+              "count": 62,
+              "frac_of_total": 0.17032967032967034,
+              "frac_of_compatible": 0.1901840490797546
+            },
+            "forward_invariant": {
+              "count": 236,
+              "frac_of_total": 0.6483516483516484,
+              "frac_of_compatible": 0.7239263803680982
+            },
+            "invariant_fixed_point": {
+              "count": 54,
+              "frac_of_total": 0.14835164835164835,
+              "frac_of_compatible": 0.1656441717791411
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 182,
+              "frac_of_total": 0.5,
+              "frac_of_compatible": 0.558282208588957
+            },
+            "pointwise_class_fixed": {
+              "count": 201,
+              "frac_of_total": 0.5521978021978022,
+              "frac_of_compatible": 0.6165644171779141
+            },
+            "translating_class_fixed": {
+              "count": 147,
+              "frac_of_total": 0.40384615384615385,
+              "frac_of_compatible": 0.450920245398773
+            },
+            "class_set_preserved": {
+              "count": 201,
+              "frac_of_total": 0.5521978021978022,
+              "frac_of_compatible": 0.6165644171779141
+            },
+            "exact_attractor": {
+              "count": 201,
+              "frac_of_total": 0.5521978021978022,
+              "frac_of_compatible": 0.6165644171779141
+            },
+            "non_trivial_invariant": {
+              "count": 182,
+              "frac_of_total": 0.5,
+              "frac_of_compatible": 0.558282208588957
+            },
+            "perturbation_robust": {
+              "count": 30,
+              "frac_of_total": 0.08241758241758242,
+              "frac_of_compatible": 0.09202453987730061
+            },
+            "non_trivial_robust": {
+              "count": 30,
+              "frac_of_total": 0.08241758241758242,
+              "frac_of_compatible": 0.09202453987730061
+            }
+          },
+          "k": 3
+        },
+        "k=4": {
+          "total_combinations": 1001,
+          "compatible_count": 714,
+          "empty_count": 287,
+          "compatible_frac_of_total": 0.7132867132867133,
+          "empty_frac_of_total": 0.2867132867132867,
+          "metrics": {
+            "single_identity": {
+              "count": 290,
+              "frac_of_total": 0.2897102897102897,
+              "frac_of_compatible": 0.4061624649859944
+            },
+            "forward_invariant": {
+              "count": 558,
+              "frac_of_total": 0.5574425574425574,
+              "frac_of_compatible": 0.7815126050420168
+            },
+            "invariant_fixed_point": {
+              "count": 209,
+              "frac_of_total": 0.2087912087912088,
+              "frac_of_compatible": 0.2927170868347339
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 349,
+              "frac_of_total": 0.34865134865134867,
+              "frac_of_compatible": 0.4887955182072829
+            },
+            "pointwise_class_fixed": {
+              "count": 523,
+              "frac_of_total": 0.5224775224775224,
+              "frac_of_compatible": 0.7324929971988795
+            },
+            "translating_class_fixed": {
+              "count": 314,
+              "frac_of_total": 0.31368631368631367,
+              "frac_of_compatible": 0.43977591036414565
+            },
+            "class_set_preserved": {
+              "count": 523,
+              "frac_of_total": 0.5224775224775224,
+              "frac_of_compatible": 0.7324929971988795
+            },
+            "exact_attractor": {
+              "count": 523,
+              "frac_of_total": 0.5224775224775224,
+              "frac_of_compatible": 0.7324929971988795
+            },
+            "non_trivial_invariant": {
+              "count": 349,
+              "frac_of_total": 0.34865134865134867,
+              "frac_of_compatible": 0.4887955182072829
+            },
+            "perturbation_robust": {
+              "count": 34,
+              "frac_of_total": 0.03396603396603397,
+              "frac_of_compatible": 0.047619047619047616
+            },
+            "non_trivial_robust": {
+              "count": 34,
+              "frac_of_total": 0.03396603396603397,
+              "frac_of_compatible": 0.047619047619047616
+            }
+          },
+          "k": 4
+        },
+        "k=5": {
+          "total_combinations": 2002,
+          "compatible_count": 984,
+          "empty_count": 1018,
+          "compatible_frac_of_total": 0.4915084915084915,
+          "empty_frac_of_total": 0.5084915084915085,
+          "metrics": {
+            "single_identity": {
+              "count": 604,
+              "frac_of_total": 0.3016983016983017,
+              "frac_of_compatible": 0.6138211382113821
+            },
+            "forward_invariant": {
+              "count": 819,
+              "frac_of_total": 0.4090909090909091,
+              "frac_of_compatible": 0.8323170731707317
+            },
+            "invariant_fixed_point": {
+              "count": 400,
+              "frac_of_total": 0.1998001998001998,
+              "frac_of_compatible": 0.4065040650406504
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 419,
+              "frac_of_total": 0.20929070929070928,
+              "frac_of_compatible": 0.4258130081300813
+            },
+            "pointwise_class_fixed": {
+              "count": 798,
+              "frac_of_total": 0.3986013986013986,
+              "frac_of_compatible": 0.8109756097560976
+            },
+            "translating_class_fixed": {
+              "count": 398,
+              "frac_of_total": 0.19880119880119881,
+              "frac_of_compatible": 0.40447154471544716
+            },
+            "class_set_preserved": {
+              "count": 798,
+              "frac_of_total": 0.3986013986013986,
+              "frac_of_compatible": 0.8109756097560976
+            },
+            "exact_attractor": {
+              "count": 798,
+              "frac_of_total": 0.3986013986013986,
+              "frac_of_compatible": 0.8109756097560976
+            },
+            "non_trivial_invariant": {
+              "count": 419,
+              "frac_of_total": 0.20929070929070928,
+              "frac_of_compatible": 0.4258130081300813
+            },
+            "perturbation_robust": {
+              "count": 21,
+              "frac_of_total": 0.01048951048951049,
+              "frac_of_compatible": 0.021341463414634148
+            },
+            "non_trivial_robust": {
+              "count": 21,
+              "frac_of_total": 0.01048951048951049,
+              "frac_of_compatible": 0.021341463414634148
+            }
+          },
+          "k": 5
+        }
+      },
+      "totals_k1_to_5": {
+        "total_combinations": 3472,
+        "compatible_count": 2127,
+        "empty_count": 1345,
+        "compatible_frac_of_total": 0.6126152073732719,
+        "empty_frac_of_total": 0.3873847926267281,
+        "metrics": {
+          "single_identity": {
+            "count": 959,
+            "frac_of_total": 0.2762096774193548,
+            "frac_of_compatible": 0.4508697696285849
+          },
+          "forward_invariant": {
+            "count": 1683,
+            "frac_of_total": 0.48473502304147464,
+            "frac_of_compatible": 0.7912552891396333
+          },
+          "invariant_fixed_point": {
+            "count": 667,
+            "frac_of_total": 0.19210829493087558,
+            "frac_of_compatible": 0.3135872120357311
+          },
+          "invariant_oscillating_or_translating": {
+            "count": 1016,
+            "frac_of_total": 0.2926267281105991,
+            "frac_of_compatible": 0.4776680771039022
+          },
+          "pointwise_class_fixed": {
+            "count": 1564,
+            "frac_of_total": 0.4504608294930876,
+            "frac_of_compatible": 0.7353079454630935
+          },
+          "translating_class_fixed": {
+            "count": 897,
+            "frac_of_total": 0.25835253456221197,
+            "frac_of_compatible": 0.4217207334273625
+          },
+          "class_set_preserved": {
+            "count": 1564,
+            "frac_of_total": 0.4504608294930876,
+            "frac_of_compatible": 0.7353079454630935
+          },
+          "exact_attractor": {
+            "count": 1564,
+            "frac_of_total": 0.4504608294930876,
+            "frac_of_compatible": 0.7353079454630935
+          },
+          "non_trivial_invariant": {
+            "count": 1016,
+            "frac_of_total": 0.2926267281105991,
+            "frac_of_compatible": 0.4776680771039022
+          },
+          "perturbation_robust": {
+            "count": 102,
+            "frac_of_total": 0.0293778801843318,
+            "frac_of_compatible": 0.047954866008462625
+          },
+          "non_trivial_robust": {
+            "count": 102,
+            "frac_of_total": 0.0293778801843318,
+            "frac_of_compatible": 0.047954866008462625
+          }
+        }
+      }
+    },
+    "rule_54": {
+      "rule": 54,
+      "rule_name": "Rule 54",
+      "regime": "Localized Oscillatory / Glider Structures",
+      "by_k": {
+        "k=1": {
+          "total_combinations": 14,
+          "compatible_count": 14,
+          "empty_count": 0,
+          "compatible_frac_of_total": 1.0,
+          "empty_frac_of_total": 0.0,
+          "metrics": {
+            "single_identity": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "forward_invariant": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "invariant_fixed_point": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "pointwise_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "translating_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "class_set_preserved": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "exact_attractor": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_invariant": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 1
+        },
+        "k=2": {
+          "total_combinations": 91,
+          "compatible_count": 89,
+          "empty_count": 2,
+          "compatible_frac_of_total": 0.978021978021978,
+          "empty_frac_of_total": 0.02197802197802198,
+          "metrics": {
+            "single_identity": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "forward_invariant": {
+              "count": 5,
+              "frac_of_total": 0.054945054945054944,
+              "frac_of_compatible": 0.056179775280898875
+            },
+            "invariant_fixed_point": {
+              "count": 2,
+              "frac_of_total": 0.02197802197802198,
+              "frac_of_compatible": 0.02247191011235955
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "pointwise_class_fixed": {
+              "count": 2,
+              "frac_of_total": 0.02197802197802198,
+              "frac_of_compatible": 0.02247191011235955
+            },
+            "translating_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "class_set_preserved": {
+              "count": 2,
+              "frac_of_total": 0.02197802197802198,
+              "frac_of_compatible": 0.02247191011235955
+            },
+            "exact_attractor": {
+              "count": 2,
+              "frac_of_total": 0.02197802197802198,
+              "frac_of_compatible": 0.02247191011235955
+            },
+            "non_trivial_invariant": {
+              "count": 1,
+              "frac_of_total": 0.01098901098901099,
+              "frac_of_compatible": 0.011235955056179775
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 2
+        },
+        "k=3": {
+          "total_combinations": 364,
+          "compatible_count": 326,
+          "empty_count": 38,
+          "compatible_frac_of_total": 0.8956043956043956,
+          "empty_frac_of_total": 0.1043956043956044,
+          "metrics": {
+            "single_identity": {
+              "count": 62,
+              "frac_of_total": 0.17032967032967034,
+              "frac_of_compatible": 0.1901840490797546
+            },
+            "forward_invariant": {
+              "count": 56,
+              "frac_of_total": 0.15384615384615385,
+              "frac_of_compatible": 0.17177914110429449
+            },
+            "invariant_fixed_point": {
+              "count": 30,
+              "frac_of_total": 0.08241758241758242,
+              "frac_of_compatible": 0.09202453987730061
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 26,
+              "frac_of_total": 0.07142857142857142,
+              "frac_of_compatible": 0.07975460122699386
+            },
+            "pointwise_class_fixed": {
+              "count": 35,
+              "frac_of_total": 0.09615384615384616,
+              "frac_of_compatible": 0.10736196319018405
+            },
+            "translating_class_fixed": {
+              "count": 5,
+              "frac_of_total": 0.013736263736263736,
+              "frac_of_compatible": 0.015337423312883436
+            },
+            "class_set_preserved": {
+              "count": 36,
+              "frac_of_total": 0.0989010989010989,
+              "frac_of_compatible": 0.11042944785276074
+            },
+            "exact_attractor": {
+              "count": 36,
+              "frac_of_total": 0.0989010989010989,
+              "frac_of_compatible": 0.11042944785276074
+            },
+            "non_trivial_invariant": {
+              "count": 8,
+              "frac_of_total": 0.02197802197802198,
+              "frac_of_compatible": 0.024539877300613498
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 3
+        },
+        "k=4": {
+          "total_combinations": 1001,
+          "compatible_count": 714,
+          "empty_count": 287,
+          "compatible_frac_of_total": 0.7132867132867133,
+          "empty_frac_of_total": 0.2867132867132867,
+          "metrics": {
+            "single_identity": {
+              "count": 290,
+              "frac_of_total": 0.2897102897102897,
+              "frac_of_compatible": 0.4061624649859944
+            },
+            "forward_invariant": {
+              "count": 209,
+              "frac_of_total": 0.2087912087912088,
+              "frac_of_compatible": 0.2927170868347339
+            },
+            "invariant_fixed_point": {
+              "count": 134,
+              "frac_of_total": 0.13386613386613386,
+              "frac_of_compatible": 0.1876750700280112
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 75,
+              "frac_of_total": 0.07492507492507493,
+              "frac_of_compatible": 0.10504201680672269
+            },
+            "pointwise_class_fixed": {
+              "count": 160,
+              "frac_of_total": 0.15984015984015984,
+              "frac_of_compatible": 0.22408963585434175
+            },
+            "translating_class_fixed": {
+              "count": 26,
+              "frac_of_total": 0.025974025974025976,
+              "frac_of_compatible": 0.036414565826330535
+            },
+            "class_set_preserved": {
+              "count": 162,
+              "frac_of_total": 0.16183816183816183,
+              "frac_of_compatible": 0.226890756302521
+            },
+            "exact_attractor": {
+              "count": 162,
+              "frac_of_total": 0.16183816183816183,
+              "frac_of_compatible": 0.226890756302521
+            },
+            "non_trivial_invariant": {
+              "count": 29,
+              "frac_of_total": 0.028971028971028972,
+              "frac_of_compatible": 0.04061624649859944
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 4
+        },
+        "k=5": {
+          "total_combinations": 2002,
+          "compatible_count": 984,
+          "empty_count": 1018,
+          "compatible_frac_of_total": 0.4915084915084915,
+          "empty_frac_of_total": 0.5084915084915085,
+          "metrics": {
+            "single_identity": {
+              "count": 604,
+              "frac_of_total": 0.3016983016983017,
+              "frac_of_compatible": 0.6138211382113821
+            },
+            "forward_invariant": {
+              "count": 400,
+              "frac_of_total": 0.1998001998001998,
+              "frac_of_compatible": 0.4065040650406504
+            },
+            "invariant_fixed_point": {
+              "count": 294,
+              "frac_of_total": 0.14685314685314685,
+              "frac_of_compatible": 0.29878048780487804
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 106,
+              "frac_of_total": 0.052947052947052944,
+              "frac_of_compatible": 0.10772357723577236
+            },
+            "pointwise_class_fixed": {
+              "count": 348,
+              "frac_of_total": 0.17382617382617382,
+              "frac_of_compatible": 0.35365853658536583
+            },
+            "translating_class_fixed": {
+              "count": 54,
+              "frac_of_total": 0.026973026973026972,
+              "frac_of_compatible": 0.054878048780487805
+            },
+            "class_set_preserved": {
+              "count": 349,
+              "frac_of_total": 0.17432567432567433,
+              "frac_of_compatible": 0.3546747967479675
+            },
+            "exact_attractor": {
+              "count": 349,
+              "frac_of_total": 0.17432567432567433,
+              "frac_of_compatible": 0.3546747967479675
+            },
+            "non_trivial_invariant": {
+              "count": 55,
+              "frac_of_total": 0.027472527472527472,
+              "frac_of_compatible": 0.05589430894308943
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 5
+        }
+      },
+      "totals_k1_to_5": {
+        "total_combinations": 3472,
+        "compatible_count": 2127,
+        "empty_count": 1345,
+        "compatible_frac_of_total": 0.6126152073732719,
+        "empty_frac_of_total": 0.3873847926267281,
+        "metrics": {
+          "single_identity": {
+            "count": 959,
+            "frac_of_total": 0.2762096774193548,
+            "frac_of_compatible": 0.4508697696285849
+          },
+          "forward_invariant": {
+            "count": 670,
+            "frac_of_total": 0.19297235023041476,
+            "frac_of_compatible": 0.3149976492712741
+          },
+          "invariant_fixed_point": {
+            "count": 460,
+            "frac_of_total": 0.13248847926267282,
+            "frac_of_compatible": 0.2162670427832628
+          },
+          "invariant_oscillating_or_translating": {
+            "count": 210,
+            "frac_of_total": 0.06048387096774194,
+            "frac_of_compatible": 0.09873060648801128
+          },
+          "pointwise_class_fixed": {
+            "count": 545,
+            "frac_of_total": 0.15697004608294932,
+            "frac_of_compatible": 0.2562294311236483
+          },
+          "translating_class_fixed": {
+            "count": 85,
+            "frac_of_total": 0.0244815668202765,
+            "frac_of_compatible": 0.03996238834038552
+          },
+          "class_set_preserved": {
+            "count": 549,
+            "frac_of_total": 0.1581221198156682,
+            "frac_of_compatible": 0.25811001410437234
+          },
+          "exact_attractor": {
+            "count": 549,
+            "frac_of_total": 0.1581221198156682,
+            "frac_of_compatible": 0.25811001410437234
+          },
+          "non_trivial_invariant": {
+            "count": 93,
+            "frac_of_total": 0.026785714285714284,
+            "frac_of_compatible": 0.04372355430183357
+          },
+          "perturbation_robust": {
+            "count": 0,
+            "frac_of_total": 0.0,
+            "frac_of_compatible": 0.0
+          },
+          "non_trivial_robust": {
+            "count": 0,
+            "frac_of_total": 0.0,
+            "frac_of_compatible": 0.0
+          }
+        }
+      }
+    },
+    "rule_30": {
+      "rule": 30,
+      "rule_name": "Rule 30",
+      "regime": "Chaotic Control",
+      "by_k": {
+        "k=1": {
+          "total_combinations": 14,
+          "compatible_count": 14,
+          "empty_count": 0,
+          "compatible_frac_of_total": 1.0,
+          "empty_frac_of_total": 0.0,
+          "metrics": {
+            "single_identity": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "forward_invariant": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "invariant_fixed_point": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "pointwise_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "translating_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "class_set_preserved": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "exact_attractor": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_invariant": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 1
+        },
+        "k=2": {
+          "total_combinations": 91,
+          "compatible_count": 89,
+          "empty_count": 2,
+          "compatible_frac_of_total": 0.978021978021978,
+          "empty_frac_of_total": 0.02197802197802198,
+          "metrics": {
+            "single_identity": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "forward_invariant": {
+              "count": 6,
+              "frac_of_total": 0.06593406593406594,
+              "frac_of_compatible": 0.06741573033707865
+            },
+            "invariant_fixed_point": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "pointwise_class_fixed": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "translating_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "class_set_preserved": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "exact_attractor": {
+              "count": 3,
+              "frac_of_total": 0.03296703296703297,
+              "frac_of_compatible": 0.033707865168539325
+            },
+            "non_trivial_invariant": {
+              "count": 2,
+              "frac_of_total": 0.02197802197802198,
+              "frac_of_compatible": 0.02247191011235955
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 2
+        },
+        "k=3": {
+          "total_combinations": 364,
+          "compatible_count": 326,
+          "empty_count": 38,
+          "compatible_frac_of_total": 0.8956043956043956,
+          "empty_frac_of_total": 0.1043956043956044,
+          "metrics": {
+            "single_identity": {
+              "count": 62,
+              "frac_of_total": 0.17032967032967034,
+              "frac_of_compatible": 0.1901840490797546
+            },
+            "forward_invariant": {
+              "count": 62,
+              "frac_of_total": 0.17032967032967034,
+              "frac_of_compatible": 0.1901840490797546
+            },
+            "invariant_fixed_point": {
+              "count": 41,
+              "frac_of_total": 0.11263736263736264,
+              "frac_of_compatible": 0.12576687116564417
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 21,
+              "frac_of_total": 0.057692307692307696,
+              "frac_of_compatible": 0.06441717791411043
+            },
+            "pointwise_class_fixed": {
+              "count": 41,
+              "frac_of_total": 0.11263736263736264,
+              "frac_of_compatible": 0.12576687116564417
+            },
+            "translating_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "class_set_preserved": {
+              "count": 42,
+              "frac_of_total": 0.11538461538461539,
+              "frac_of_compatible": 0.12883435582822086
+            },
+            "exact_attractor": {
+              "count": 42,
+              "frac_of_total": 0.11538461538461539,
+              "frac_of_compatible": 0.12883435582822086
+            },
+            "non_trivial_invariant": {
+              "count": 14,
+              "frac_of_total": 0.038461538461538464,
+              "frac_of_compatible": 0.04294478527607362
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 3
+        },
+        "k=4": {
+          "total_combinations": 1001,
+          "compatible_count": 714,
+          "empty_count": 287,
+          "compatible_frac_of_total": 0.7132867132867133,
+          "empty_frac_of_total": 0.2867132867132867,
+          "metrics": {
+            "single_identity": {
+              "count": 290,
+              "frac_of_total": 0.2897102897102897,
+              "frac_of_compatible": 0.4061624649859944
+            },
+            "forward_invariant": {
+              "count": 224,
+              "frac_of_total": 0.22377622377622378,
+              "frac_of_compatible": 0.3137254901960784
+            },
+            "invariant_fixed_point": {
+              "count": 175,
+              "frac_of_total": 0.17482517482517482,
+              "frac_of_compatible": 0.24509803921568626
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 49,
+              "frac_of_total": 0.04895104895104895,
+              "frac_of_compatible": 0.06862745098039216
+            },
+            "pointwise_class_fixed": {
+              "count": 175,
+              "frac_of_total": 0.17482517482517482,
+              "frac_of_compatible": 0.24509803921568626
+            },
+            "translating_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "class_set_preserved": {
+              "count": 177,
+              "frac_of_total": 0.17682317682317683,
+              "frac_of_compatible": 0.24789915966386555
+            },
+            "exact_attractor": {
+              "count": 177,
+              "frac_of_total": 0.17682317682317683,
+              "frac_of_compatible": 0.24789915966386555
+            },
+            "non_trivial_invariant": {
+              "count": 44,
+              "frac_of_total": 0.04395604395604396,
+              "frac_of_compatible": 0.06162464985994398
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 4
+        },
+        "k=5": {
+          "total_combinations": 2002,
+          "compatible_count": 984,
+          "empty_count": 1018,
+          "compatible_frac_of_total": 0.4915084915084915,
+          "empty_frac_of_total": 0.5084915084915085,
+          "metrics": {
+            "single_identity": {
+              "count": 604,
+              "frac_of_total": 0.3016983016983017,
+              "frac_of_compatible": 0.6138211382113821
+            },
+            "forward_invariant": {
+              "count": 416,
+              "frac_of_total": 0.2077922077922078,
+              "frac_of_compatible": 0.42276422764227645
+            },
+            "invariant_fixed_point": {
+              "count": 364,
+              "frac_of_total": 0.18181818181818182,
+              "frac_of_compatible": 0.3699186991869919
+            },
+            "invariant_oscillating_or_translating": {
+              "count": 52,
+              "frac_of_total": 0.025974025974025976,
+              "frac_of_compatible": 0.052845528455284556
+            },
+            "pointwise_class_fixed": {
+              "count": 364,
+              "frac_of_total": 0.18181818181818182,
+              "frac_of_compatible": 0.3699186991869919
+            },
+            "translating_class_fixed": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "class_set_preserved": {
+              "count": 365,
+              "frac_of_total": 0.1823176823176823,
+              "frac_of_compatible": 0.3709349593495935
+            },
+            "exact_attractor": {
+              "count": 365,
+              "frac_of_total": 0.1823176823176823,
+              "frac_of_compatible": 0.3709349593495935
+            },
+            "non_trivial_invariant": {
+              "count": 71,
+              "frac_of_total": 0.035464535464535464,
+              "frac_of_compatible": 0.07215447154471545
+            },
+            "perturbation_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            },
+            "non_trivial_robust": {
+              "count": 0,
+              "frac_of_total": 0.0,
+              "frac_of_compatible": 0.0
+            }
+          },
+          "k": 5
+        }
+      },
+      "totals_k1_to_5": {
+        "total_combinations": 3472,
+        "compatible_count": 2127,
+        "empty_count": 1345,
+        "compatible_frac_of_total": 0.6126152073732719,
+        "empty_frac_of_total": 0.3873847926267281,
+        "metrics": {
+          "single_identity": {
+            "count": 959,
+            "frac_of_total": 0.2762096774193548,
+            "frac_of_compatible": 0.4508697696285849
+          },
+          "forward_invariant": {
+            "count": 708,
+            "frac_of_total": 0.20391705069124424,
+            "frac_of_compatible": 0.3328631875881523
+          },
+          "invariant_fixed_point": {
+            "count": 583,
+            "frac_of_total": 0.1679147465437788,
+            "frac_of_compatible": 0.2740949694405266
+          },
+          "invariant_oscillating_or_translating": {
+            "count": 125,
+            "frac_of_total": 0.036002304147465435,
+            "frac_of_compatible": 0.05876821814762576
+          },
+          "pointwise_class_fixed": {
+            "count": 583,
+            "frac_of_total": 0.1679147465437788,
+            "frac_of_compatible": 0.2740949694405266
+          },
+          "translating_class_fixed": {
+            "count": 0,
+            "frac_of_total": 0.0,
+            "frac_of_compatible": 0.0
+          },
+          "class_set_preserved": {
+            "count": 587,
+            "frac_of_total": 0.1690668202764977,
+            "frac_of_compatible": 0.2759755524212506
+          },
+          "exact_attractor": {
+            "count": 587,
+            "frac_of_total": 0.1690668202764977,
+            "frac_of_compatible": 0.2759755524212506
+          },
+          "non_trivial_invariant": {
+            "count": 131,
+            "frac_of_total": 0.03773041474654378,
+            "frac_of_compatible": 0.0615890926187118
+          },
+          "perturbation_robust": {
+            "count": 0,
+            "frac_of_total": 0.0,
+            "frac_of_compatible": 0.0
+          },
+          "non_trivial_robust": {
+            "count": 0,
+            "frac_of_total": 0.0,
+            "frac_of_compatible": 0.0
+          }
+        }
+      }
+    }
+  },
+  "representative_orbits": [
+    {
+      "rule": 232,
+      "rule_name": "Rule 232",
+      "label": "Single-domain fixed point (Funnel A_5)",
+      "description": "Selected at step 5 of the Rule 232 funnel. Strictly static: \u03a6(x) = x for all 8 shifts.",
+      "initial_state_bin": "00001111",
+      "class_rep_bin": "00001111",
+      "class_size": 8,
+      "micro_period": 1,
+      "class_period": 1,
+      "is_fixed_point": true,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "00001111",
+        "00001111"
+      ],
+      "orbit_class_reps_bin": [
+        "00001111",
+        "00001111"
+      ]
+    },
+    {
+      "rule": 232,
+      "rule_name": "Rule 232",
+      "label": "Double-domain fixed point",
+      "description": "Two symmetric 2-bit domains; strictly static under majority vote, brittle to 1-bit flips.",
+      "initial_state_bin": "00110011",
+      "class_rep_bin": "00110011",
+      "class_size": 4,
+      "micro_period": 1,
+      "class_period": 1,
+      "is_fixed_point": true,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "00110011",
+        "00110011"
+      ],
+      "orbit_class_reps_bin": [
+        "00110011",
+        "00110011"
+      ]
+    },
+    {
+      "rule": 232,
+      "rule_name": "Rule 232",
+      "label": "Checkerboard blinker (period-2)",
+      "description": "Rare oscillating class in majority vote on an even ring: 01010101 \u2194 10101010.",
+      "initial_state_bin": "01010101",
+      "class_rep_bin": "01010101",
+      "class_size": 2,
+      "micro_period": 2,
+      "class_period": 1,
+      "is_fixed_point": false,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "01010101",
+        "10101010",
+        "01010101"
+      ],
+      "orbit_class_reps_bin": [
+        "01010101",
+        "01010101",
+        "01010101"
+      ]
+    },
+    {
+      "rule": 184,
+      "rule_name": "Rule 184",
+      "label": "Ballistic 2-particle wave (Funnel A_5)",
+      "description": "Selected at step 5 of the Rule 184 funnel. Microscopic state shifts right (period 4) while [\u03a6_1(x)] = [x].",
+      "initial_state_bin": "00010001",
+      "class_rep_bin": "00010001",
+      "class_size": 4,
+      "micro_period": 4,
+      "class_period": 1,
+      "is_fixed_point": false,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "00010001",
+        "10001000",
+        "01000100",
+        "00100010",
+        "00010001"
+      ],
+      "orbit_class_reps_bin": [
+        "00010001",
+        "00010001",
+        "00010001",
+        "00010001",
+        "00010001"
+      ]
+    },
+    {
+      "rule": 184,
+      "rule_name": "Rule 184",
+      "label": "Asymmetric 2-particle ballistic flow",
+      "description": "Microscopic state cycles through all 8 rotations (period 8) while staying in one equivalence class.",
+      "initial_state_bin": "00001001",
+      "class_rep_bin": "00001001",
+      "class_size": 8,
+      "micro_period": 8,
+      "class_period": 1,
+      "is_fixed_point": false,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "00001001",
+        "10000100",
+        "01000010",
+        "00100001",
+        "10010000",
+        "01001000",
+        "00100100",
+        "00010010",
+        "00001001"
+      ],
+      "orbit_class_reps_bin": [
+        "00001001",
+        "00001001",
+        "00001001",
+        "00001001",
+        "00001001",
+        "00001001",
+        "00001001",
+        "00001001",
+        "00001001"
+      ]
+    },
+    {
+      "rule": 184,
+      "rule_name": "Rule 184",
+      "label": "Half-filled alternating traffic wave",
+      "description": "Maximal jam-free flow on N=8: microscopic period 2, class period 1.",
+      "initial_state_bin": "01010101",
+      "class_rep_bin": "01010101",
+      "class_size": 2,
+      "micro_period": 2,
+      "class_period": 1,
+      "is_fixed_point": false,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "01010101",
+        "10101010",
+        "01010101"
+      ],
+      "orbit_class_reps_bin": [
+        "01010101",
+        "01010101",
+        "01010101"
+      ]
+    },
+    {
+      "rule": 54,
+      "rule_name": "Rule 54",
+      "label": "Localized symmetric breather",
+      "description": "Rule 54 period-2 breather: microscopic state toggles between 00110011 and 11001100 (same equivalence class).",
+      "initial_state_bin": "00110011",
+      "class_rep_bin": "00110011",
+      "class_size": 4,
+      "micro_period": 2,
+      "class_period": 1,
+      "is_fixed_point": false,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "00110011",
+        "11001100",
+        "00110011"
+      ],
+      "orbit_class_reps_bin": [
+        "00110011",
+        "00110011",
+        "00110011"
+      ]
+    },
+    {
+      "rule": 54,
+      "rule_name": "Rule 54",
+      "label": "Translating localized glider",
+      "description": "Rule 54 glider structure: period 8 microscopically, class period 1.",
+      "initial_state_bin": "00010111",
+      "class_rep_bin": "00010111",
+      "class_size": 8,
+      "micro_period": 8,
+      "class_period": 1,
+      "is_fixed_point": false,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "00010111",
+        "10111000",
+        "11000101",
+        "00101110",
+        "01110001",
+        "10001011",
+        "01011100",
+        "11100010",
+        "00010111"
+      ],
+      "orbit_class_reps_bin": [
+        "00010111",
+        "00010111",
+        "00010111",
+        "00010111",
+        "00010111",
+        "00010111",
+        "00010111",
+        "00010111",
+        "00010111"
+      ]
+    },
+    {
+      "rule": 54,
+      "rule_name": "Rule 54",
+      "label": "Two-class oscillatory attractor",
+      "description": "Bounces between classes [00010001] and [01110111] (class period 2).",
+      "initial_state_bin": "00010001",
+      "class_rep_bin": "00010001",
+      "class_size": 4,
+      "micro_period": 4,
+      "class_period": 2,
+      "is_fixed_point": false,
+      "is_class_fixed": false,
+      "class_forward_invariant": false,
+      "class_hamming1_return_fraction": 0.5,
+      "orbit_states_bin": [
+        "00010001",
+        "10111011",
+        "01000100",
+        "11101110",
+        "00010001"
+      ],
+      "orbit_class_reps_bin": [
+        "00010001",
+        "01110111",
+        "00010001",
+        "01110111",
+        "00010001"
+      ]
+    },
+    {
+      "rule": 30,
+      "rule_name": "Rule 30",
+      "label": "Fragile chaotic-rule fixed point",
+      "description": "One of only two fixed-point classes in Rule 30 on N=8; 0% 1-bit perturbation return.",
+      "initial_state_bin": "01010101",
+      "class_rep_bin": "01010101",
+      "class_size": 2,
+      "micro_period": 1,
+      "class_period": 1,
+      "is_fixed_point": true,
+      "is_class_fixed": true,
+      "class_forward_invariant": true,
+      "class_hamming1_return_fraction": 0.0,
+      "orbit_states_bin": [
+        "01010101",
+        "01010101"
+      ],
+      "orbit_class_reps_bin": [
+        "01010101",
+        "01010101"
+      ]
+    },
+    {
+      "rule": 30,
+      "rule_name": "Rule 30",
+      "label": "Long chaotic-rule class cycle (period 5)",
+      "description": "Five-class attractor cycle under Rule 30 illustrating low identity stability.",
+      "initial_state_bin": "00000111",
+      "class_rep_bin": "00000111",
+      "class_size": 8,
+      "micro_period": 40,
+      "class_period": 5,
+      "is_fixed_point": false,
+      "is_class_fixed": false,
+      "class_forward_invariant": false,
+      "class_hamming1_return_fraction": 0.16666666666666666,
+      "orbit_states_bin": [
+        "00000111",
+        "10001100",
+        "11011011",
+        "00010010",
+        "00111111",
+        "11100000",
+        "10010001",
+        "01111011",
+        "01000010",
+        "11100111",
+        "00011100",
+        "00110010",
+        "01101111",
+        "01001000",
+        "11111100",
+        "10000011",
+        "01000110",
+        "11101101",
+        "00001001",
+        "10011111",
+        "01110000",
+        "11001000",
+        "10111101",
+        "00100001",
+        "11110011",
+        "00001110",
+        "00011001",
+        "10110111",
+        "00100100",
+        "01111110",
+        "11000001",
+        "00100011",
+        "11110110",
+        "10000100",
+        "11001111",
+        "00111000",
+        "01100100",
+        "11011110",
+        "10010000",
+        "11111001",
+        "00000111"
+      ],
+      "orbit_class_reps_bin": [
+        "00000111",
+        "00011001",
+        "01101111",
+        "00001001",
+        "00111111",
+        "00000111",
+        "00011001",
+        "01101111",
+        "00001001",
+        "00111111",
+        "00000111",
+        "00011001",
+        "01101111",
+        "00001001",
+        "00111111",
+        "00000111",
+        "00011001",
+        "01101111",
+        "00001001",
+        "00111111",
+        "00000111",
+        "00011001",
+        "01101111",
+        "00001001",
+        "00111111",
+        "00000111",
+        "00011001",
+        "01101111",
+        "00001001",
+        "00111111",
+        "00000111",
+        "00011001",
+        "01101111",
+        "00001001",
+        "00111111",
+        "00000111",
+        "00011001",
+        "01101111",
+        "00001001",
+        "00111111",
+        "00000111"
+      ]
+    }
+  ],
+  "verification_assertions": {
+    "num_classes_equals_36": true,
+    "partition_sum_equals_256": true,
+    "burnside_formula_equals_36": true,
+    "all_14_restrictions_distinct": true,
+    "all_14_restrictions_pairwise_non_redundant": true,
+    "all_14_restrictions_translation_invariant": true,
+    "all_ca_rules_z8_equivariant": true,
+    "rule_232_funnel_W_monotone": true,
+    "rule_184_funnel_W_monotone": true,
+    "rule_232_funnel_step6_empty": true,
+    "rule_184_funnel_step6_empty": true,
+    "all_probability_fractions_valid": true
+  }
+}

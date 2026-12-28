@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constraint-First Theory v0.2 — Interactive Visual Labs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0d1117;
+      --card: #161b22;
+      --card-border: #30363d;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --primary: #60a5fa;
+      --primary-foreground: #0d1117;
+      --success: #22c55e;
+      --warning: #eab308;
+    }
+    html.light {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #ca8a04;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen p-4 sm:p-8">
+  <div class="max-w-5xl mx-auto space-y-8">
+    <header class="border-b border-[var(--border)] pb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Alexdere / constraint-first-theory · v0.2</div>
+        <h1 class="text-2xl sm:text-3xl font-semibold">Interactive Visual Labs</h1>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-2xl">
+          Can objects, locality, persistence, and forces emerge purely from restrictions on possibilities? Explore the plain-English visual guide or dive straight into the technical Stage I–V research lab.
+        </p>
+      </div>
+      <button id="themeBtn" type="button" class="shrink-0 self-start text-xs font-medium px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">
+        Light Mode
+      </button>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a href="./intuitive_constraint_guide.html" class="group rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] p-5 space-y-2.5 transition-colors block">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-[var(--success)]">START HERE · NO MATH NEEDED</span>
+          <span class="text-[var(--muted-foreground)] group-hover:text-[var(--primary)]">Open →</span>
+        </div>
+        <h2 class="text-lg font-semibold">Plain-English 4-Chapter Visual Guide</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          Animated analogies, 3 hands-on playgrounds (compass-arrow rope, open-door wave trap, 8-light ring filter), honest green/amber progress scoreboard, and the 4 next questions with what results mean <em>either way</em>.
+        </p>
+      </a>
+
+      <a href="./constraint_first_visual_lab.html" class="group rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] p-5 space-y-2.5 transition-colors block">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-[var(--primary)]">TECHNICAL · FULL DATA &amp; EQUATIONS</span>
+          <span class="text-[var(--muted-foreground)] group-hover:text-[var(--primary)]">Open →</span>
+        </div>
+        <h2 class="text-lg font-semibold">6-Tab Stage I–V Research Lab</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          Verified telemetry (26/26 assertions passed), CA funnel plots, 64-node unitary graph retention &amp; FGR scaling, live 2-field RATTLE PDE simulator with Lagrange multiplier &lambda;(x), Casimir vs. shadowing curves, and Propositions 13.1–13.4.
+        </p>
+      </a>
+
+      <a href="./intuitive_rope_demo.html" class="group rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] p-5 space-y-2 transition-colors block">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-[var(--warning)]">MINI PLAYGROUND · ZERO JARGON</span>
+          <span class="text-[var(--muted-foreground)] group-hover:text-[var(--primary)]">Open →</span>
+        </div>
+        <h2 class="text-base font-semibold">Compass-Arrow Rope Demo</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          Quick 4-button simulator showing how one "arrows cannot shrink" rule turns melting ripples into solid lumps, self-healing twists, and mutual attraction.
+        </p>
+      </a>
+
+      <a href="./constraint_field_widget.html" class="group rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] p-5 space-y-2 transition-colors block">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-[var(--muted-foreground)]">MINI PLAYGROUND · TECHNICAL</span>
+          <span class="text-[var(--muted-foreground)] group-hover:text-[var(--primary)]">Open →</span>
+        </div>
+        <h2 class="text-base font-semibold">2-Field RATTLE PDE Widget</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          Compact live integrator evolving (&psi;<sub>1</sub>, &psi;<sub>2</sub>) directly in &Ropf;<sup>2</sup> with energy readout, unit-circle constraint error, and S<sup>1</sup> phase-circle portrait.
+        </p>
+      </a>
+    </section>
+
+    <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+      <h2 class="text-sm font-semibold">Key Companion Files in the Repository</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <a href="../docs/v0.2_constraint_first_theory.md" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] block">
+          <div class="font-mono text-[var(--primary)]">docs/v0.2_constraint_first_theory.md</div>
+          <div class="text-[var(--muted-foreground)] mt-1">Complete v0.2 manuscript, §14 audit &amp; v0.3 roadmap.</div>
+        </a>
+        <a href="../simulations/run_all.py" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] block">
+          <div class="font-mono text-[var(--primary)]">simulations/run_all.py</div>
+          <div class="text-[var(--muted-foreground)] mt-1">Pure Python 3.12 stdlib runner (26/26 assertions).</div>
+        </a>
+        <a href="../results/all_results.json" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] block">
+          <div class="font-mono text-[var(--primary)]">results/all_results.json</div>
+          <div class="text-[var(--muted-foreground)] mt-1">Consolidated telemetry from all five stages.</div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] pt-4 flex flex-wrap justify-between gap-2">
+      <span>MIT License · Pure Python 3.12 stdlib simulations</span>
+      <a href="https://github.com/Alexdere/constraint-first-theory" class="hover:text-[var(--primary)]">github.com/Alexdere/constraint-first-theory</a>
+    </footer>
+  </div>
+  <script>
+    const btn = document.getElementById("themeBtn");
+    const saved = localStorage.getItem("cft-theme");
+    if (saved === "light") document.documentElement.classList.add("light");
+    const sync = () => { btn.textContent = document.documentElement.classList.contains("light") ? "Dark Mode" : "Light Mode"; };
+    sync();
+    btn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("light");
+      localStorage.setItem("cft-theme", document.documentElement.classList.contains("light") ? "light" : "dark");
+      sync();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "A Constraint-First Theory of Objects, Locality, and Persistence (v0.2)"
+message: "If you use this framework, simulation suite, or interactive visual labs in your research, please cite it using this metadata."
+type: software
+authors:
+  - alias: Alexdere
+version: 0.2.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/Alexdere/constraint-first-theory"
+keywords:
+  - constraint-first
+  - solitons
+  - breathers
+  - rattle-integrator
+  - bound-state-in-continuum
+  - casimir-effect
+  - cellular-automata
+  - emergent-interactions
+abstract: >-
+  Working formalization v0.2 of a Constraint-First Theory of Objects, Locality,
+  and Persistence. Includes restored structural sections (§1, §8, §15, §18),
+  Propositions 13.2–13.4, a reproducible zero-dependency Python 3.12 simulation
+  suite covering Stages I–V (26/26 assertions verified), and standalone
+  interactive HTML visual labs.

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0d1117;
+      --content: #0d1117;
+      --card: #161b22;
+      --card-border: #30363d;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --primary: #60a5fa;
+      --primary-foreground: #0d1117;
+      --secondary: #21262d;
+      --secondary-foreground: #e6edf3;
+      --success: #22c55e;
+      --warning: #eab308;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #ef4444;
+      --chart-5: #a855f7;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --success: #16a34a;
+      --warning: #ca8a04;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #dc2626;
+      --chart-5: #9333ea;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+    }
+    .cft-floating-nav {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .cft-floating-nav a,
+    .cft-floating-nav button {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .cft-floating-nav a:hover,
+    .cft-floating-nav button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-8 max-w-4xl mx-auto">
+  <div class="py-2 space-y-2 min-w-0">
+    <!-- Single compact control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex flex-wrap items-center gap-1" id="demoBtns">
+        <button data-mode="free" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">1. No Rule</button>
+        <button data-mode="kink" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">2. Add Rule</button>
+        <button data-mode="shake" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">3. Shake It</button>
+        <button data-mode="pair" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors">4. Two Pull Together</button>
+      </div>
+      <div class="flex items-center gap-1.5 font-mono text-xs">
+        <button id="replayBtn" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Replay</button>
+        <span id="statusBadge" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--success)]">Rule ON</span>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="w-full relative">
+      <canvas id="ropeCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:212px;"></canvas>
+    </div>
+
+    <!-- 1-line plain-English caption -->
+    <div id="demoCaption" class="text-xs text-[var(--muted-foreground)] leading-snug">
+      Two opposite twists share the same "arrows stay full length" rule — with <strong>zero pull programmed in</strong>, they glide together and lock into a pulsing pair.
+    </div>
+  </div>
+
+  <script>
+    const Nx = 201, L = 16.0, dx = (2 * L) / (Nx - 1), dt = 0.025, invDx2 = 1 / (dx * dx);
+    const m1sq = 1.0, m2sq = 2.0, mu = 1.0;
+
+    let p1 = new Float64Array(Nx), p2 = new Float64Array(Nx);
+    let v1 = new Float64Array(Nx), v2 = new Float64Array(Nx);
+    let f1 = new Float64Array(Nx), f2 = new Float64Array(Nx);
+    let lump = new Float64Array(Nx);
+    let mode = 'pair', ruleOn = true, t = 0;
+
+    const captions = {
+      free: 'No rule: the arrows are allowed to shrink, so the ripple spreads out and melts completely flat.',
+      kink: 'One simple rule ("every arrow stays full length"): going from → to ← forces arrows upright, squeezing out a solid lump!',
+      shake: 'Bump added: the lump shakes off the extra wiggle as tiny ripples and heals right back into its crisp shape.',
+      pair: 'Two opposite twists share the same "arrows stay full length" rule — with zero pull programmed in, they glide together and pulse as a pair.'
+    };
+
+    function reset(m) {
+      mode = m;
+      t = 0;
+      ruleOn = (m !== 'free');
+      for (let j = 0; j < Nx; j++) {
+        const x = -L + j * dx;
+        v1[j] = 0; v2[j] = 0;
+        if (m === 'free') {
+          p1[j] = 1.0;
+          p2[j] = Math.exp(-0.45 * x * x);
+        } else if (m === 'kink') {
+          const th = 2 * Math.atan(Math.exp(mu * x));
+          p1[j] = Math.cos(th); p2[j] = Math.sin(th);
+        } else if (m === 'shake') {
+          const th = 2 * Math.atan(Math.exp(mu * x)) + 0.34 * Math.exp(-x * x / 8) * Math.sin(2.4 * x);
+          p1[j] = Math.cos(th); p2[j] = Math.sin(th);
+        } else {
+          const R = 5.2;
+          const th = 2 * Math.atan(Math.exp(mu * (x + R / 2))) - 2 * Math.atan(Math.exp(mu * (x - R / 2)));
+          p1[j] = Math.cos(th); p2[j] = Math.sin(th);
+        }
+      }
+      document.getElementById('demoCaption').textContent = captions[m];
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = ruleOn ? 'Rule ON' : 'Rule OFF';
+      badge.style.color = ruleOn ? 'var(--success)' : 'var(--warning)';
+      document.querySelectorAll('#demoBtns button').forEach(b => {
+        const on = b.dataset.mode === m;
+        b.className = on
+          ? 'px-2 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors'
+          : 'px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors';
+      });
+      calcLump();
+      draw();
+    }
+
+    function forces() {
+      for (let j = 0; j < Nx; j++) {
+        const jl = j === 0 ? 1 : j - 1;
+        const jr = j === Nx - 1 ? Nx - 2 : j + 1;
+        f1[j] = (p1[jl] - 2 * p1[j] + p1[jr]) * invDx2 - m1sq * p1[j];
+        f2[j] = (p2[jl] - 2 * p2[j] + p2[jr]) * invDx2 - m2sq * p2[j];
+      }
+    }
+
+    function step() {
+      forces();
+      if (!ruleOn) {
+        for (let j = 0; j < Nx; j++) {
+          v1[j] += 0.5 * dt * f1[j];
+          v2[j] += 0.5 * dt * f2[j];
+          p1[j] += dt * v1[j];
+          p2[j] += dt * v2[j];
+        }
+        forces();
+        for (let j = 0; j < Nx; j++) {
+          v1[j] += 0.5 * dt * f1[j];
+          v2[j] += 0.5 * dt * f2[j];
+        }
+      } else {
+        for (let j = 0; j < Nx; j++) {
+          const q1 = p1[j], q2 = p2[j];
+          const w1 = q1 + dt * (v1[j] + 0.5 * dt * f1[j]);
+          const w2 = q2 + dt * (v2[j] + 0.5 * dt * f2[j]);
+          const dot = w1 * q1 + w2 * q2;
+          const disc = Math.max(0, dot * dot - (w1 * w1 + w2 * w2 - 1));
+          const a = -dot + Math.sqrt(disc);
+          const nq1 = w1 + a * q1, nq2 = w2 + a * q2;
+          v1[j] = (nq1 - q1) / dt;
+          v2[j] = (nq2 - q2) / dt;
+          p1[j] = nq1; p2[j] = nq2;
+        }
+        forces();
+        for (let j = 0; j < Nx; j++) {
+          const tv1 = v1[j] + 0.5 * dt * f1[j];
+          const tv2 = v2[j] + 0.5 * dt * f2[j];
+          const nq1 = p1[j], nq2 = p2[j];
+          const pr = tv1 * nq1 + tv2 * nq2;
+          v1[j] = tv1 - pr * nq1;
+          v2[j] = tv2 - pr * nq2;
+        }
+      }
+      t += dt;
+    }
+
+    function calcLump() {
+      for (let j = 0; j < Nx; j++) {
+        const jl = j === 0 ? 0 : j - 1;
+        const jr = j === Nx - 1 ? Nx - 1 : j + 1;
+        const sp = (jr - jl) * dx;
+        const d1 = (p1[jr] - p1[jl]) / sp, d2 = (p2[jr] - p2[jl]) / sp;
+        lump[j] = Math.max(0, 0.5 * (v1[j]*v1[j] + v2[j]*v2[j] + d1*d1 + d2*d2 + m1sq*p1[j]*p1[j] + m2sq*p2[j]*p2[j]) - 0.5 * m1sq);
+      }
+    }
+
+    function tc() {
+      const cs = getComputedStyle(document.documentElement);
+      const g = (k, fb) => (cs.getPropertyValue(k) || '').trim() || fb;
+      return {
+        bg: g('--card', '#161b22'),
+        fg: g('--foreground', '#e6edf3'),
+        muted: g('--muted-foreground', '#8b949e'),
+        border: g('--card-border', '#30363d'),
+        primary: g('--primary', '#60a5fa'),
+        c1: g('--chart-1', '#3b82f6'),
+        c2: g('--chart-2', '#10b981'),
+        c3: g('--chart-3', '#f59e0b'),
+        ok: g('--success', '#22c55e'),
+        warn: g('--warning', '#eab308'),
+      };
+    }
+
+    function draw() {
+      const canvas = document.getElementById('ropeCanvas');
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 640, h = canvas.clientHeight || 212;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const col = tc();
+
+      ctx.fillStyle = col.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const dialR = w >= 420 ? 50 : 0;
+      const padL = 18, padR = dialR ? dialR * 2 + 34 : 18;
+      const pw = w - padL - padR;
+      const ropeY = h * 0.72;
+      const maxPeakH = h * 0.50;
+      const eScale = mode === 'pair' ? 2.4 : 1.5;
+
+      // Glowing Lump Silhouette above the rope
+      ctx.beginPath();
+      ctx.moveTo(padL, ropeY);
+      for (let j = 0; j < Nx; j++) {
+        const px = padL + (j / (Nx - 1)) * pw;
+        const val = Math.min(eScale, lump[j]);
+        ctx.lineTo(px, ropeY - (val / eScale) * maxPeakH);
+      }
+      ctx.lineTo(padL + pw, ropeY);
+      ctx.closePath();
+      ctx.fillStyle = col.c3 + '38';
+      ctx.fill();
+      ctx.strokeStyle = col.c3;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let j = 0; j < Nx; j++) {
+        const px = padL + (j / (Nx - 1)) * pw;
+        const val = Math.min(eScale, lump[j]);
+        const py = ropeY - (val / eScale) * maxPeakH;
+        if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Rope spine
+      ctx.strokeStyle = col.border;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, ropeY);
+      ctx.lineTo(padL + pw, ropeY);
+      ctx.stroke();
+
+      // Big friendly compass arrows along the rope
+      const arrowCount = Math.min(29, Math.max(17, Math.floor(pw / 21)));
+      const arrowLen = Math.min(22, Math.max(15, pw / arrowCount * 0.85));
+      for (let k = 0; k < arrowCount; k++) {
+        const frac = (k + 0.5) / arrowCount;
+        const j = Math.round(frac * (Nx - 1));
+        const ax = padL + frac * pw;
+        const ay = ropeY;
+        const vx = p1[j], vy = p2[j];
+        const mag = Math.hypot(vx, vy);
+        const tilt = mag > 1e-4 ? Math.abs(vy) / mag : 0; // 0=flat easy, 1=stiff upright
+        const tipX = ax + Math.max(-1.2, Math.min(1.2, vx)) * arrowLen;
+        const tipY = ay - Math.max(-1.2, Math.min(1.2, vy)) * arrowLen;
+        const color = tilt > 0.45 ? col.c3 : col.c1;
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(tipX, tipY); ctx.stroke();
+
+        // Arrow head
+        const ang = Math.atan2(tipY - ay, tipX - ax);
+        const hl = mag > 0.25 ? 6 : 3.5;
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(tipX - hl * Math.cos(ang - 0.55), tipY - hl * Math.sin(ang - 0.55));
+        ctx.lineTo(tipX - hl * Math.cos(ang + 0.55), tipY - hl * Math.sin(ang + 0.55));
+        ctx.closePath();
+        ctx.fill();
+
+        // Pin dot
+        ctx.fillStyle = col.fg;
+        ctx.beginPath(); ctx.arc(ax, ay, 2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Labels
+      ctx.font = '12px sans-serif';
+      ctx.fillStyle = col.c3;
+      ctx.textAlign = 'left';
+      ctx.fillText('Lump energy', padL + 2, 18);
+      ctx.fillStyle = col.muted;
+      ctx.fillText('Blue = relaxed (flat)   ·   Amber = twisted upright', padL + 2, h - 10);
+
+      // Rule Dial inset on wide screens
+      if (dialR > 0) {
+        const cx = w - dialR - 18, cy = h * 0.52;
+        ctx.strokeStyle = ruleOn ? col.ok : col.warn;
+        ctx.lineWidth = ruleOn ? 2.5 : 1.5;
+        if (!ruleOn) ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.arc(cx, cy, dialR, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Dots for arrow tips
+        for (let j = 0; j < Nx; j += 4) {
+          const sx = cx + Math.max(-1.15, Math.min(1.15, p1[j])) * dialR;
+          const sy = cy - Math.max(-1.15, Math.min(1.15, p2[j])) * dialR;
+          const tilt = Math.abs(p2[j]);
+          ctx.fillStyle = tilt > 0.45 ? col.c3 : col.c1;
+          ctx.beginPath(); ctx.arc(sx, sy, 2.7, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = col.fg;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Rule Dial', cx, cy - dialR - 12);
+        ctx.fillStyle = col.muted;
+        ctx.font = '12px sans-serif';
+        ctx.fillText(ruleOn ? 'Locked to rim' : 'Free to shrink', cx, cy + dialR + 18);
+      }
+    }
+
+    document.querySelectorAll('#demoBtns button').forEach(b => b.addEventListener('click', () => reset(b.dataset.mode)));
+    document.getElementById('replayBtn').addEventListener('click', () => reset(mode));
+    window.addEventListener('themechange', draw);
+    window.addEventListener('resize', draw);
+
+    function loop() {
+      for (let k = 0; k < 5; k++) step();
+      calcLump();
+      draw();
+      requestAnimationFrame(loop);
+    }
+    reset('pair');
+    requestAnimationFrame(loop);
+  </script>
+  <div class="cft-floating-nav">
+    <a href="./index.html" title="Back to Visual Labs Hub">← All Labs</a>
+    <button id="cftThemeToggle" type="button" aria-label="Toggle Light/Dark Theme">Light Mode</button>
+  </div>
+  <script>
+    (function() {
+      const btn = document.getElementById("cftThemeToggle");
+      if (!btn) return;
+      const saved = localStorage.getItem("cft-theme");
+      if (saved === "light") document.documentElement.classList.add("light");
+      function sync() {
+        btn.textContent = document.documentElement.classList.contains("light") ? "Dark Mode" : "Light Mode";
+      }
+      sync();
+      btn.addEventListener("click", function() {
+        document.documentElement.classList.toggle("light");
+        localStorage.setItem("cft-theme", document.documentElement.classList.contains("light") ? "light" : "dark");
+        sync();
+        window.dispatchEvent(new Event("themechange"));
+      });
+    })();
+  </script>
+</body>
+</html>

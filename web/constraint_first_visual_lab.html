@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constraint-First Theory v0.2 — Interactive Visual Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0d1117;
+      --content: #0d1117;
+      --card: #161b22;
+      --card-border: #30363d;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --primary: #60a5fa;
+      --primary-foreground: #0d1117;
+      --secondary: #21262d;
+      --secondary-foreground: #e6edf3;
+      --success: #22c55e;
+      --warning: #eab308;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #ef4444;
+      --chart-5: #a855f7;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --success: #16a34a;
+      --warning: #ca8a04;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #dc2626;
+      --chart-5: #9333ea;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+    }
+    .cft-floating-nav {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .cft-floating-nav a,
+    .cft-floating-nav button {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .cft-floating-nav a:hover,
+    .cft-floating-nav button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="border-b border-[var(--border)] pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Constraint-First Theory · Working Formalization v0.2</div>
+        <h1 class="text-xl sm:text-2xl font-semibold mt-0.5">Objects, Locality, Persistence &amp; Emergent Forces — Visual Research Lab</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">All 5 stages from v0.1 §16 executed by a 4-worker research swarm in pure Python 3.12 stdlib · 4 blank v0.1 sections restored · Propositions 13.2–13.4 proved &amp; verified.</p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-mono shrink-0">
+        <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+        <span>26/26 Verified · 26.47s</span>
+      </div>
+    </header>
+
+    <!-- Scrollable Tab Bar -->
+    <nav id="tabBar" class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)] text-xs">
+      <button data-tab="overview" class="tab-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">1. Progress &amp; Architecture</button>
+      <button data-tab="stage1" class="tab-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">2. Stage I · Discrete Funnel</button>
+      <button data-tab="stage2" class="tab-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">3. Stage II · Graph Locality</button>
+      <button data-tab="stage3" class="tab-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">4. Stage III · Solitons &amp; Breathers</button>
+      <button data-tab="stage45" class="tab-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">5. Stages IV–V · Emergent Forces</button>
+      <button data-tab="formal" class="tab-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">6. v0.2 Proofs &amp; Safeguards</button>
+    </nav>
+
+    <!-- TAB 1: Overview & Architecture -->
+    <section id="tab-overview" class="tab-panel space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)] font-mono">CROSS-STAGE SUITE</div>
+          <div class="text-2xl font-semibold mt-1 text-[var(--success)]">26 / 26</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">All physical &amp; numerical assertions passed</div>
+        </div>
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)] font-mono">DISCRETE CENSUS (STAGE I)</div>
+          <div class="text-2xl font-semibold mt-1">3,472</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Rule intersections × 4 CA laws (256 → 36 classes)</div>
+        </div>
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)] font-mono">BREATHER RETENTION (H2)</div>
+          <div class="text-2xl font-semibold mt-1 text-[var(--primary)]">99.72%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Core |x|≤5 after 3T_B; M_B err 0.0171%</div>
+        </div>
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)] font-mono">SCALING COLLAPSE (STAGE V)</div>
+          <div class="text-2xl font-semibold mt-1">1.66e−13</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Dimensionless μ=2 vs μ=1 max rel diff</div>
+        </div>
+      </div>
+
+      <!-- Stage Timeline -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">Research Swarm Execution Timeline (§16 Stages I–V)</h2>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">4 parallel workers · all completed &amp; retired cleanly</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1.5">
+            <div class="flex items-center justify-between font-mono"><span>discrete-stage1</span><span class="text-[var(--success)]">DONE · 0.11s</span></div>
+            <div class="font-medium text-sm">Stage I · Discrete Universe</div>
+            <p class="text-[var(--muted-foreground)]">36 Z₈ shift classes; 6-step narrowing funnels ending in ∅; conservation vs healing (R232: 921 vs R184: 102 vs R54/R30: 0).</p>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1.5">
+            <div class="flex items-center justify-between font-mono"><span>graph-stage2</span><span class="text-[var(--success)]">DONE · 23.20s</span></div>
+            <div class="font-medium text-sm">Stage II · Graph Locality</div>
+            <p class="text-[var(--muted-foreground)]">64-node RK4 (dt=0.004, norm err 1.46e−10); wide-open CLS (P_S≡1); discovered 5th mechanism (Tamm bound state); FGR slope 1.996.</p>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1.5">
+            <div class="flex items-center justify-between font-mono"><span>continuum-stage3</span><span class="text-[var(--success)]">DONE · 1.16s</span></div>
+            <div class="font-medium text-sm">Stage III · Continuum Waves</div>
+            <p class="text-[var(--muted-foreground)]">2 free KG fields + C_circle via RATTLE in ℝ²: control drops 88.41%, kink M=1.9992, perturbation radiates 99.84%, breather M=3.1995.</p>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1.5">
+            <div class="flex items-center justify-between font-mono"><span>forces-stage4-5</span><span class="text-[var(--success)]">DONE · 2.00s</span></div>
+            <div class="font-medium text-sm">Stages IV–V &amp; Proofs</div>
+            <p class="text-[var(--muted-foreground)]">KK repulsion (5.02→10.58), K–K̄ capture (T_B=37.24 vs 36.90), Casimir L⁻² (0.167% at M=1200) vs shadowing L⁰, Props 13.2–13.4.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Thesis & Theory Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <h2 class="text-sm font-semibold">The Decisive Breakthrough (§19 → v0.2 Prop. 13.3)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            v0.1 warned that describing an object with enough rules is trivial unless a simple restriction <em>generates</em> enduring, localized structure without presupposing it. We put that to the test with <strong>zero force terms and zero interactions</strong>:
+          </p>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 font-mono text-xs text-center space-y-1">
+            <div>L_free = ½ Σ [(∂ₜψₐ)² − (∂ₓψₐ)² − mₐ²ψₐ²],  a ∈ {1, 2}</div>
+            <div class="text-[var(--primary)] font-semibold">+ one pointwise constraint  C_circle : ψ₁² + ψ₂² = 1</div>
+            <div class="text-[var(--muted-foreground)]">⇒ emergent scale  μ = √(m₂² − m₁²)</div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Without editing L_free, enforcing C_circle through the holonomic Lagrange multiplier λ(x,t) yields exact Sine-Gordon dynamics (φ = 2θ, Ψ = (cosθ, sinθ)): non-oscillating kinks (M_K = 2μ), self-localizing trivial-vacuum breathers (M_B = 4μη), and Yukawa-range forces (U_int = ±8μ e⁻ᶸᴿ) — all with zero fitted parameters.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <h2 class="text-sm font-semibold">Restored §1 · Four Levels of Claims Hierarchy</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Level</th><th class="py-1.5 pr-2">Category</th><th class="py-1.5">v0.2 Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-2 pr-2 font-mono text-[var(--primary)]">L1</td><td class="py-2 pr-2 font-medium">Ontological Hypothesis</td><td class="py-2 text-[var(--muted-foreground)]">H1 (open), H2 (realized classically), H3 (realized in 1+1D)</td></tr>
+                <tr><td class="py-2 pr-2 font-mono text-[var(--primary)]">L2</td><td class="py-2 pr-2 font-medium">Modeling Axiom</td><td class="py-2 text-[var(--muted-foreground)]">A0–A5: Ω, ∩Cᵢ, ~, Φₜ, κ_𝒫(S,E), metric d &amp; stability</td></tr>
+                <tr><td class="py-2 pr-2 font-mono text-[var(--primary)]">L3</td><td class="py-2 pr-2 font-medium">Mathematical Theorem</td><td class="py-2 text-[var(--muted-foreground)]">Props 13.1 (v0.1) + 13.2, 13.3, 13.4 (proved in v0.2)</td></tr>
+                <tr><td class="py-2 pr-2 font-mono text-[var(--primary)]">L4</td><td class="py-2 pr-2 font-medium">Empirical Prediction</td><td class="py-2 text-[var(--muted-foreground)]">FGR δ², M_K=2μ, M_B=4μη, μ-collapse, L⁻² vs L⁰</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">A Level 3 proof in a toy model never automatically elevates Level 1 ontology — keeping all four layers explicit protects the theory against circularity.</p>
+        </div>
+      </div>
+
+      <!-- A0-A5 & H1-H3 Pills -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4">
+        <h2 class="text-sm font-semibold mb-3">Axiom &amp; Hypothesis Architecture</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 text-xs">
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-mono text-[var(--primary)]">A0</div><div class="text-[var(--muted-foreground)]">Explicit Ω</div></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-mono text-[var(--primary)]">A1</div><div class="text-[var(--muted-foreground)]">A = ∩Cᵢ</div></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-mono text-[var(--primary)]">A2</div><div class="text-[var(--muted-foreground)]">Identity ~</div></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-mono text-[var(--primary)]">A3</div><div class="text-[var(--muted-foreground)]">Map Φₜ</div></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-mono text-[var(--primary)]">A4</div><div class="text-[var(--muted-foreground)]">Locality κ_𝒫</div></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-mono text-[var(--primary)]">A5</div><div class="text-[var(--muted-foreground)]">Stability d</div></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--primary)]"><div class="font-mono text-[var(--primary)]">H1</div><div class="text-[var(--muted-foreground)]">Objects=C</div></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--success)]"><div class="font-mono text-[var(--success)]">H2 ✓</div><div class="text-[var(--muted-foreground)]">Breathers</div></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--success)]"><div class="font-mono text-[var(--success)]">H3 ✓</div><div class="text-[var(--muted-foreground)]">Forces=C</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Stage I Discrete Universe -->
+    <section id="tab-stage1" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Nested 6-Step Coherence Funnel (§10 &amp; §14)</h2>
+            <select id="s1FunnelSel" class="text-xs rounded border border-[var(--border)] bg-[var(--background)] px-2 py-1">
+              <option value="r232_funnel">Rule 232 (Majority Domains)</option>
+              <option value="r184_funnel">Rule 184 (Ballistic Flow)</option>
+            </select>
+          </div>
+          <canvas id="s1FunnelCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:230px;"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)]">Normalized allowed-set spread W(Aₙ) = |Aₙ|/256 shrinks monotonically to a single equivalence class at A₅, while 1-bit healing peaks at A₃ (0.75 in R232, 0.846 in R184) before dropping to 0 on over-selected A₅ and collapsing to ∅ at A₆.</p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Interactive 8-Cell Cyclic Ring CA Visualizer</h2>
+            <select id="orbitSel" class="text-xs rounded border border-[var(--border)] bg-[var(--background)] px-2 py-1 max-w-full"></select>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <canvas id="ringCanvas" class="block shrink-0" width="210" height="210" style="width:210px;height:210px;"></canvas>
+            <div class="space-y-2 text-xs min-w-0 flex-1">
+              <div id="orbitMeta" class="font-mono text-[var(--primary)]"></div>
+              <p id="orbitDesc" class="text-[var(--muted-foreground)]"></p>
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono">
+                <div class="text-[var(--muted-foreground)]">State x(t):</div>
+                <div id="orbitBits" class="text-base tracking-widest mt-0.5"></div>
+              </div>
+              <div class="flex gap-2">
+                <button id="orbitStep" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">Step t+1</button>
+                <button id="orbitPlay" class="px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Play</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <h2 class="text-sm font-semibold">Exhaustive 14-Restriction Ensemble Census (k = 1…5, N = 3,472 intersections / rule)</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+          <canvas id="s1CensusCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:220px;"></canvas>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse font-mono tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Rule</th><th class="py-1.5 pr-2">Inv</th><th class="py-1.5 pr-2">FP / Osc</th><th class="py-1.5 pr-2">Cls-Fix</th><th class="py-1.5">Robust (h₁≥0.5)</th>
+                </tr>
+              </thead>
+              <tbody id="s1CensusBody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+            <p class="text-xs text-[var(--muted-foreground)] mt-2">Key finding: Compatibility drops 100.0% → 97.8% → 89.6% → 71.3% → 49.2% (2,127 compatible total). Exact particle conservation in Rule 184 produces 1,683 invariant sets (more than R232!), yet blocks 1-bit flip healing — leaving only 102 robust sets vs 921 in majority-vote Rule 232, and 0 in Rule 54 &amp; chaotic Rule 30.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Stage II Graph Locality -->
+    <section id="tab-stage2" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Subsystem Retention P_S(t) — 64-Node Unitary Graph</h2>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">RK4 dt=0.004 · norm err 1.46e−10</span>
+          </div>
+          <canvas id="s2RetCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:245px;"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)]">Surprise discovery: at bath hopping J_E=1.0 (band [−2,+2]), the diamond's upper symmetric mode E₊=2.886 lies <em>outside</em> the band, creating an exact Tamm bound state (floor P_S(∞)=0.6086) — a <strong>5th confinement mechanism</strong>! Opening the bath band to J_E=2.0 lets the unconstrained wave escape cleanly to P_S(24)=0.0269.</p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Diamond Port &amp; κ_𝒫(S,E) Protocol Switcher</h2>
+            <select id="s2ProtoSel" class="text-xs rounded border border-[var(--border)] bg-[var(--background)] px-2 py-1">
+              <option value="cls">Open-Port CLS (Proto A: κ=0)</option>
+              <option value="sym">Symmetric Probe (Proto B: κ=0)</option>
+              <option value="grad_w">Weak Gradient δ=0.15 (κ=0.129)</option>
+              <option value="grad_s">Strong Gradient δ=0.60 (κ=0.805)</option>
+              <option value="grav">Grav-Analog Readout (O_grav=1.0)</option>
+            </select>
+          </div>
+          <canvas id="s2DiamondCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:175px;"></canvas>
+          <div id="s2ProtoInfo" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <h2 class="text-sm font-semibold">Fermi's Golden Rule Scaling Γ(δ) ∝ δ² (J_E = 1.0)</h2>
+          <canvas id="s2FgrCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:200px;"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)]">Log-log fit on δ ∈ [0.02, 0.15] gives slope <strong>1.99627</strong> (R² = 0.9999987) and prefactor C = 0.26665 vs exact analytic 9√7/88 = <strong>0.27059</strong>.</p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <h2 class="text-sm font-semibold">Restored §8 · Five Confinement Mechanisms</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Mechanism</th><th class="py-1.5 pr-2">Port</th><th class="py-1.5 pr-2">κ_𝒫 Behavior</th><th class="py-1.5">Verified Metric</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-1.5 pr-2 font-medium">Closed Loop</td><td class="py-1.5 pr-2">Cyclic</td><td class="py-1.5 pr-2">Zero orthogonal</td><td class="py-1.5 text-[var(--muted-foreground)]">Stage I R184/R54</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium">Mirror Barrier</td><td class="py-1.5 pr-2">J_link=0.22</td><td class="py-1.5 pr-2">e⁻ᴦᵗ leak</td><td class="py-1.5 text-[var(--muted-foreground)]">P_S(24)=0.819, R²=0.9991</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium">Disconnection</td><td class="py-1.5 pr-2">Severed (0)</td><td class="py-1.5 pr-2">0 for all states</td><td class="py-1.5 text-[var(--muted-foreground)]">P_S≡1.0, Ω=4.272</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium text-[var(--primary)]">Interference CLS</td><td class="py-1.5 pr-2">Wide open (1)</td><td class="py-1.5 pr-2">0 sym / δ² asym</td><td class="py-1.5 text-[var(--muted-foreground)]">P_S≡1.0, max|ψ_E|=0</td></tr>
+                <tr><td class="py-1.5 pr-2 font-medium text-[var(--warning)]">Bandgap Bound*</td><td class="py-1.5 pr-2">Wide open (1)</td><td class="py-1.5 pr-2">No bath modes</td><td class="py-1.5 text-[var(--muted-foreground)]">E_b=2.956, P_S(∞)=0.609</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">*5th mechanism discovered empirically during Stage II.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Stage III Continuum Emergence -->
+    <section id="tab-stage3" class="tab-panel hidden space-y-5">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div class="flex flex-wrap items-center gap-1.5" id="s3ModeBtns">
+            <button data-mode="free" class="px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)]">Exp A: Free Dispersion</button>
+            <button data-mode="kink" class="px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)]">Exp B: Static Kink</button>
+            <button data-mode="pkink" class="px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)]">Exp C: Perturbed Kink (§6)</button>
+            <button data-mode="breather" class="px-2.5 py-1 rounded text-xs border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Exp D: Breather (H2)</button>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono tabular-nums">
+            <button id="s3Play" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Pause</button>
+            <button id="s3Reset" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Reset</button>
+            <span id="s3Readout" class="text-[var(--muted-foreground)]">t=0.0</span>
+          </div>
+        </div>
+        <canvas id="s3Canvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:280px;"></canvas>
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="s3Caption">Live symplectic RATTLE solver integrating (ψ₁, ψ₂) directly in ℝ² with zero interaction term in L_free.</span>
+          <span id="s3Err" class="font-mono tabular-nums">max|‖Ψ‖²−1|=0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <h2 class="text-sm font-semibold">Verified Stage III Results (N_x = 401, dx = 0.1, dt = 0.02)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse font-mono tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Experiment</th><th class="py-1.5 pr-2">Result</th><th class="py-1.5">Precision</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-1.5 pr-2 font-sans">A. Control (OFF)</td><td class="py-1.5 pr-2">Peak E −88.41%</td><td class="py-1.5 text-[var(--muted-foreground)]">core |x|≤4: 33.46%</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans">B. Static Kink</td><td class="py-1.5 pr-2">M_K = 1.999168</td><td class="py-1.5 text-[var(--success)]">0.0416% vs 2.0</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans">B. λ(0) multiplier</td><td class="py-1.5 pr-2">λ(0) = 2.995850</td><td class="py-1.5 text-[var(--muted-foreground)]">exact m₁²+2μ²=3.0</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans">C. S¹ Perturbation</td><td class="py-1.5 pr-2">Core min 95.43%</td><td class="py-1.5 text-[var(--success)]">99.84% radiated out</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans">D. Breather (H2)</td><td class="py-1.5 pr-2">M_B = 3.199453</td><td class="py-1.5 text-[var(--success)]">0.0171% vs 3.2</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans">D. 3T_B Recurrence</td><td class="py-1.5 pr-2">Core 99.72%</td><td class="py-1.5 text-[var(--success)]">max err 6.30e−4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <h2 class="text-sm font-semibold">Dispersion Collapse vs Trivial-Vacuum Self-Localization</h2>
+          <canvas id="s3CompareCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:200px;"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)]">Exp A peak energy (normalized) collapses to 11.6% by t=16, while Exp D's breather keeps 99.72%–99.92% of its energy inside |x|≤5 across 3 full oscillation periods (t=31.42) with (+1,0) vacuum on both boundaries (err 6.0e−7).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Stages IV-V Emergent Forces & Scaling -->
+    <section id="tab-stage45" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <h2 class="text-sm font-semibold">Dynamic Soliton Separation R(t) from Rest (R₀ = 5.0)</h2>
+          <canvas id="s4TrajCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:240px;"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)]">Zero interaction term in L_free! Solely via λ(x,t), Kink+Kink repel monotonically (5.022 → 10.579; flux a_R=0.02667 vs analytic 0.02695), while Kink+Antikink attract, collide at t=9.24 (peak E_mid=1.922), and capture into a bound breather (core |x|≤6: 99.94%, T_B=37.24 vs analytic 36.90).</p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <h2 class="text-sm font-semibold">Prop. 13.4 · Negative-Force Scaling (log-log |F(L)|)</h2>
+          <canvas id="s5CasimirCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:240px;"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)]">Sharp falsifiable separation of §11's two negative-force hypotheses: H3a discrete Casimir modal exclusion scales as <strong>L⁻²</strong> (M=1200 slope −2.0114, 0.167% from π/24 at L=20), whereas H3b incoherent flux shadowing is strictly <strong>L⁰</strong> (−0.2500).</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <h2 class="text-sm font-semibold">Stage V · Parameter-Free Scaling Collapse (μ = 1.0 → 2.0)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse font-mono tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Observable</th><th class="py-1.5 pr-2">μ = 1 (m₂=√2)</th><th class="py-1.5 pr-2">μ = 2 (m₂=√5)</th><th class="py-1.5">Theory</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-1.5 pr-2 font-sans">Kink mass M_K</td><td class="py-1.5 pr-2">1.999167</td><td class="py-1.5 pr-2">3.998335</td><td class="py-1.5 text-[var(--success)]">2μ (0.0416%)</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans">KK decay rate</td><td class="py-1.5 pr-2">0.97160</td><td class="py-1.5 pr-2">1.94321</td><td class="py-1.5">μ (R²=0.99985)</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans">K–K̄ decay rate</td><td class="py-1.5 pr-2">1.02291</td><td class="py-1.5 pr-2">2.04583</td><td class="py-1.5">μ (R²=0.99993)</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans">Force range ξ</td><td class="py-1.5 pr-2">1.000</td><td class="py-1.5 pr-2">0.500</td><td class="py-1.5 text-[var(--primary)]">1/μ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Max relative difference of rescaled collapse U_int(R; μ=2)/2 vs U_int(2R; μ=1): <strong>1.66 × 10⁻¹³</strong> (machine precision).</p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <h2 class="text-sm font-semibold">Finite-Box Casimir Precision (M = 240 vs M = 1200)</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">M=240, L=20</div>
+              <div class="text-lg font-semibold mt-1">L²|F| = 0.12694</div>
+              <div class="text-[var(--success)] mt-0.5">0.291% vs EM fin-box</div>
+              <div class="text-[var(--muted-foreground)]">image term −4/(M−L)² = −3.31%</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">M=1200, L=20</div>
+              <div class="text-lg font-semibold mt-1">L²|F| = 0.13112</div>
+              <div class="text-[var(--success)] mt-0.5">0.167% vs π/24</div>
+              <div class="text-[var(--muted-foreground)]">π/24 = 0.130900</div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">The Dirichlet-kernel identity ∑ sin(nπ/2d) = ½cot(π/4d) − ½ cancels the extensive UV bulk term 2M/π identically, leaving the exact universal −π/(24L²) Casimir force.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Formal v0.2 & Safeguards -->
+    <section id="tab-formal" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <h2 class="text-sm font-semibold">Propositions 13.1–13.4 (Plain Intuition + Formal Core)</h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-mono text-[var(--primary)]">Prop. 13.1 (v0.1) — Identity Preservation</div>
+              <p class="text-[var(--muted-foreground)] mt-1">If A is forward-invariant under Φₜ and lies inside one equivalence class [x], then identity persists for all t ≥ 0. Sound, but assumes A exists.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-mono text-[var(--primary)]">Prop. 13.2 (v0.2) — Protocol-Relative Operational Locality</div>
+              <p class="text-[var(--muted-foreground)] mt-1">With open port H_SE ≠ 0, a dark subspace gives κ_𝒫₁ = 0 for symmetry-preserving probes, yet κ_𝒫₂ &gt; 0 with Fermi golden rule Γ(δ) = O(δ²) under symmetry-breaking gradients, and O_grav = ⟨Π_S⟩ = 1 &gt; 0 always.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-mono text-[var(--success)]">Prop. 13.3 (v0.2) — Generative Continuum Emergence</div>
+              <p class="text-[var(--muted-foreground)] mt-1">Two free linear 1D KG fields (m₁&lt;m₂) + C_circle (ψ₁²+ψ₂²=1) obey exact Sine-Gordon φ_tt − φ_xx + μ²sinφ = 0 (μ=√(m₂²−m₁²)), yielding kinks (M_K=2μ), breathers (M_B=4μη), and forces U_int = ±8μe⁻ᶸᴿ with zero fitted parameters.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-mono text-[var(--primary)]">Prop. 13.4 (v0.2) — Negative-Force Separation in 1D</div>
+              <p class="text-[var(--muted-foreground)] mt-1">Hard-pin modal exclusion (H3a) scales as −π/(24L²) + image term (γ=2); incoherent 1D flux shadowing (H3b) scales as −αI₀ (γ=0). Operationally falsifiable.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <h2 class="text-sm font-semibold">§14 Failure-Mode Audit (All 9 Safeguards Verified)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--success)] font-mono">✓</span> <strong>Triviality:</strong> C_circle does not encode sinφ or Yukawa tails.</div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--success)] font-mono">✓</span> <strong>Circularity:</strong> RATTLE evolves (ψ₁,ψ₂) in ℝ², never φ.</div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--success)] font-mono">✓</span> <strong>Inconsistency:</strong> Funnel step 6 = ∅; k=5 compat = 49.2%.</div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--success)] font-mono">✓</span> <strong>Over-selection:</strong> Robustness collapses on A₅ and R54/R30.</div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--success)] font-mono">✓</span> <strong>Equivalence:</strong> Explicit Z₈ shifts, dark subspace, core E.</div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--success)] font-mono">✓</span> <strong>Standing wave:</strong> Exp A drops 88.4%; Exp D stays 99.7%.</div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--success)] font-mono">✓</span> <strong>Oscillation:</strong> Static kink &amp; R232 persist without cycle.</div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--success)] font-mono">✓</span> <strong>Mismatch:</strong> Separates L⁻², L⁰, and e⁻ᶸᴿ mechanisms.</div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] sm:col-span-2"><span class="text-[var(--success)] font-mono">✓</span> <strong>Invisibility:</strong> κ_port=0 coexists with κ_grad=0.805 &amp; O_grav=1.0.</div>
+          </div>
+
+          <h2 class="text-sm font-semibold pt-2">§15 Formalization Boundary &amp; v0.3 Roadmap</h2>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong>Still open (honest limit):</strong> v0.2 is classical and 1+1D. Next decisive challenges for v0.3: (1) evade Derrick's theorem in 3+1D via S²/S³ constraints + Q-ball rotation, Skyrme/Hopf terms, or gauge coupling; (2) derive long-range 1/r² forces from local phase-equivalence constraints; (3) quantize the constrained doublet (nonlinear sigma model); (4) explain the origin of C_circle itself.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+        <h2 class="text-sm font-semibold">Restored §18 · Quick Symbol Glossary</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs font-mono">
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">Ω</span> <span class="font-sans text-[var(--muted-foreground)]">Possibility space</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">Cᵢ, A</span> <span class="font-sans text-[var(--muted-foreground)]">Restriction, ∩Cᵢ</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">~, [x]</span> <span class="font-sans text-[var(--muted-foreground)]">Equivalence class</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">Φₜ</span> <span class="font-sans text-[var(--muted-foreground)]">Evolution map</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">W(A)</span> <span class="font-sans text-[var(--muted-foreground)]">Spread |A|/|Ω|</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">κ_𝒫</span> <span class="font-sans text-[var(--muted-foreground)]">Protocol coupling</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">Γ(δ)</span> <span class="font-sans text-[var(--muted-foreground)]">FGR escape rate</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">λ(x,t)</span> <span class="font-sans text-[var(--muted-foreground)]">Multiplier field</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">μ, ξ</span> <span class="font-sans text-[var(--muted-foreground)]">√(m₂²−m₁²), 1/μ</span></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><span class="text-[var(--primary)]">M_K, M_B</span> <span class="font-sans text-[var(--muted-foreground)]">2μ, 4μη masses</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] pt-3 flex flex-wrap justify-between gap-2">
+      <span>Repository: Alexdere/constraint-first-theory · Pure Python 3.12 stdlib</span>
+      <span>Interactive live simulation embedded directly inside this standalone artifact</span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"meta":{"verifications":26,"passed":true,"runtime":26.47,"timings":{"stage1_discrete_universe.py":0.11,"stage2_graph_locality.py":23.2,"stage3_continuum_emergence.py":1.16,"stage4_5_interactions.py":2.0}},"s1":{"r232_funnel":[{"step":1,"label":"A_1","n":238,"W":0.9297,"cls":32,"inv":false,"h1":0.0,"dyn":"non_invariant"},{"step":2,"label":"A_2","n":80,"W":0.3125,"cls":11,"inv":false,"h1":0.6471,"dyn":"non_invariant"},{"step":3,"label":"A_3","n":44,"W":0.1719,"cls":6,"inv":true,"h1":0.75,"dyn":"invariant_fixed_point"},{"step":4,"label":"A_4","n":12,"W":0.0469,"cls":2,"inv":true,"h1":0.0,"dyn":"invariant_fixed_point"},{"step":5,"label":"A_5","n":8,"W":0.0312,"cls":1,"inv":true,"h1":0.0,"dyn":"invariant_fixed_point"},{"step":6,"label":"A_6","n":0,"W":0.0,"cls":0,"inv":false,"h1":null,"dyn":"empty"}],"r184_funnel":[{"step":1,"label":"A_1","n":238,"W":0.9297,"cls":32,"inv":true,"h1":0.0,"dyn":"invariant_recurrent_or_mixed"},{"step":2,"label":"A_2","n":122,"W":0.4766,"cls":17,"inv":true,"h1":0.4286,"dyn":"invariant_recurrent_or_mixed"},{"step":3,"label":"A_3","n":38,"W":0.1484,"cls":6,"inv":true,"h1":0.8462,"dyn":"invariant_translating_class_fixed"},{"step":4,"label":"A_4","n":12,"W":0.0469,"cls":2,"inv":true,"h1":0.0,"dyn":"invariant_translating_class_fixed"},{"step":5,"label":"A_5","n":4,"W":0.0156,"cls":1,"inv":true,"h1":0.0,"dyn":"invariant_translating_class_fixed"},{"step":6,"label":"A_6","n":0,"W":0.0,"cls":0,"inv":false,"h1":null,"dyn":"empty"}],"compat":{"k=1":{"tot":14,"comp":14,"single":0},"k=2":{"tot":91,"comp":89,"single":3},"k=3":{"tot":364,"comp":326,"single":62},"k=4":{"tot":1001,"comp":714,"single":290},"k=5":{"tot":2002,"comp":984,"single":604}},"census":{"rule_232":{"name":"Rule 232","regime":"Local Majority Vote","inv":1374,"fp":888,"osc":486,"cls_fix":1021,"rob":921,"nt_rob":254},"rule_184":{"name":"Rule 184","regime":"Particle-Conserving Ballistic Flow","inv":1683,"fp":667,"osc":1016,"cls_fix":1564,"rob":102,"nt_rob":102},"rule_54":{"name":"Rule 54","regime":"Localized Oscillatory / Glider Structures","inv":670,"fp":460,"osc":210,"cls_fix":545,"rob":0,"nt_rob":0},"rule_30":{"name":"Rule 30","regime":"Chaotic Control","inv":708,"fp":583,"osc":125,"cls_fix":583,"rob":0,"nt_rob":0}},"orbits":[{"rule":232,"name":"Rule 232","label":"Single-domain fixed point (Funnel A_5)","desc":"Selected at step 5 of the Rule 232 funnel. Strictly static: Φ(x) = x for all 8 shifts.","mp":1,"cp":1,"states":["00001111","00001111"]},{"rule":232,"name":"Rule 232","label":"Double-domain fixed point","desc":"Two symmetric 2-bit domains; strictly static under majority vote, brittle to 1-bit flips.","mp":1,"cp":1,"states":["00110011","00110011"]},{"rule":232,"name":"Rule 232","label":"Checkerboard blinker (period-2)","desc":"Rare oscillating class in majority vote on an even ring: 01010101 ↔ 10101010.","mp":2,"cp":1,"states":["01010101","10101010","01010101"]},{"rule":184,"name":"Rule 184","label":"Ballistic 2-particle wave (Funnel A_5)","desc":"Selected at step 5 of the Rule 184 funnel. Microscopic state shifts right (period 4) while [Φ_1(x)] = [x].","mp":4,"cp":1,"states":["00010001","10001000","01000100","00100010","00010001"]},{"rule":184,"name":"Rule 184","label":"Asymmetric 2-particle ballistic flow","desc":"Microscopic state cycles through all 8 rotations (period 8) while staying in one equivalence class.","mp":8,"cp":1,"states":["00001001","10000100","01000010","00100001","10010000","01001000","00100100","00010010","00001001"]},{"rule":184,"name":"Rule 184","label":"Half-filled alternating traffic wave","desc":"Maximal jam-free flow on N=8: microscopic period 2, class period 1.","mp":2,"cp":1,"states":["01010101","10101010","01010101"]},{"rule":54,"name":"Rule 54","label":"Localized symmetric breather","desc":"Rule 54 period-2 breather: microscopic state toggles between 00110011 and 11001100 (same equivalence class).","mp":2,"cp":1,"states":["00110011","11001100","00110011"]},{"rule":54,"name":"Rule 54","label":"Translating localized glider","desc":"Rule 54 glider structure: period 8 microscopically, class period 1.","mp":8,"cp":1,"states":["00010111","10111000","11000101","00101110","01110001","10001011","01011100","11100010","00010111"]}]},"s2":{"t":[0.0,0.48,0.96,1.44,1.92,2.4,2.88,3.36,3.84,4.32,4.8,5.28,5.76,6.24,6.72,7.2,7.68,8.16,8.64,9.12,9.6,10.08,10.56,11.04,11.52,12.0,12.48,12.96,13.44,13.92,14.4,14.88,15.36,15.84,16.32,16.8,17.28,17.76,18.24,18.72,19.2,19.68,20.16,20.64,21.12,21.6,22.08,22.56,23.04,23.52,24.0],"je2_open":[1.0,0.9798,0.8589,0.8076,0.789,0.6587,0.6103,0.5977,0.4929,0.4446,0.439,0.385,0.3596,0.3496,0.3056,0.2877,0.2805,0.2448,0.2268,0.221,0.1979,0.1849,0.1779,0.16,0.1506,0.1449,0.1305,0.1221,0.1175,0.1071,0.1003,0.0957,0.0876,0.0822,0.0783,0.0717,0.0672,0.064,0.059,0.0553,0.0524,0.0485,0.0455,0.0431,0.0398,0.0374,0.0353,0.0327,0.0307,0.0289,0.0269],"je1_open":[1.0,0.979,0.8407,0.7893,0.8508,0.7261,0.6794,0.7276,0.6316,0.6298,0.6604,0.6141,0.6411,0.6244,0.6026,0.6353,0.6022,0.6081,0.6273,0.6003,0.6239,0.6198,0.6069,0.6293,0.6087,0.6124,0.6215,0.6002,0.6161,0.6105,0.6015,0.6188,0.6046,0.6102,0.6181,0.6041,0.6176,0.6122,0.606,0.6179,0.6047,0.6093,0.6132,0.6019,0.6134,0.6085,0.6055,0.6158,0.6058,0.6113,0.6138],"je2_mirror":[1.0,0.999,0.9921,0.9875,0.9873,0.9803,0.9751,0.975,0.9683,0.9626,0.9625,0.9565,0.9507,0.9507,0.9452,0.939,0.9389,0.9338,0.9272,0.9271,0.9226,0.9159,0.9157,0.9117,0.9049,0.9044,0.9009,0.8938,0.893,0.8901,0.8831,0.8821,0.8796,0.8726,0.8713,0.8692,0.8622,0.8605,0.8589,0.852,0.85,0.8488,0.8421,0.8398,0.8388,0.8322,0.8294,0.8288,0.8226,0.8195,0.8191],"je1_cls":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"je1_grad015":[1.0,1.0,0.9995,0.9972,0.9947,0.9936,0.9908,0.9866,0.9846,0.9842,0.983,0.9803,0.9764,0.9724,0.9679,0.9635,0.961,0.9598,0.9585,0.9567,0.9542,0.9508,0.9463,0.9417,0.9385,0.9363,0.9346,0.9335,0.9321,0.9297,0.926,0.9217,0.918,0.9147,0.9124,0.9113,0.9104,0.9087,0.9059,0.9023,0.8982,0.8941,0.8909,0.889,0.8879,0.8867,0.8851,0.8825,0.8789,0.8746,0.8708],"je1_grad060":[1.0,0.9998,0.9918,0.9589,0.9269,0.918,0.8904,0.849,0.8275,0.8124,0.7868,0.7389,0.6864,0.655,0.6307,0.6121,0.6041,0.5929,0.5702,0.5324,0.4965,0.4762,0.4619,0.4548,0.4516,0.4423,0.4232,0.3942,0.3709,0.359,0.3518,0.3505,0.3483,0.3391,0.321,0.2974,0.2814,0.2736,0.2705,0.2717,0.2699,0.2619,0.2466,0.2296,0.2201,0.2161,0.2163,0.2183,0.216,0.2084,0.1953],"fgr_pts":[{"delta":0.02,"Gamma_num":0.00010806,"Gamma_FGR_exact":0.00010824},{"delta":0.04,"Gamma_num":0.00043203,"Gamma_FGR_exact":0.00043294},{"delta":0.06,"Gamma_num":0.00097134,"Gamma_FGR_exact":0.00097412},{"delta":0.08,"Gamma_num":0.00172501,"Gamma_FGR_exact":0.00173176},{"delta":0.1,"Gamma_num":0.00269167,"Gamma_FGR_exact":0.00270588},{"delta":0.15,"Gamma_num":0.00602716,"Gamma_FGR_exact":0.00608823},{"delta":0.2,"Gamma_num":0.01063982,"Gamma_FGR_exact":0.01082353},{"delta":0.3,"Gamma_num":0.02339412,"Gamma_FGR_exact":0.02435294},{"delta":0.45,"Gamma_num":0.04984097,"Gamma_FGR_exact":0.05479411},{"delta":0.6,"Gamma_num":0.08314249,"Gamma_FGR_exact":0.09741175},{"delta":0.8,"Gamma_num":0.12579742,"Gamma_FGR_exact":0.17317645}]},"s3":{"exp_a_t":[0.0,0.8,1.6,2.4,3.2,4.0,4.8,5.6,6.4,7.2,8.0,8.8,9.6,10.4,11.2,12.0,12.8,13.6,14.4,15.2,16.0],"exp_a_peak":[1.0012,1.3121,0.7457,0.727,0.5003,0.3707,0.3367,0.3109,0.2668,0.2217,0.2219,0.2083,0.1787,0.1705,0.1666,0.1532,0.1379,0.1372,0.1308,0.1196,0.1161],"exp_d_t":[0.0,1.04,2.08,2.62,3.64,4.68,5.24,6.24,7.28,8.32,9.36,10.4,10.92,11.96,13.0,14.04,15.08,16.12,17.16,18.2,19.24,20.28,21.32,22.36,23.4,24.44,25.48,26.52,27.56,28.6,29.64,30.68,31.42],"exp_d_core":[0.9972,0.9979,0.9991,0.9992,0.9986,0.9974,0.9972,0.9979,0.9991,0.9992,0.9981,0.9972,0.9973,0.9985,0.9992,0.9987,0.9975,0.9973,0.9985,0.9992,0.9988,0.9975,0.9973,0.9984,0.9992,0.9989,0.9976,0.9973,0.9984,0.9992,0.9989,0.9976,0.9972]},"s4":{"kk_traj":[[0,5.022],[0.88,5.042],[1.76,5.100],[2.64,5.194],[3.52,5.318],[4.4,5.472],[5.28,5.650],[6.16,5.850],[7.04,6.067],[7.92,6.297],[8.8,6.537],[9.68,6.786],[10.56,7.041],[11.44,7.302],[12.32,7.567],[13.2,7.835],[14.08,8.105],[14.96,8.376],[15.84,8.649],[16.72,8.924],[17.6,9.198],[18.48,9.474],[19.36,9.750],[20.24,10.026],[21.12,10.302],[22.0,10.579]],"kbk_traj":[[0,5.022],[0.88,5.002],[1.76,4.940],[2.64,4.831],[3.52,4.667],[4.4,4.439],[5.28,4.136],[6.16,3.739],[7.04,3.218],[7.92,2.526],[8.36,2.117],[8.8,1.721],[9.24,1.492],[9.68,1.594],[10.12,1.948],[10.56,2.367],[11.0,2.759],[11.44,3.103],[12.32,3.655],[13.2,4.068],[14.08,4.380],[14.96,4.618],[15.84,4.795],[16.72,4.920],[17.6,4.997],[18.48,5.028],[19.36,5.014],[20.24,4.956],[21.12,4.852],[22.0,4.699]],"casimir_240":[[8,0.002072],[10,0.001314],[12,0.000906],[14,0.000661],[16,0.000503],[18,0.000395],[20,0.000317],[24,0.000216],[28,0.000156],[32,0.000116],[36,0.000089],[40,0.000069]],"casimir_1200":[[8,0.002082],[10,0.001324],[12,0.000916],[14,0.000671],[16,0.000513],[18,0.000405],[20,0.000328],[24,0.000227],[28,0.000167],[32,0.000128],[36,0.000101],[40,0.000081]],"shadow_F":0.25}};
+
+    // Theme helpers
+    function tc() {
+      const cs = getComputedStyle(document.documentElement);
+      const g = (k, fb) => (cs.getPropertyValue(k) || '').trim() || fb;
+      return {
+        bg: g('--background', '#0d1117'),
+        card: g('--card', '#161b22'),
+        fg: g('--foreground', '#e6edf3'),
+        muted: g('--muted-foreground', '#8b949e'),
+        border: g('--card-border', '#30363d'),
+        primary: g('--primary', '#60a5fa'),
+        c1: g('--chart-1', '#3b82f6'),
+        c2: g('--chart-2', '#10b981'),
+        c3: g('--chart-3', '#f59e0b'),
+        c4: g('--chart-4', '#ef4444'),
+        c5: g('--chart-5', '#a855f7'),
+        ok: g('--success', '#22c55e'),
+        warn: g('--warning', '#eab308'),
+        err: g('--error', '#ef4444'),
+      };
+    }
+
+    function prepCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 500, h = canvas.clientHeight || 220;
+      if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
+        canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return {ctx, w, h, col: tc()};
+    }
+
+    // Tabs
+    let activeTab = 'overview';
+    function setTab(id) {
+      activeTab = id;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + id));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.dataset.tab === id;
+        b.className = on
+          ? 'tab-btn px-3 py-2 rounded-t-lg font-medium border border-b-0 border-[var(--border)] bg-[var(--card)] text-[var(--primary)]'
+          : 'tab-btn px-3 py-2 rounded-t-lg font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      });
+      redrawVisible();
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+    // --- STAGE I ---
+    function drawS1Funnel() {
+      const c = document.getElementById('s1FunnelCanvas'); if (!c || !c.clientWidth) return;
+      const {ctx, w, h, col} = prepCanvas(c);
+      const key = document.getElementById('s1FunnelSel').value;
+      const steps = DATA.s1[key];
+      ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+      const padL=40, padR=40, padT=24, padB=32, pw=w-padL-padR, ph=h-padT-padB;
+      const bw = pw / steps.length * 0.56;
+      steps.forEach((s, i) => {
+        const cx = padL + (i + 0.5) * (pw / steps.length);
+        const bh = s.W * ph;
+        ctx.fillStyle = s.n === 0 ? col.err : (s.inv ? col.c2 : col.c1);
+        ctx.globalAlpha = 0.78;
+        ctx.fillRect(cx - bw/2, padT + ph - bh, bw, Math.max(s.n===0?2:bh, 2));
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = col.fg; ctx.font = '12px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(String(s.n), cx, padT + ph - bh - 5);
+        ctx.fillStyle = col.muted;
+        ctx.fillText('A' + s.step, cx, h - 10);
+      });
+      // h1 return line
+      ctx.strokeStyle = col.c3; ctx.lineWidth = 2; ctx.beginPath();
+      let started = false;
+      steps.forEach((s, i) => {
+        if (s.h1 === null) return;
+        const cx = padL + (i + 0.5) * (pw / steps.length);
+        const py = padT + ph - s.h1 * ph;
+        if (!started) { ctx.moveTo(cx, py); started = true; } else ctx.lineTo(cx, py);
+      });
+      ctx.stroke();
+      steps.forEach((s, i) => {
+        if (s.h1 === null) return;
+        const cx = padL + (i + 0.5) * (pw / steps.length);
+        const py = padT + ph - s.h1 * ph;
+        ctx.fillStyle = col.c3; ctx.beginPath(); ctx.arc(cx, py, 3.5, 0, Math.PI*2); ctx.fill();
+      });
+      ctx.textAlign = 'left'; ctx.font = '12px ui-monospace, monospace';
+      ctx.fillStyle = col.c2; ctx.fillText('Bars: |Aₙ| (green=invariant)', 10, 14);
+      ctx.fillStyle = col.c3; ctx.textAlign = 'right'; ctx.fillText('Line: h₁ return (0→1)', w - 10, 14);
+      ctx.textAlign = 'left';
+    }
+
+    function drawS1Census() {
+      const c = document.getElementById('s1CensusCanvas'); if (!c || !c.clientWidth) return;
+      const {ctx, w, h, col} = prepCanvas(c);
+      ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+      const rules = ['rule_232','rule_184','rule_54','rule_30'];
+      const padL=44, padR=16, padT=26, padB=28, pw=w-padL-padR, ph=h-padT-padB;
+      const maxV = 2127;
+      rules.forEach((r, i) => {
+        const d = DATA.s1.census[r];
+        const gx = padL + i * (pw / 4), gw = pw / 4;
+        const bw = Math.min(28, gw * 0.28);
+        const bars = [[d.inv, col.c1], [d.rob, col.c2]];
+        bars.forEach(([val, color], bi) => {
+          const bh = (val / maxV) * ph;
+          const bx = gx + gw/2 + (bi===0 ? -bw-2 : 2);
+          ctx.fillStyle = color;
+          ctx.fillRect(bx, padT + ph - bh, bw, Math.max(bh, val===0?2:2));
+          ctx.fillStyle = col.fg; ctx.font = '12px ui-monospace, monospace'; ctx.textAlign = 'center';
+          ctx.fillText(String(val), bx + bw/2, padT + ph - bh - 4);
+        });
+        ctx.fillStyle = col.muted; ctx.textAlign = 'center';
+        ctx.fillText('R' + r.split('_')[1], gx + gw/2, h - 8);
+      });
+      ctx.textAlign = 'left'; ctx.font = '12px ui-monospace, monospace';
+      ctx.fillStyle = col.c1; ctx.fillText('■ Invariant', 10, 15);
+      ctx.fillStyle = col.c2; ctx.fillText('■ Robust (h₁≥0.5)', 105, 15);
+    }
+
+    function populateCensusTable() {
+      const tb = document.getElementById('s1CensusBody');
+      tb.innerHTML = ['rule_232','rule_184','rule_54','rule_30'].map(k => {
+        const r = DATA.s1.census[k];
+        return `<tr><td class="py-1.5 pr-2 font-sans font-medium">${r.name}</td><td class="py-1.5 pr-2">${r.inv}</td><td class="py-1.5 pr-2">${r.fp} / ${r.osc}</td><td class="py-1.5 pr-2">${r.cls_fix}</td><td class="py-1.5 font-semibold" style="color:${r.rob>0?'var(--success)':'var(--muted-foreground)'}">${r.rob}</td></tr>`;
+      }).join('');
+    }
+
+    // Ring CA visualizer
+    let orbitIdx = 3, orbitStepIdx = 0, orbitTimer = null;
+    function initOrbits() {
+      const sel = document.getElementById('orbitSel');
+      sel.innerHTML = DATA.s1.orbits.map((o,i) => `<option value="${i}">R${o.rule}: ${o.label}</option>`).join('');
+      sel.value = String(orbitIdx);
+      sel.addEventListener('change', () => { orbitIdx = +sel.value; orbitStepIdx = 0; drawRing(); });
+      document.getElementById('orbitStep').addEventListener('click', () => {
+        const o = DATA.s1.orbits[orbitIdx];
+        orbitStepIdx = (orbitStepIdx + 1) % (o.states.length - 1 || 1);
+        drawRing();
+      });
+      document.getElementById('orbitPlay').addEventListener('click', (e) => {
+        if (orbitTimer) { clearInterval(orbitTimer); orbitTimer = null; e.target.textContent = 'Play'; }
+        else {
+          e.target.textContent = 'Pause';
+          orbitTimer = setInterval(() => {
+            const o = DATA.s1.orbits[orbitIdx];
+            orbitStepIdx = (orbitStepIdx + 1) % (o.states.length - 1 || 1);
+            if (activeTab === 'stage1') drawRing();
+          }, 650);
+        }
+      });
+    }
+    function drawRing() {
+      const c = document.getElementById('ringCanvas'); if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
+      const sz = 210;
+      c.width = sz * dpr; c.height = sz * dpr;
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const col = tc();
+      const o = DATA.s1.orbits[orbitIdx];
+      const bits = o.states[orbitStepIdx] || o.states[0];
+      ctx.clearRect(0, 0, sz, sz);
+      const cx = sz/2, cy = sz/2, R = 74;
+      ctx.strokeStyle = col.border; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke();
+      for (let i = 0; i < 8; i++) {
+        const a = -Math.PI/2 + i * (Math.PI*2/8);
+        const nx = cx + R*Math.cos(a), ny = cy + R*Math.sin(a);
+        const on = bits[i] === '1';
+        ctx.fillStyle = on ? col.primary : col.card;
+        ctx.strokeStyle = on ? col.primary : col.muted;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(nx, ny, 15, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = on ? col.bg : col.fg;
+        ctx.font = 'bold 12px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(bits[i], nx, ny);
+      }
+      ctx.fillStyle = col.muted; ctx.font = '12px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('t = ' + orbitStepIdx, cx, cy - 8);
+      ctx.fillText('p=' + o.mp + ' / cp=' + o.cp, cx, cy + 10);
+      document.getElementById('orbitMeta').textContent = `${o.name} · micro_period=${o.mp}, class_period=${o.cp}`;
+      document.getElementById('orbitDesc').textContent = o.desc;
+      document.getElementById('orbitBits').textContent = bits;
+    }
+
+    // --- STAGE II ---
+    function drawLinePlot(canvasId, series, opts) {
+      const c = document.getElementById(canvasId); if (!c || !c.clientWidth) return;
+      const {ctx, w, h, col} = prepCanvas(c);
+      ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+      const padL = opts.padL||46, padR = 14, padT = 24, padB = 26, pw=w-padL-padR, ph=h-padT-padB;
+      ctx.strokeStyle = col.border; ctx.lineWidth = 1;
+      for (let g=0; g<=4; g++) {
+        const y = padT + (g/4)*ph;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL+pw, y); ctx.stroke();
+      }
+      series.forEach(s => {
+        ctx.strokeStyle = col[s.c] || col.primary;
+        ctx.lineWidth = s.lw || 2;
+        if (s.dash) ctx.setLineDash(s.dash); else ctx.setLineDash([]);
+        ctx.beginPath();
+        s.pts.forEach(([x, y], i) => {
+          const px = padL + ((x - opts.xMin) / (opts.xMax - opts.xMin)) * pw;
+          const py = padT + ph - ((y - opts.yMin) / (opts.yMax - opts.yMin)) * ph;
+          if (i===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      ctx.fillStyle = col.muted; ctx.font = '12px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(opts.yMaxLabel || opts.yMax, padL-5, padT+8);
+      ctx.fillText(opts.yMinLabel || opts.yMin, padL-5, padT+ph);
+      ctx.textAlign = 'left'; ctx.fillText(opts.xMinLabel || opts.xMin, padL, h-7);
+      ctx.textAlign = 'right'; ctx.fillText(opts.xMaxLabel || opts.xMax, padL+pw, h-7);
+      // Legend top row
+      let lx = padL; ctx.textAlign = 'left';
+      series.forEach(s => {
+        if (!s.label) return;
+        ctx.fillStyle = col[s.c] || col.primary;
+        ctx.fillText(s.label, lx, 14);
+        lx += ctx.measureText(s.label).width + 12;
+      });
+    }
+
+    function drawS2() {
+      const t = DATA.s2.t;
+      const zip = (y) => t.map((ti, i) => [ti, y[i]]);
+      drawLinePlot('s2RetCanvas', [
+        {label:'CLS (J=1)', c:'ok', pts: zip(DATA.s2.je1_cls), lw:2.4},
+        {label:'Mirror', c:'c3', pts: zip(DATA.s2.je2_mirror)},
+        {label:'Bound (J_E=1)', c:'c5', pts: zip(DATA.s2.je1_open)},
+        {label:'Grad δ=0.6', c:'c4', pts: zip(DATA.s2.je1_grad060), dash:[4,3]},
+        {label:'Open (J_E=2)', c:'c1', pts: zip(DATA.s2.je2_open)},
+      ], {xMin:0, xMax:24, yMin:0, yMax:1.05, yMaxLabel:'1.0', yMinLabel:'0.0', xMinLabel:'t=0', xMaxLabel:'t=24'});
+
+      const fpts = DATA.s2.fgr_pts;
+      drawLinePlot('s2FgrCanvas', [
+        {label:'Simulated Γ(δ)', c:'c1', pts: fpts.map(p => [Math.log10(p.delta), Math.log10(p.Gamma_num)]), lw:2.4},
+        {label:'Analytic δ²', c:'c3', pts: fpts.map(p => [Math.log10(p.delta), Math.log10(p.Gamma_FGR_exact)]), dash:[5,4]},
+      ], {xMin:-1.75, xMax:-0.05, yMin:-4.1, yMax:-0.7, yMaxLabel:'10⁻⁰·⁷', yMinLabel:'10⁻⁴·¹', xMinLabel:'δ=0.02', xMaxLabel:'δ=0.80', padL:52});
+
+      drawS2Diamond();
+    }
+
+    function drawS2Diamond() {
+      const c = document.getElementById('s2DiamondCanvas'); if (!c || !c.clientWidth) return;
+      const {ctx, w, h, col} = prepCanvas(c);
+      ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+      const mode = document.getElementById('s2ProtoSel').value;
+      const info = {
+        cls: 'Protocol A (Linear Port, J_link=1.0): exact antisymmetric constraint ψ₁+ψ₂=0 cancels hub amplitude ψ₃≡0. κ_port = 0.000, max|ψ_E| = 0.000 despite wide-open port!',
+        sym: 'Protocol B (Symmetric Probe δH₁₁=δH₂₂=+0.2): preserves C_anti symmetry. κ_sym = 0.000, frequency shifts 1.5→1.7 (exact recurrence T′=3.696).',
+        grad_w: 'Protocol C (Weak Gradient δ=±0.15): breaks C_anti; leaks at FGR rate Γ=0.00603 → κ_grad=0.1292 by t=24 (matches 1−e⁻ᴦᵗ=0.1359).',
+        grad_s: 'Protocol C (Strong Gradient δ=±0.60): strongly breaks C_anti; opens the port and drains 80.47% into environment E (κ_grad=0.8047 > 0.80).',
+        grav: 'Protocol D (Universal Quadratic Readout O_grav = Σ_{v∈S}|ψᵥ|²): registers constant O_grav = 1.000 (⟨H⟩=1.5) even while κ_port = 0.000.'
+      };
+      document.getElementById('s2ProtoInfo').textContent = info[mode];
+      const cy = h/2, n0 = [w*0.12, cy], n1 = [w*0.30, cy-46], n2 = [w*0.30, cy+46], n3 = [w*0.48, cy];
+      const bath = [0.62, 0.72, 0.82, 0.92].map(f => [w*f, cy]);
+      const edges = [[n0,n1],[n0,n2],[n1,n3],[n2,n3],[n3,bath[0]],[bath[0],bath[1]],[bath[1],bath[2]],[bath[2],bath[3]]];
+      ctx.strokeStyle = col.border; ctx.lineWidth = 2.5;
+      edges.forEach(([a,b]) => { ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); });
+      // Draw nodes
+      const drawNode = ([x,y], lbl, fill, sub) => {
+        ctx.fillStyle = fill; ctx.strokeStyle = col.border; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col.fg; ctx.font = 'bold 12px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(lbl, x, y);
+        if (sub) { ctx.fillStyle = col.muted; ctx.font = '12px ui-monospace, monospace'; ctx.fillText(sub, x, y + 30); }
+      };
+      const leaking = mode === 'grad_w' || mode === 'grad_s';
+      drawNode(n0, '0', col.card, 'ψ₀=0');
+      drawNode(n1, '1', mode==='grav' ? col.c3 : col.c1, '+1/√2');
+      drawNode(n2, '2', mode==='grav' ? col.c3 : col.c2, '−1/√2');
+      drawNode(n3, '3', leaking ? col.c4 : col.card, leaking ? 'leak!' : 'cancel');
+      bath.forEach((pt, idx) => drawNode(pt, String(4+idx), leaking ? (mode==='grad_s'?col.c4:col.c3) : col.card, idx===3?'…63':''));
+      ctx.fillStyle = col.muted; ctx.font = '12px ui-monospace, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('Subsystem S (diamond)', w*0.06, 18);
+      ctx.fillText('Environment E (60-node bath)', w*0.60, 18);
+    }
+
+    // --- STAGE III LIVE RATTLE PDE ---
+    const Nx = 201, Ldom = 16.0, dx = (2*Ldom)/(Nx-1), dt = 0.025, invDx2 = 1/(dx*dx);
+    const m1sq = 1.0, m2sq = 2.0, mu = 1.0;
+    let p1 = new Float64Array(Nx), p2 = new Float64Array(Nx), v1 = new Float64Array(Nx), v2 = new Float64Array(Nx);
+    let f1 = new Float64Array(Nx), f2 = new Float64Array(Nx), eArr = new Float64Array(Nx), lamArr = new Float64Array(Nx);
+    let s3Mode = 'breather', s3Run = true, s3t = 0, s3E = 0, s3CErr = 0;
+
+    function s3Init(m) {
+      s3Mode = m; s3t = 0;
+      for (let j=0; j<Nx; j++) {
+        const x = -Ldom + j*dx; v1[j]=0; v2[j]=0;
+        if (m==='free') { p1[j]=1; p2[j]=Math.exp(-0.5*x*x); }
+        else if (m==='kink') { const th=2*Math.atan(Math.exp(mu*x)); p1[j]=Math.cos(th); p2[j]=Math.sin(th); }
+        else if (m==='pkink') { const th=2*Math.atan(Math.exp(mu*x))+0.18*Math.exp(-x*x/9)*Math.sin(2.5*x); p1[j]=Math.cos(th); p2[j]=Math.sin(th); }
+        else { const w=0.6, eta=0.8, th=2*Math.atan((eta/w)/Math.cosh(eta*mu*x)); p1[j]=Math.cos(th); p2[j]=Math.sin(th); }
+      }
+      document.querySelectorAll('#s3ModeBtns button').forEach(b => {
+        const on = b.dataset.mode === m;
+        b.className = on
+          ? 'px-2.5 py-1 rounded text-xs border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)]';
+      });
+      s3Calc(); s3Draw();
+    }
+    function s3Force() {
+      for (let j=0; j<Nx; j++) {
+        const jl = j===0?1:j-1, jr = j===Nx-1?Nx-2:j+1;
+        f1[j] = (p1[jl]-2*p1[j]+p1[jr])*invDx2 - m1sq*p1[j];
+        f2[j] = (p2[jl]-2*p2[j]+p2[jr])*invDx2 - m2sq*p2[j];
+      }
+    }
+    function s3Step() {
+      s3Force();
+      if (s3Mode === 'free') {
+        for (let j=0; j<Nx; j++) { v1[j]+=0.5*dt*f1[j]; v2[j]+=0.5*dt*f2[j]; p1[j]+=dt*v1[j]; p2[j]+=dt*v2[j]; }
+        s3Force();
+        for (let j=0; j<Nx; j++) { v1[j]+=0.5*dt*f1[j]; v2[j]+=0.5*dt*f2[j]; }
+      } else {
+        for (let j=0; j<Nx; j++) {
+          const q1=p1[j], q2=p2[j];
+          const w1=q1+dt*(v1[j]+0.5*dt*f1[j]), w2=q2+dt*(v2[j]+0.5*dt*f2[j]);
+          const dot=w1*q1+w2*q2, disc=Math.max(0, dot*dot - (w1*w1+w2*w2-1));
+          const a = -dot + Math.sqrt(disc);
+          const nq1=w1+a*q1, nq2=w2+a*q2;
+          v1[j]=(nq1-q1)/dt; v2[j]=(nq2-q2)/dt; p1[j]=nq1; p2[j]=nq2;
+        }
+        s3Force();
+        for (let j=0; j<Nx; j++) {
+          const tv1=v1[j]+0.5*dt*f1[j], tv2=v2[j]+0.5*dt*f2[j];
+          const nq1=p1[j], nq2=p2[j], pr=tv1*nq1+tv2*nq2;
+          v1[j]=tv1-pr*nq1; v2[j]=tv2-pr*nq2;
+        }
+      }
+      s3t += dt;
+    }
+    function s3Calc() {
+      let sumE=0, mErr=0;
+      for (let j=0; j<Nx; j++) {
+        const jl=j===0?0:j-1, jr=j===Nx-1?Nx-1:j+1, sp=(jr-jl)*dx;
+        const d1=(p1[jr]-p1[jl])/sp, d2=(p2[jr]-p2[jl])/sp;
+        const vsq=v1[j]*v1[j]+v2[j]*v2[j], dsq=d1*d1+d2*d2;
+        const e=0.5*(vsq+dsq+m1sq*p1[j]*p1[j]+m2sq*p2[j]*p2[j])-0.5*m1sq;
+        eArr[j]=e; lamArr[j]=-vsq+dsq+m1sq*p1[j]*p1[j]+m2sq*p2[j]*p2[j];
+        sumE += e*dx*(j===0||j===Nx-1?0.5:1);
+        const ce=Math.abs(p1[j]*p1[j]+p2[j]*p2[j]-1); if (ce>mErr) mErr=ce;
+      }
+      s3E=sumE; s3CErr=mErr;
+    }
+    function s3Draw() {
+      const c = document.getElementById('s3Canvas'); if (!c || !c.clientWidth) return;
+      const {ctx, w, h, col} = prepCanvas(c);
+      ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+      const R = w >= 480 ? Math.min(64, h*0.26) : 0;
+      const padL=32, padR=R?R*2+34:14, padT=22, padB=24, pw=w-padL-padR, ph=h-padT-padB;
+      const zY = padT + ph*0.64;
+      ctx.strokeStyle = col.border; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, zY); ctx.lineTo(padL+pw, zY); ctx.moveTo(padL+pw/2, padT); ctx.lineTo(padL+pw/2, padT+ph); ctx.stroke();
+      // E(x) filled
+      const es = s3Mode==='breather'?2.6:1.8;
+      ctx.beginPath(); ctx.moveTo(padL, zY);
+      for (let j=0; j<Nx; j++) ctx.lineTo(padL+(j/(Nx-1))*pw, zY - (Math.max(0,Math.min(es,eArr[j]))/es)*ph*0.62);
+      ctx.lineTo(padL+pw, zY); ctx.closePath();
+      ctx.fillStyle = col.c3+'33'; ctx.fill();
+      ctx.strokeStyle = col.c3; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let j=0; j<Nx; j++) { const px=padL+(j/(Nx-1))*pw, py=zY-(Math.max(0,Math.min(es,eArr[j]))/es)*ph*0.62; if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py); }
+      ctx.stroke();
+      // lambda(x) dashed
+      if (s3Mode !== 'free') {
+        ctx.strokeStyle = col.c5; ctx.lineWidth = 1.5; ctx.setLineDash([4,3]); ctx.beginPath();
+        for (let j=0; j<Nx; j++) { const px=padL+(j/(Nx-1))*pw, py=zY-(Math.max(-1,Math.min(4,lamArr[j]-1))/3.2)*ph*0.58; if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py); }
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      // waves
+      const drawW = (arr, color) => {
+        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+        for (let j=0; j<Nx; j++) { const px=padL+(j/(Nx-1))*pw, py=zY-Math.max(-1.25,Math.min(1.25,arr[j]))*ph*0.30; if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py); }
+        ctx.stroke();
+      };
+      drawW(p1, col.c1); drawW(p2, col.c2);
+      ctx.font='12px ui-monospace, monospace'; ctx.textAlign='left';
+      ctx.fillStyle=col.c1; ctx.fillText('ψ₁', padL+4, 15);
+      ctx.fillStyle=col.c2; ctx.fillText('ψ₂', padL+30, 15);
+      ctx.fillStyle=col.c3; ctx.fillText('E(x)', padL+56, 15);
+      if (s3Mode!=='free') { ctx.fillStyle=col.c5; ctx.fillText('λ(x)−1', padL+94, 15); }
+      ctx.fillStyle=col.muted; ctx.fillText('−16', padL, h-6); ctx.fillText('x=0', padL+pw/2-12, h-6); ctx.fillText('+16', padL+pw-24, h-6);
+      if (R) {
+        const cx=w-R-16, cy=h/2+6;
+        ctx.strokeStyle=col.border; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.stroke();
+        ctx.strokeStyle=col.primary; ctx.lineWidth=2.2; ctx.beginPath();
+        for (let j=0;j<Nx;j+=2) { const sx=cx+Math.max(-1.2,Math.min(1.2,p1[j]))*R, sy=cy-Math.max(-1.2,Math.min(1.2,p2[j]))*R; if(j===0)ctx.moveTo(sx,sy);else ctx.lineTo(sx,sy); }
+        ctx.stroke();
+        ctx.fillStyle=col.muted; ctx.textAlign='center'; ctx.fillText('S¹ map', cx, cy-R-10);
+      }
+      document.getElementById('s3Readout').textContent = `t=${s3t.toFixed(1)}  E=${s3E.toFixed(3)}`;
+      document.getElementById('s3Err').textContent = s3Mode==='free' ? 'C_circle OFF' : `max|‖Ψ‖²−1|=${s3CErr.toExponential(1)}`;
+    }
+    function drawS3Compare() {
+      drawLinePlot('s3CompareCanvas', [
+        {label:'Exp D Core |x|≤5', c:'ok', pts: DATA.s3.exp_d_t.map((t,i)=>[t, DATA.s3.exp_d_core[i]]), lw:2.4},
+        {label:'Exp A Peak (norm)', c:'c4', pts: DATA.s3.exp_a_t.map((t,i)=>[t, DATA.s3.exp_a_peak[i]/1.3121]), lw:2.0},
+      ], {xMin:0, xMax:31.5, yMin:0, yMax:1.08, yMaxLabel:'100%', yMinLabel:'0%', xMinLabel:'t=0', xMaxLabel:'t=31.4 (3T_B)'});
+    }
+
+    // --- STAGES IV-V ---
+    function drawS45() {
+      drawLinePlot('s4TrajCanvas', [
+        {label:'Kink+Kink (Repulsion)', c:'c1', pts: DATA.s4.kk_traj, lw:2.4},
+        {label:'Kink+Antikink (Capture)', c:'c2', pts: DATA.s4.kbk_traj, lw:2.4},
+      ], {xMin:0, xMax:22, yMin:0, yMax:11.2, yMaxLabel:'11', yMinLabel:'0', xMinLabel:'t=0', xMaxLabel:'t=22'});
+
+      drawLinePlot('s5CasimirCanvas', [
+        {label:'H3b Shadowing (L⁰)', c:'c3', pts: [[Math.log10(8), Math.log10(0.25)], [Math.log10(40), Math.log10(0.25)]], dash:[5,4]},
+        {label:'H3a Casimir M=1200 (L⁻²)', c:'c1', pts: DATA.s4.casimir_1200.map(([L,F])=>[Math.log10(L), Math.log10(F)]), lw:2.4},
+        {label:'M=240 (fin-box)', c:'c5', pts: DATA.s4.casimir_240.map(([L,F])=>[Math.log10(L), Math.log10(F)]), dash:[3,3]},
+      ], {xMin:0.88, xMax:1.62, yMin:-4.25, yMax:-0.45, yMaxLabel:'10⁻⁰·⁵', yMinLabel:'10⁻⁴·²', xMinLabel:'L=8', xMaxLabel:'L=40', padL:54});
+    }
+
+    function redrawVisible() {
+      if (activeTab === 'stage1') { drawS1Funnel(); drawS1Census(); drawRing(); }
+      if (activeTab === 'stage2') { drawS2(); }
+      if (activeTab === 'stage3') { s3Draw(); drawS3Compare(); }
+      if (activeTab === 'stage45') { drawS45(); }
+    }
+
+    // Wire events
+    document.getElementById('s1FunnelSel').addEventListener('change', drawS1Funnel);
+    document.getElementById('s2ProtoSel').addEventListener('change', drawS2Diamond);
+    document.querySelectorAll('#s3ModeBtns button').forEach(b => b.addEventListener('click', () => s3Init(b.dataset.mode)));
+    document.getElementById('s3Play').addEventListener('click', e => { s3Run=!s3Run; e.target.textContent=s3Run?'Pause':'Play'; });
+    document.getElementById('s3Reset').addEventListener('click', () => s3Init(s3Mode));
+    window.addEventListener('themechange', redrawVisible);
+    window.addEventListener('resize', redrawVisible);
+
+    // Boot
+    populateCensusTable();
+    initOrbits();
+    s3Init('breather');
+    setTab('overview');
+    function anim() {
+      if (s3Run && activeTab === 'stage3') {
+        for (let k=0; k<4; k++) s3Step();
+        s3Calc(); s3Draw();
+      }
+      requestAnimationFrame(anim);
+    }
+    requestAnimationFrame(anim);
+  </script>
+  <div class="cft-floating-nav">
+    <a href="./index.html" title="Back to Visual Labs Hub">← All Labs</a>
+    <button id="cftThemeToggle" type="button" aria-label="Toggle Light/Dark Theme">Light Mode</button>
+  </div>
+  <script>
+    (function() {
+      const btn = document.getElementById("cftThemeToggle");
+      if (!btn) return;
+      const saved = localStorage.getItem("cft-theme");
+      if (saved === "light") document.documentElement.classList.add("light");
+      function sync() {
+        btn.textContent = document.documentElement.classList.contains("light") ? "Dark Mode" : "Light Mode";
+      }
+      sync();
+      btn.addEventListener("click", function() {
+        document.documentElement.classList.toggle("light");
+        localStorage.setItem("cft-theme", document.documentElement.classList.contains("light") ? "light" : "dark");
+        sync();
+        window.dispatchEvent(new Event("themechange"));
+      });
+    })();
+  </script>
+</body>
+</html>

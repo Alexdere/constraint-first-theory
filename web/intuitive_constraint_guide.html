@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constraint-First Theory — A Plain-English Visual Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0d1117;
+      --content: #0d1117;
+      --card: #161b22;
+      --card-border: #30363d;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --primary: #60a5fa;
+      --primary-foreground: #0d1117;
+      --secondary: #21262d;
+      --secondary-foreground: #e6edf3;
+      --success: #22c55e;
+      --warning: #eab308;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #ef4444;
+      --chart-5: #a855f7;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --success: #16a34a;
+      --warning: #ca8a04;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #dc2626;
+      --chart-5: #9333ea;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+    }
+    .cft-floating-nav {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .cft-floating-nav a,
+    .cft-floating-nav button {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .cft-floating-nav a:hover,
+    .cft-floating-nav button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="border-b border-[var(--border)] pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="text-xs font-medium uppercase tracking-wider text-[var(--primary)]">No Math Required · Interactive Visual Guide</div>
+        <h1 class="text-xl sm:text-2xl font-semibold mt-0.5">Can "Things" and "Forces" Be Made Just From Rules?</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">A hands-on visual tour of what our simulations just showed, what still isn't solved, and what the next tests mean <em>either way</em>.</p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs shrink-0">
+        <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+        <span>Stage: 1D Working Prototype</span>
+      </div>
+    </header>
+
+    <!-- Chapter Bar -->
+    <nav class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)] text-xs" id="chapterBar">
+      <button data-ch="1" class="ch-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">1. The Big Idea</button>
+      <button data-ch="2" class="ch-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">2. Try the Experiments</button>
+      <button data-ch="3" class="ch-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">3. Where We Are (Honest Check)</button>
+      <button data-ch="4" class="ch-btn px-3 py-2 rounded-t-lg font-medium border border-b-0">4. Next Questions (Either Way)</button>
+    </nav>
+
+    <!-- CHAPTER 1: THE BIG IDEA -->
+    <section id="ch-1" class="ch-panel space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Old Picture -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">The Old Picture: Marbles in a Box</h2>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">2 Separate Ingredients</span>
+          </div>
+          <canvas id="oldBoxCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:175px;"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            In the everyday textbook picture, you start with empty space, drop in <strong>solid marbles</strong> ("things"), and separately glue on <strong>invisible springs</strong> ("forces") to make them push and pull.
+          </p>
+        </div>
+
+        <!-- New Picture -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Constraint-First: Patterns Built by Rules</h2>
+            <button id="ch1RuleToggle" class="text-xs px-2.5 py-1 rounded-full font-medium border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">Rule: ON ✓</button>
+          </div>
+          <canvas id="newWaveCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:175px;"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            This theory asks a wild question: <strong>what if there are no marbles at all?</strong> Start with just a smooth rippling medium and add one simple rule forbidding certain shapes. Flip the switch above to see a lasting "thing" appear or melt away!
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Everyday Analogies -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <h2 class="text-sm font-semibold">Three Everyday Ways to Picture This</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2">
+            <svg viewBox="0 0 64 40" class="w-14 h-9">
+              <path d="M4 20 C14 4, 30 4, 32 20 C34 36, 50 36, 60 20" fill="none" stroke="var(--chart-1)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M22 20 A10 10 0 1 1 42 20 A6 6 0 1 1 30 20" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="font-semibold text-sm">A Whirlpool in a Creek</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Water rushes straight through it, swapping every drop each second — yet the <em>whirlpool</em> stays recognizable as one "thing." It's a pattern, not extra stuff.</p>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2">
+            <svg viewBox="0 0 64 40" class="w-14 h-9">
+              <polygon points="8,8 30,8 22,20 8,20" fill="var(--chart-2)" fill-opacity="0.3" stroke="var(--chart-2)" stroke-width="2"/>
+              <polygon points="34,8 56,8 56,20 42,20" fill="var(--chart-1)" fill-opacity="0.3" stroke="var(--chart-1)" stroke-width="2"/>
+              <circle cx="32" cy="24" r="9" fill="var(--chart-3)" fill-opacity="0.4" stroke="var(--chart-3)" stroke-width="2.5"/>
+            </svg>
+            <div class="font-semibold text-sm">Clues in a Puzzle</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Too few clues leave a blurry crowd of guesses. Contradictory clues leave <em>zero</em> answers. Just the right rules lock onto one crisp shape.</p>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2">
+            <svg viewBox="0 0 64 40" class="w-14 h-9">
+              <circle cx="8" cy="20" r="3.5" fill="var(--fg, var(--foreground))"/>
+              <circle cx="56" cy="20" r="3.5" fill="var(--fg, var(--foreground))"/>
+              <path d="M8 20 Q20 4 32 20 T56 20" fill="none" stroke="var(--chart-3)" stroke-width="2.5"/>
+              <path d="M8 20 Q20 36 32 20 T56 20" fill="none" stroke="var(--chart-1)" stroke-width="2" stroke-dasharray="3 3"/>
+            </svg>
+            <div class="font-semibold text-sm">Pinching a Guitar String</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Simply <em>forbidding</em> the string from moving at the two ends turns messy flapping into clean, repeatable musical notes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button data-goto="2" class="goto-btn px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Next: Try the 3 Experiments Yourself →</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: TRY THE 3 EXPERIMENTS -->
+    <section id="ch-2" class="ch-panel hidden space-y-5">
+      <!-- Playground A: Compass-Arrow Rope -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-medium text-[var(--primary)]">EXPERIMENT 1 OF 3 · THE BIGGEST SURPRISE</div>
+            <h2 class="text-base font-semibold">The Compass-Arrow Rope: Making Lumps &amp; Forces From One Rule</h2>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button id="ropePause" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Pause</button>
+            <button id="ropeReplay" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Replay</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs" id="ropeBtns">
+          <button data-mode="free" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]">No Rule (Melts Flat)</button>
+          <button data-mode="kink" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]">Still Twist Lump</button>
+          <button data-mode="shake" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]">Bump It (Self-Heals!)</button>
+          <button data-mode="beat" class="px-2.5 py-1.5 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Heartbeat Lump</button>
+          <button data-mode="push" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]">Same Twists Push Apart</button>
+          <button data-mode="pull" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]">Opposite Twists Pull &amp; Pair</button>
+        </div>
+
+        <canvas id="bigRopeCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:245px;"></canvas>
+        <p id="bigRopeCaption" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">Why does this happen?</strong> Imagine horizontal arrows (blue) are <em>light and easy</em>, while upright arrows (amber) are <em>stiff and heavy</em>. When we add one single rule — <strong>"no arrow is allowed to shrink"</strong> — a rope pointing right on one side and left on the other <em>must</em> swing upright through the stiff direction. That squeezes the turn into a tight, heavy lump! And when two lumps share the same rope, they push or pull each other automatically — even though we never typed in a single push or pull rule!
+        </div>
+      </div>
+
+      <!-- Playground B: Open-Door Wave Trapping -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div>
+          <div class="text-xs font-medium text-[var(--primary)]">EXPERIMENT 2 OF 3 · LOCALITY &amp; "INVISIBILITY"</div>
+          <h2 class="text-base font-semibold">Trapping a Wave Inside a Room With the Door Wide Open</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs" id="roomBtns">
+          <button data-rm="open" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]">In-Sync (Leaks Out)</button>
+          <button data-rm="wall" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]">Brick Wall (Door Closed)</button>
+          <button data-rm="cancel" class="px-2.5 py-1.5 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Opposite-Sync (Door WIDE OPEN!)</button>
+          <button data-rm="poke" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]">Poke One Path (Breaks Balance!)</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+          <div class="md:col-span-2">
+            <canvas id="roomCanvas" class="w-full block rounded-lg border border-[var(--card-border)]" style="height:190px;"></canvas>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="flex justify-between"><span>Doorway Leak Meter</span><span id="leakLabel" class="font-semibold text-[var(--success)]">0%</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
+                <div id="leakBar" class="h-full transition-all duration-300" style="width:0%; background:var(--error);"></div>
+              </div>
+              <div class="text-[var(--muted-foreground)]">How much wave escapes through the open doorway.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="flex justify-between"><span>Room Weight Scale</span><span class="font-semibold text-[var(--chart-3)]">100%</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
+                <div class="h-full" style="width:100%; background:var(--chart-3);"></div>
+              </div>
+              <div class="text-[var(--muted-foreground)]">Even with 0% leak at the doorway, the wave's weight is <em>still</em> detectable!</div>
+            </div>
+          </div>
+        </div>
+        <p id="roomCaption" class="text-xs text-[var(--muted-foreground)]"></p>
+      </div>
+
+      <!-- Playground C: 8-Light Rule Filter & Two Forces from Absence -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 8-Light Ring -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div>
+            <div class="text-xs font-medium text-[var(--primary)]">EXPERIMENT 3A · GOLDILOCKS RULES</div>
+            <h2 class="text-base font-semibold">The 8-Light Ring Filter</h2>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-4">
+            <canvas id="lightRingCanvas" width="150" height="150" class="shrink-0 block" style="width:150px;height:150px;"></canvas>
+            <div class="space-y-1.5 text-xs flex-1 min-w-0">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="rNoTriple" checked class="accent-[var(--primary)]"/> No 3 ON lights in a row</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="rEven" checked class="accent-[var(--primary)]"/> Exactly 4 lights ON (half &amp; half)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="rPairs" checked class="accent-[var(--primary)]"/> Every light matches one neighbor</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="rClash" class="accent-[var(--error)]"/> Add clashing rule: no touching ONs</label>
+              <div class="pt-1.5 flex items-center gap-2 flex-wrap">
+                <span id="surviveBadge" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-semibold">Surviving: 1 pattern</span>
+                <button id="flipLightBtn" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">Flip 1 Light (Heal Test)</button>
+              </div>
+            </div>
+          </div>
+          <p id="ringMsg" class="text-xs text-[var(--muted-foreground)]">Out of 256 possible patterns, these rules narrow down to just <strong>1 clean shape</strong> — flip a light to watch majority-vote healing vs strict traffic rules!</p>
+        </div>
+
+        <!-- Wave-Squeeze vs Rain-Shadow -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div>
+            <div class="text-xs font-medium text-[var(--primary)]">EXPERIMENT 3B · TWO KINDS OF "PULL"</div>
+            <h2 class="text-base font-semibold">Wave-Squeeze vs. Rain-Shadow</h2>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex items-center gap-3">
+              <svg viewBox="0 0 110 50" class="w-24 h-12 shrink-0">
+                <rect x="30" y="6" width="6" height="38" fill="var(--chart-1)" rx="2"/>
+                <rect x="74" y="6" width="6" height="38" fill="var(--chart-1)" rx="2"/>
+                <path d="M4 25 Q17 8 30 25" fill="none" stroke="var(--chart-3)" stroke-width="2"/>
+                <path d="M36 25 Q55 18 74 25" fill="none" stroke="var(--chart-2)" stroke-width="2"/>
+                <path d="M80 25 Q95 8 106 25" fill="none" stroke="var(--chart-3)" stroke-width="2"/>
+                <text x="55" y="47" font-size="11" fill="var(--foreground)" text-anchor="middle">→ ←</text>
+              </svg>
+              <div>
+                <div class="font-semibold text-[var(--foreground)]">Wave-Squeeze (Gets WAY Stronger Up Close)</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5">Pinning two walls close together leaves less room for waves inside than outside. Cut the gap in half and the pull jumps <strong>4× stronger</strong>!</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex items-center gap-3">
+              <svg viewBox="0 0 110 50" class="w-24 h-12 shrink-0">
+                <rect x="30" y="6" width="6" height="38" fill="var(--chart-5)" rx="2"/>
+                <rect x="74" y="6" width="6" height="38" fill="var(--chart-5)" rx="2"/>
+                <line x1="6" y1="18" x2="26" y2="18" stroke="var(--chart-1)" stroke-width="2"/>
+                <line x1="6" y1="30" x2="26" y2="30" stroke="var(--chart-1)" stroke-width="2"/>
+                <line x1="84" y1="18" x2="104" y2="18" stroke="var(--chart-1)" stroke-width="2"/>
+                <line x1="84" y1="30" x2="104" y2="30" stroke="var(--chart-1)" stroke-width="2"/>
+                <text x="55" y="29" font-size="11" fill="var(--muted-foreground)" text-anchor="middle">shadow</text>
+              </svg>
+              <div>
+                <div class="font-semibold text-[var(--foreground)]">Rain-Shadow (Same Pull at Any Distance)</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5">Two umbrellas blocking steady streams from the left and right on a line feel the <strong>exact same push</strong> whether close or far apart.</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Because their distance fingerprints are totally different, a real experiment can tell immediately which kind of rule is acting.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button data-goto="1" class="goto-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium">← Back: Big Idea</button>
+        <button data-goto="3" class="goto-btn px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Next: Honest Progress Check →</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: REALITY CHECK -->
+    <section id="ch-3" class="ch-panel hidden space-y-5">
+      <!-- Journey Progress Bar -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">Where Is the Theory Today? (Honest Map)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Real progress, zero hype</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--success)] text-center">
+            <div class="font-semibold text-[var(--success)]">✓ Step 1</div>
+            <div class="mt-0.5">Clear Ideas &amp; Rules</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--success)] text-center">
+            <div class="font-semibold text-[var(--success)]">✓ Step 2</div>
+            <div class="mt-0.5">Toy Computer Models</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--success)] text-center">
+            <div class="font-semibold text-[var(--success)]">✓ Step 3</div>
+            <div class="mt-0.5">1D Lumps &amp; Forces</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--warning)] text-center">
+            <div class="font-semibold text-[var(--warning)]">◎ Step 4 (Next)</div>
+            <div class="mt-0.5">Full 3D &amp; Lab Tests</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-center opacity-80">
+            <div class="font-semibold text-[var(--muted-foreground)]">○ Step 5</div>
+            <div class="mt-0.5">Quantum &amp; Universe</div>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]"><strong>Bottom line:</strong> We passed a major milestone — proving that the core idea genuinely <em>works</em> (it isn't just fancy wordplay!) in a 1D simulated world. It is <strong>not</strong> yet a complete theory of atoms, electricity, or gravity in our 3D quantum universe.</p>
+      </div>
+
+      <!-- Two-Column Scoreboard -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--success)] p-4 space-y-3">
+          <h2 class="text-sm font-semibold text-[var(--success)]">✓ What IS Working Today (Proven in Computer Tests)</h2>
+          <ul class="space-y-2.5 text-xs">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>1. Rules really build solid-acting lumps.</strong> One simple "arrows can't shrink" rule turned melting ripples into permanent, stable lumps (matching exact predictions to <strong>99.96%</strong>).
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>2. Objects don't have to wiggle — and they self-heal.</strong> Both completely still twists <em>and</em> pulsing heartbeat lumps survived bumps, shaking off <strong>99.8%</strong> of the disturbance.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>3. Trapping works even with the door wide open.</strong> Opposing ripples cancel to zero right at the exit, keeping <strong>100%</strong> inside — while reminding us that "zero doorway leak" ≠ "completely invisible."
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>4. Attraction &amp; repulsion come free.</strong> Two lumps push apart or pull together and orbit solely from sharing the rule — zero extra force laws typed in!
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>5. Different "push-from-absence" laws are tellable apart.</strong> Wave-squeeze grows 4× when distance halves; rain-shadow stays flat at any distance.
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--warning)] p-4 space-y-3">
+          <h2 class="text-sm font-semibold text-[var(--warning)]">◎ Where It Is NOT Yet (4 Honest Limits)</h2>
+          <ul class="space-y-2.5 text-xs">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>1. It's a 1D rope, not our 3D room.</strong> In 3D space, simple lumps tend to pop or shrivel down to nothing unless extra twisting, spinning, or knotted rules prop them up.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>2. Smooth waves, not quantum particles yet.</strong> We haven't added quantum jitter, entanglement, or why every electron in the universe is identical.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>3. Short-range touch, not long-range gravity.</strong> Our lumps only feel each other when their edges nearly overlap — not across millions of miles like magnets or gravity.
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong>4. We still picked the rule by hand.</strong> We gave the computer the "no-shrinking" rule and arrow stiffnesses. We haven't yet explained <em>why</em> nature would pick a rule like that.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button data-goto="2" class="goto-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium">← Back: Experiments</button>
+        <button data-goto="4" class="goto-btn px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Next: The 4 Big Questions (Either Way) →</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: NEXT QUESTIONS & EITHER-WAY MEANING -->
+    <section id="ch-4" class="ch-panel hidden space-y-5">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+        <h2 class="text-base font-semibold">The 4 Big Next Questions — And Why We Learn Something Huge <em>Either Way</em></h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Good science isn't about forcing one answer. Tap any question below to see how we test it and what a <strong>YES</strong> or a <strong>NO</strong> tells us about the world.</p>
+      </div>
+
+      <!-- Question Cards Selector -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs" id="qTabs">
+        <button data-q="0" class="q-tab p-3 rounded-xl border text-left transition-colors"></button>
+        <button data-q="1" class="q-tab p-3 rounded-xl border text-left transition-colors"></button>
+        <button data-q="2" class="q-tab p-3 rounded-xl border text-left transition-colors"></button>
+        <button data-q="3" class="q-tab p-3 rounded-xl border text-left transition-colors"></button>
+      </div>
+
+      <!-- Active Question Detail Panel -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-[var(--card-border)] pb-4">
+          <div id="qSvg" class="w-24 h-20 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-center shrink-0"></div>
+          <div class="space-y-1">
+            <div id="qTag" class="text-xs font-medium text-[var(--primary)]"></div>
+            <h3 id="qTitle" class="text-lg font-semibold"></h3>
+            <p id="qHow" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--success)] p-4 space-y-1.5">
+            <div class="font-semibold text-sm text-[var(--success)]">✓ If the Answer Is YES:</div>
+            <p id="qYes" class="text-[var(--foreground)] leading-relaxed"></p>
+            <div class="text-[var(--muted-foreground)] pt-1" id="qYesImpact"></div>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--warning)] p-4 space-y-1.5">
+            <div class="font-semibold text-sm text-[var(--warning)]">✗ If the Answer Is NO:</div>
+            <p id="qNo" class="text-[var(--foreground)] leading-relaxed"></p>
+            <div class="text-[var(--muted-foreground)] pt-1" id="qNoImpact"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Win Either Way Banner -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--primary)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-[var(--primary)]">The Takeaway: Why Exploring This Pays Off Either Way</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            If the next tests say <strong>YES</strong>, we get a genuinely deeper rule-first picture of matter, forces, and ultra-stable wave traps. If they say <strong>NO</strong>, we draw a sharp map showing <em>exactly</em> where simple rules stop working and extra ingredients (like 3D carrier fields or quantum jitter) become mandatory. Nothing tested honestly is ever wasted!
+          </p>
+        </div>
+        <button data-goto="2" class="goto-btn shrink-0 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium">Play With Demos Again</button>
+      </div>
+
+      <!-- Optional Collapsed Rosetta Stone -->
+      <details class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 text-xs">
+        <summary class="cursor-pointer font-semibold text-[var(--foreground)]">Optional Rosetta Stone: Translate Plain Words ↔ Paper Terms (Click to Expand)</summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-1.5 pr-3">Plain Word in This Guide</th><th class="py-1.5 pr-3">Term in the Technical Paper</th><th class="py-1.5">What It Does</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr><td class="py-1.5 pr-3 font-medium">Arrows can't shrink rule</td><td class="py-1.5 pr-3 font-mono">C_circle : ψ₁² + ψ₂² = 1</td><td class="py-1.5 text-[var(--muted-foreground)]">Pointwise unit-circle restriction creating all lumps &amp; forces</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Still twist lump</td><td class="py-1.5 pr-3 font-mono">Topological kink (M_K = 2μ)</td><td class="py-1.5 text-[var(--muted-foreground)]">Enduring localized object that does NOT oscillate</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Heartbeat lump</td><td class="py-1.5 pr-3 font-mono">Breather (Hypothesis H2)</td><td class="py-1.5 text-[var(--muted-foreground)]">Self-trapped pulsing wave inside identical flat background</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Doorway wave cancel</td><td class="py-1.5 pr-3 font-mono">Compact Localized State / BIC</td><td class="py-1.5 text-[var(--muted-foreground)]">Destructive interference blocking an open exit port</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Room Weight Scale</td><td class="py-1.5 pr-3 font-mono">Quadratic observable O_grav</td><td class="py-1.5 text-[var(--muted-foreground)]">Shows zero port leak does not mean universal invisibility</td></tr>
+              <tr><td class="py-1.5 pr-3 font-medium">Wave-squeeze vs rain-shadow</td><td class="py-1.5 pr-3 font-mono">Casimir L⁻² vs Shadowing L⁰</td><td class="py-1.5 text-[var(--muted-foreground)]">Separates the two "force from absence" hypotheses</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+  </div>
+
+  <script>
+    function tc() {
+      const cs = getComputedStyle(document.documentElement);
+      const g = (k, fb) => (cs.getPropertyValue(k) || '').trim() || fb;
+      return {
+        bg: g('--background', '#0d1117'),
+        card: g('--card', '#161b22'),
+        fg: g('--foreground', '#e6edf3'),
+        muted: g('--muted-foreground', '#8b949e'),
+        border: g('--card-border', '#30363d'),
+        primary: g('--primary', '#60a5fa'),
+        c1: g('--chart-1', '#3b82f6'),
+        c2: g('--chart-2', '#10b981'),
+        c3: g('--chart-3', '#f59e0b'),
+        c4: g('--chart-4', '#ef4444'),
+        c5: g('--chart-5', '#a855f7'),
+        ok: g('--success', '#22c55e'),
+        warn: g('--warning', '#eab308'),
+        err: g('--error', '#ef4444'),
+      };
+    }
+    function prep(c) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth || 400, h = c.clientHeight || 180;
+      if (c.width !== Math.round(w*dpr) || c.height !== Math.round(h*dpr)) { c.width = Math.round(w*dpr); c.height = Math.round(h*dpr); }
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return {ctx, w, h, col: tc()};
+    }
+
+    // Chapter navigation
+    let curCh = '1';
+    function setCh(ch) {
+      curCh = String(ch);
+      document.querySelectorAll('.ch-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'ch-' + curCh));
+      document.querySelectorAll('.ch-btn').forEach(b => {
+        const on = b.dataset.ch === curCh;
+        b.className = on
+          ? 'ch-btn px-3 py-2 rounded-t-lg font-medium border border-b-0 border-[var(--border)] bg-[var(--card)] text-[var(--primary)]'
+          : 'ch-btn px-3 py-2 rounded-t-lg font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      });
+      if (curCh === '2') { drawBigRope(); drawRoom(); drawLightRing(); }
+    }
+    document.querySelectorAll('.ch-btn').forEach(b => b.addEventListener('click', () => setCh(b.dataset.ch)));
+    document.querySelectorAll('.goto-btn').forEach(b => b.addEventListener('click', () => { setCh(b.dataset.goto); window.scrollTo({top:0, behavior:'smooth'}); }));
+
+    // --- CHAPTER 1 DUAL CANVASES ---
+    let ch1RuleOn = true, ch1t = 0;
+    const marbles = [{x:0.22,y:0.42,vx:0.008,vy:0.006},{x:0.55,y:0.65,vx:-0.007,vy:-0.005},{x:0.78,y:0.35,vx:-0.005,vy:0.009}];
+    document.getElementById('ch1RuleToggle').addEventListener('click', (e) => {
+      ch1RuleOn = !ch1RuleOn; ch1t = 0;
+      e.target.textContent = ch1RuleOn ? 'Rule: ON ✓' : 'Rule: OFF';
+      e.target.style.borderColor = ch1RuleOn ? 'var(--success)' : 'var(--warning)';
+      e.target.style.color = ch1RuleOn ? 'var(--success)' : 'var(--warning)';
+    });
+    function drawCh1() {
+      const cOld = document.getElementById('oldBoxCanvas');
+      if (cOld && cOld.clientWidth) {
+        const {ctx, w, h, col} = prep(cOld);
+        ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+        marbles.forEach(m => {
+          m.x += m.vx; m.y += m.vy;
+          if (m.x<0.1||m.x>0.9) m.vx*=-1;
+          if (m.y<0.16||m.y>0.84) m.vy*=-1;
+        });
+        // Dashed springs
+        ctx.strokeStyle = col.muted; ctx.lineWidth = 1.6; ctx.setLineDash([4,4]);
+        for (let i=0;i<marbles.length;i++) for (let j=i+1;j<marbles.length;j++) {
+          ctx.beginPath(); ctx.moveTo(marbles[i].x*w, marbles[i].y*h); ctx.lineTo(marbles[j].x*w, marbles[j].y*h); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        marbles.forEach((m,i) => {
+          ctx.fillStyle = [col.c1, col.c2, col.c3][i];
+          ctx.beginPath(); ctx.arc(m.x*w, m.y*h, 13, 0, Math.PI*2); ctx.fill();
+        });
+        ctx.fillStyle = col.muted; ctx.font = '12px sans-serif';
+        ctx.fillText('Solid marbles + drawn springs', 10, h - 10);
+      }
+      const cNew = document.getElementById('newWaveCanvas');
+      if (cNew && cNew.clientWidth) {
+        const {ctx, w, h, col} = prep(cNew);
+        ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+        ch1t += 0.045;
+        const midY = h * 0.65;
+        ctx.strokeStyle = col.border; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(12, midY); ctx.lineTo(w-12, midY); ctx.stroke();
+        const spread = ch1RuleOn ? 0.14 : Math.min(0.95, 0.14 + (ch1t % 6) * 0.15);
+        const amp = ch1RuleOn ? (0.50 + 0.10*Math.sin(ch1t*2.1)) : Math.max(0.06, 0.55 / (1 + (ch1t % 6)*0.9));
+        ctx.beginPath(); ctx.moveTo(12, midY);
+        for (let i=0;i<=80;i++) {
+          const u = i/80, x = (u - 0.5) * 2;
+          const ripple = Math.exp(-(x*x)/(spread*spread)) * amp + (ch1RuleOn ? 0.03*Math.sin(x*14 - ch1t*3) : 0.05*Math.sin(x*10 + ch1t*2));
+          ctx.lineTo(12 + u*(w-24), midY - Math.max(0, ripple)*h*0.85);
+        }
+        ctx.lineTo(w-12, midY); ctx.closePath();
+        ctx.fillStyle = (ch1RuleOn ? col.ok : col.warn) + '35'; ctx.fill();
+        ctx.strokeStyle = ch1RuleOn ? col.ok : col.warn; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i=0;i<=80;i++) {
+          const u = i/80, x = (u - 0.5) * 2;
+          const ripple = Math.exp(-(x*x)/(spread*spread)) * amp + (ch1RuleOn ? 0.03*Math.sin(x*14 - ch1t*3) : 0.05*Math.sin(x*10 + ch1t*2));
+          const px = 12 + u*(w-24), py = midY - Math.max(0, ripple)*h*0.85;
+          if (i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = col.muted; ctx.font = '12px sans-serif';
+        ctx.fillText(ch1RuleOn ? 'Rule ON: glowing knot stays together!' : 'Rule OFF: ripple melts into flat soup…', 10, h - 10);
+      }
+    }
+
+    // --- CHAPTER 2 PLAYGROUND A: FULL COMPASS-ARROW ROPE ---
+    const Nx = 201, Ldom = 16.0, dx = (2*Ldom)/(Nx-1), dt = 0.025, invDx2 = 1/(dx*dx);
+    let p1=new Float64Array(Nx), p2=new Float64Array(Nx), v1=new Float64Array(Nx), v2=new Float64Array(Nx);
+    let f1=new Float64Array(Nx), f2=new Float64Array(Nx), lump=new Float64Array(Nx);
+    let rMode='beat', rRun=true;
+    const rCaps = {
+      free: 'No rule: arrows are free to shrink, so the initial wave melts and spreads flat across the entire rope.',
+      kink: 'Still Twist Lump: pointing → on the left and ← on the right forces arrows upright in the middle. It sits still forever without needing to vibrate!',
+      shake: 'Self-Healing Test: we added a big wobble right onto the lump. Watch it shake off tiny extra ripples and relax right back to its crisp shape.',
+      beat: 'Heartbeat Lump: starts flat on BOTH ends — no twist needed! It breathes in and out rhythmically while staying locked in one spot.',
+      push: 'Same Twists Push Apart: two identical twists sit at rest side by side. With zero pushing force programmed in, sharing the rule pushes them apart!',
+      pull: 'Opposite Twists Pull & Pair: two opposite twists start at rest. Zero pull programmed in — yet they glide together, collide, and lock into a pulsing pair!'
+    };
+    function rReset(m) {
+      rMode = m;
+      for (let j=0;j<Nx;j++) {
+        const x = -Ldom + j*dx; v1[j]=0; v2[j]=0;
+        if (m==='free') { p1[j]=1; p2[j]=Math.exp(-0.45*x*x); }
+        else if (m==='kink') { const th=2*Math.atan(Math.exp(x)); p1[j]=Math.cos(th); p2[j]=Math.sin(th); }
+        else if (m==='shake') { const th=2*Math.atan(Math.exp(x))+0.35*Math.exp(-x*x/8)*Math.sin(2.5*x); p1[j]=Math.cos(th); p2[j]=Math.sin(th); }
+        else if (m==='beat') { const w=0.6, eta=0.8, th=2*Math.atan((eta/w)/Math.cosh(eta*x)); p1[j]=Math.cos(th); p2[j]=Math.sin(th); }
+        else if (m==='push') { const R=4.6, th=2*Math.atan(Math.exp(x+R/2))+2*Math.atan(Math.exp(x-R/2))-Math.PI; p1[j]=Math.cos(th); p2[j]=Math.sin(th); }
+        else { const R=5.0, th=2*Math.atan(Math.exp(x+R/2))-2*Math.atan(Math.exp(x-R/2)); p1[j]=Math.cos(th); p2[j]=Math.sin(th); }
+      }
+      document.getElementById('bigRopeCaption').textContent = rCaps[m];
+      document.querySelectorAll('#ropeBtns button').forEach(b => {
+        const on = b.dataset.mode === m;
+        b.className = on
+          ? 'px-2.5 py-1.5 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]';
+      });
+      rCalc(); drawBigRope();
+    }
+    function rForce() {
+      for (let j=0;j<Nx;j++) {
+        const jl=j===0?1:j-1, jr=j===Nx-1?Nx-2:j+1;
+        f1[j]=(p1[jl]-2*p1[j]+p1[jr])*invDx2-p1[j];
+        f2[j]=(p2[jl]-2*p2[j]+p2[jr])*invDx2-2*p2[j];
+      }
+    }
+    function rStep() {
+      rForce();
+      if (rMode==='free') {
+        for (let j=0;j<Nx;j++){ v1[j]+=0.5*dt*f1[j]; v2[j]+=0.5*dt*f2[j]; p1[j]+=dt*v1[j]; p2[j]+=dt*v2[j]; }
+        rForce();
+        for (let j=0;j<Nx;j++){ v1[j]+=0.5*dt*f1[j]; v2[j]+=0.5*dt*f2[j]; }
+      } else {
+        for (let j=0;j<Nx;j++){
+          const q1=p1[j], q2=p2[j];
+          const w1=q1+dt*(v1[j]+0.5*dt*f1[j]), w2=q2+dt*(v2[j]+0.5*dt*f2[j]);
+          const dot=w1*q1+w2*q2, disc=Math.max(0,dot*dot-(w1*w1+w2*w2-1)), a=-dot+Math.sqrt(disc);
+          const nq1=w1+a*q1, nq2=w2+a*q2;
+          v1[j]=(nq1-q1)/dt; v2[j]=(nq2-q2)/dt; p1[j]=nq1; p2[j]=nq2;
+        }
+        rForce();
+        for (let j=0;j<Nx;j++){
+          const tv1=v1[j]+0.5*dt*f1[j], tv2=v2[j]+0.5*dt*f2[j], nq1=p1[j], nq2=p2[j], pr=tv1*nq1+tv2*nq2;
+          v1[j]=tv1-pr*nq1; v2[j]=tv2-pr*nq2;
+        }
+      }
+    }
+    function rCalc() {
+      for (let j=0;j<Nx;j++){
+        const jl=j===0?0:j-1, jr=j===Nx-1?Nx-1:j+1, sp=(jr-jl)*dx;
+        const d1=(p1[jr]-p1[jl])/sp, d2=(p2[jr]-p2[jl])/sp;
+        lump[j]=Math.max(0,0.5*(v1[j]*v1[j]+v2[j]*v2[j]+d1*d1+d2*d2+p1[j]*p1[j]+2*p2[j]*p2[j])-0.5);
+      }
+    }
+    function drawBigRope() {
+      const c = document.getElementById('bigRopeCanvas'); if (!c || !c.clientWidth) return;
+      const {ctx, w, h, col} = prep(c);
+      ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+      const dialR = w >= 460 ? 58 : 0;
+      const padL = 20, padR = dialR ? dialR*2 + 40 : 20;
+      const pw = w - padL - padR, ropeY = h * 0.72, maxH = h * 0.50;
+      const es = (rMode==='beat'||rMode==='pull') ? 2.5 : 1.5;
+      // silhouette
+      ctx.beginPath(); ctx.moveTo(padL, ropeY);
+      for (let j=0;j<Nx;j++) ctx.lineTo(padL+(j/(Nx-1))*pw, ropeY - (Math.min(es,lump[j])/es)*maxH);
+      ctx.lineTo(padL+pw, ropeY); ctx.closePath();
+      ctx.fillStyle = col.c3+'35'; ctx.fill();
+      ctx.strokeStyle = col.c3; ctx.lineWidth = 2; ctx.beginPath();
+      for (let j=0;j<Nx;j++){ const px=padL+(j/(Nx-1))*pw, py=ropeY-(Math.min(es,lump[j])/es)*maxH; if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py); }
+      ctx.stroke();
+      ctx.strokeStyle = col.border; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(padL,ropeY); ctx.lineTo(padL+pw,ropeY); ctx.stroke();
+      // arrows
+      const cnt = Math.min(31, Math.max(17, Math.floor(pw/22)));
+      const al = Math.min(25, Math.max(16, pw/cnt*0.85));
+      for (let k=0;k<cnt;k++){
+        const frac=(k+0.5)/cnt, j=Math.round(frac*(Nx-1)), ax=padL+frac*pw, ay=ropeY;
+        const vx=p1[j], vy=p2[j], mag=Math.hypot(vx,vy), tilt=mag>1e-4?Math.abs(vy)/mag:0;
+        const tx=ax+Math.max(-1.2,Math.min(1.2,vx))*al, ty=ay-Math.max(-1.2,Math.min(1.2,vy))*al;
+        const color = tilt>0.45 ? col.c3 : col.c1;
+        ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(tx,ty); ctx.stroke();
+        const ang=Math.atan2(ty-ay, tx-ax), hl=mag>0.25?6.5:3.5;
+        ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(tx-hl*Math.cos(ang-0.55),ty-hl*Math.sin(ang-0.55)); ctx.lineTo(tx-hl*Math.cos(ang+0.55),ty-hl*Math.sin(ang+0.55)); ctx.closePath(); ctx.fill();
+        ctx.fillStyle=col.fg; ctx.beginPath(); ctx.arc(ax,ay,2.2,0,Math.PI*2); ctx.fill();
+      }
+      ctx.font='12px sans-serif'; ctx.textAlign='left';
+      ctx.fillStyle=col.c3; ctx.fillText('Lump Energy Height', padL+2, 20);
+      ctx.fillStyle=col.muted; ctx.fillText('Blue = relaxed flat   ·   Amber = forced upright (heavy)', padL+2, h-12);
+      if (dialR) {
+        const cx = w - dialR - 20, cy = h * 0.50;
+        ctx.strokeStyle = rMode==='free' ? col.warn : col.ok;
+        ctx.lineWidth = rMode==='free' ? 1.5 : 2.5;
+        if (rMode==='free') ctx.setLineDash([4,3]);
+        ctx.beginPath(); ctx.arc(cx, cy, dialR, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+        for (let j=0;j<Nx;j+=4){
+          const sx=cx+Math.max(-1.15,Math.min(1.15,p1[j]))*dialR, sy=cy-Math.max(-1.15,Math.min(1.15,p2[j]))*dialR;
+          ctx.fillStyle=Math.abs(p2[j])>0.45?col.c3:col.c1;
+          ctx.beginPath(); ctx.arc(sx,sy,2.8,0,Math.PI*2); ctx.fill();
+        }
+        ctx.fillStyle=col.fg; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
+        ctx.fillText('Rule Dial', cx, cy-dialR-14);
+        ctx.fillStyle=col.muted; ctx.font='12px sans-serif';
+        ctx.fillText(rMode==='free'?'Free to shrink':'Locked to rim', cx, cy+dialR+18);
+      }
+    }
+    document.querySelectorAll('#ropeBtns button').forEach(b=>b.addEventListener('click',()=>rReset(b.dataset.mode)));
+    document.getElementById('ropePause').addEventListener('click', e=>{rRun=!rRun; e.target.textContent=rRun?'Pause':'Play';});
+    document.getElementById('ropeReplay').addEventListener('click', ()=>rReset(rMode));
+
+    // --- PLAYGROUND B: OPEN-DOOR ROOM ---
+    let rmMode = 'cancel', rmT = 0;
+    const rmInfo = {
+      open: {leak:97, cap:'In-Sync Wave: both paths push UP (+) at the doorway at the same time — they add up and pour straight out into the open river!'},
+      wall: {leak:0, cap:'Brick Wall: wave stays inside ONLY because we slammed a physical wall across the exit. That is plain disconnection, not wave balance.'},
+      cancel: {leak:0, cap:'Opposite-Sync (Door WIDE OPEN!): top wave pushes UP (+) while bottom wave pushes DOWN (−) right at the doorway. They cancel to zero — 100% trapped inside an open room!'},
+      poke: {leak:80, cap:'Poked One Path: shifting one path out of sync breaks the perfect cancellation, and ripples immediately spill out the open doorway!'}
+    };
+    document.querySelectorAll('#roomBtns button').forEach(b=>b.addEventListener('click',()=>{
+      rmMode = b.dataset.rm;
+      document.querySelectorAll('#roomBtns button').forEach(x=>{
+        const on = x.dataset.rm === rmMode;
+        x.className = on
+          ? 'px-2.5 py-1.5 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]';
+      });
+      const inf = rmInfo[rmMode];
+      document.getElementById('leakLabel').textContent = inf.leak + '%';
+      document.getElementById('leakLabel').style.color = inf.leak===0?'var(--success)':'var(--error)';
+      document.getElementById('leakBar').style.width = inf.leak + '%';
+      document.getElementById('leakBar').style.background = inf.leak>50?'var(--error)':'var(--warn)';
+      document.getElementById('roomCaption').textContent = inf.cap;
+      drawRoom();
+    }));
+    function drawRoom() {
+      const c = document.getElementById('roomCanvas'); if (!c || !c.clientWidth) return;
+      const {ctx, w, h, col} = prep(c);
+      ctx.fillStyle = col.bg; ctx.fillRect(0,0,w,h);
+      rmT += 0.08;
+      const cy = h*0.52, n0=[w*0.10,cy], n1=[w*0.30,cy-46], n2=[w*0.30,cy+46], n3=[w*0.50,cy], rx=w*0.92;
+      // Chamber paths
+      ctx.strokeStyle=col.border; ctx.lineWidth=6; ctx.lineCap='round';
+      [[n0,n1],[n0,n2],[n1,n3],[n2,n3]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();});
+      // River pipe
+      if (rmMode === 'wall') {
+        ctx.strokeStyle=col.border; ctx.lineWidth=4; ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.moveTo(n3[0]+22,cy); ctx.lineTo(rx,cy); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle=col.err; ctx.fillRect(n3[0]+18, cy-26, 8, 52);
+      } else {
+        ctx.strokeStyle=col.border; ctx.lineWidth=6;
+        ctx.beginPath(); ctx.moveTo(n3[0],cy); ctx.lineTo(rx,cy); ctx.stroke();
+      }
+      // Animated pulses along top & bottom
+      const pTop = Math.sin(rmT), pBot = (rmMode==='cancel') ? -Math.sin(rmT) : (rmMode==='poke' ? -Math.sin(rmT - 1.1) : Math.sin(rmT));
+      const drawPulse = (a,b,val,color) => {
+        const u = (rmT*0.25) % 1, px = a[0]+(b[0]-a[0])*u, py = a[1]+(b[1]-a[1])*u;
+        ctx.fillStyle=color; ctx.beginPath(); ctx.arc(px,py,5+Math.abs(val)*4,0,Math.PI*2); ctx.fill();
+      };
+      drawPulse(n1,n3,pTop,col.c1);
+      drawPulse(n2,n3,pBot, rmMode==='cancel'||rmMode==='poke'?col.c2:col.c1);
+      // Outgoing river leak pulse
+      if (rmMode==='open' || rmMode==='poke') {
+        const u = (rmT*0.22)%1, px = n3[0]+(rx-n3[0])*u;
+        ctx.fillStyle = rmMode==='open'?col.err:col.warn;
+        ctx.beginPath(); ctx.arc(px, cy, rmMode==='open'?9:6.5, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(n3[0]+(rx-n3[0])*((u+0.5)%1), cy, rmMode==='open'?8:5.5, 0, Math.PI*2); ctx.fill();
+      }
+      // Nodes
+      const nd = ([x,y], lbl, fill) => {
+        ctx.fillStyle=fill; ctx.strokeStyle=col.border; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.arc(x,y,15,0,Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle=col.fg; ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(lbl,x,y);
+      };
+      nd(n0,'Back',col.card);
+      nd(n1,'+',col.c1);
+      nd(n2, rmMode==='cancel'||rmMode==='poke'?'−':'+', rmMode==='cancel'||rmMode==='poke'?col.c2:col.c1);
+      nd(n3, rmMode==='cancel'?'0':(rmMode==='wall'?'Stop':'Exit'), rmMode==='cancel'?col.ok:col.card);
+      ctx.fillStyle=col.muted; ctx.font='12px sans-serif'; ctx.textAlign='left';
+      ctx.fillText('Chamber', w*0.18, 20);
+      ctx.fillText(rmMode==='wall'?'Closed Door':'Open River →', w*0.66, 20);
+      ctx.fillStyle = rmMode==='cancel'?col.ok:col.muted;
+      ctx.fillText(rmMode==='cancel'?'(+)+(−) = 0 at doorway!':'', n3[0]-46, cy+34);
+    }
+    document.getElementById('roomCaption').textContent = rmInfo.cancel.cap;
+
+    // --- PLAYGROUND C: 8-LIGHT RING FILTER ---
+    let ringState = [1,1,0,0,1,1,0,0], ringFlipped = false;
+    function countSurviving() {
+      const no3 = document.getElementById('rNoTriple').checked;
+      const even = document.getElementById('rEven').checked;
+      const pairs = document.getElementById('rPairs').checked;
+      const clash = document.getElementById('rClash').checked;
+      let good = [];
+      for (let m=0; m<256; m++) {
+        const b = Array.from({length:8}, (_,i)=>(m>>i)&1);
+        let ok = true;
+        if (no3) for (let i=0;i<8;i++) if (b[i]&&b[(i+1)%8]&&b[(i+2)%8]) ok=false;
+        if (even && b.reduce((a,x)=>a+x,0)!==4) ok=false;
+        if (pairs) for (let i=0;i<8;i++) if (b[i]!==b[(i+1)%8] && b[i]!==b[(i+7)%8]) ok=false;
+        if (clash) for (let i=0;i<8;i++) if (b[i]&&b[(i+1)%8]) ok=false;
+        if (ok) good.push(b);
+      }
+      return good;
+    }
+    function drawLightRing() {
+      const c = document.getElementById('lightRingCanvas'); if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = 150*dpr; c.height = 150*dpr;
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+      const col = tc();
+      const good = countSurviving();
+      const badge = document.getElementById('surviveBadge');
+      if (good.length === 0) {
+        badge.textContent = '0 patterns (clash!)'; badge.style.color = 'var(--error)';
+        document.getElementById('ringMsg').textContent = 'Too many clashing rules leave zero surviving patterns — nothing can exist!';
+      } else {
+        badge.textContent = `Surviving: ${good.length} / 256`; badge.style.color = good.length<=16?'var(--success)':'var(--foreground)';
+        if (!ringFlipped) ringState = good[0].slice();
+        if (!ringFlipped) document.getElementById('ringMsg').textContent = `Out of 256 possibilities, ${good.length} pattern${good.length===1?'':'s'} obey every checked rule.`;
+      }
+      ctx.clearRect(0,0,150,150);
+      ctx.strokeStyle=col.border; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(75,75,52,0,Math.PI*2); ctx.stroke();
+      for (let i=0;i<8;i++){
+        const a=-Math.PI/2 + i*Math.PI/4, x=75+52*Math.cos(a), y=75+52*Math.sin(a);
+        const on = good.length>0 && ringState[i]===1;
+        ctx.fillStyle = good.length===0 ? col.err+'44' : (on ? col.c3 : col.card);
+        ctx.strokeStyle = good.length===0 ? col.err : (on ? col.c3 : col.muted);
+        ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x,y,12,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      }
+      ctx.fillStyle=col.fg; ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(good.length===0?'EMPTY':(ringFlipped?'HEALING':'VALID'), 75, 75);
+    }
+    ['rNoTriple','rEven','rPairs','rClash'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{ringFlipped=false;drawLightRing();}));
+    document.getElementById('flipLightBtn').addEventListener('click',()=>{
+      const good = countSurviving(); if (!good.length) return;
+      if (!ringFlipped) {
+        ringState = good[0].slice(); ringState[0] = 1 - ringState[0]; ringFlipped = true;
+        document.getElementById('ringMsg').textContent = '1 light flipped! Under Majority Vote (self-healing), it snaps back to the pattern. Under strict Traffic Flow, the extra light cannot be erased — proving not all rules heal the same way!';
+        drawLightRing();
+        setTimeout(()=>{ if(ringFlipped){ ringState = good[0].slice(); ringFlipped=false; drawLightRing(); } }, 1800);
+      }
+    });
+
+    // --- CHAPTER 4: 4 NEXT QUESTIONS EXPLORER ---
+    const QUESTIONS = [
+      {
+        short: '1. Full 3D Lumps?',
+        tag: 'NEXT QUESTION 1 OF 4 · DIMENSION LEAP',
+        title: 'Can a simple rule hold a lump together in full 3D space?',
+        how: 'Repeat our 1D compass-arrow test on a full 3D cube grid using knotted 3D arrow twists (like smoke rings) or a steady internal spin to fight 3D collapse.',
+        yes: 'Major breakthrough! It shows stable, particle-like 3D objects can emerge purely from simple geometric restrictions — opening paths to both fundamental physics and 3D light/sound vortex traps.',
+        yesImpact: 'Next milestone: smash two 3D knots together in simulation and measure their bounce/binding.',
+        no: 'Still a valuable discovery! It proves simple static geometry alone cannot build 3D matter — nature must add extra twisting, gauge, or quantum rules to keep 3D objects from shrinking away.',
+        noImpact: 'Tells us immediately which rule ingredient is mathematically required.',
+        svg: `<svg viewBox="0 0 80 64" class="w-20 h-16"><ellipse cx="40" cy="32" rx="26" ry="15" fill="none" stroke="var(--chart-1)" stroke-width="4"/><ellipse cx="40" cy="32" rx="14" ry="8" fill="none" stroke="var(--chart-3)" stroke-width="3" stroke-dasharray="4 3"/></svg>`
+      },
+      {
+        short: '2. Long-Range Forces?',
+        tag: 'NEXT QUESTION 2 OF 4 · GRAVITY & ELECTRICITY',
+        title: 'Can neighbor-alignment rules create long-range forces across empty space?',
+        how: 'Instead of just locking arrow lengths, add a local rule forcing neighboring sites to agree on how they compare angles across a 3D grid — and measure how the force fades with distance.',
+        yes: 'Huge leap: long-range forces like electricity and magnetism could be understood as shared bookkeeping rules across space rather than extra "force stuff" glued onto particles.',
+        yesImpact: 'Directly connects Constraint-First Theory to real 3D force laws.',
+        no: 'Cleanly narrows the scope: constraint forces would be mainly short-range (like nuclear tails) or boundary-driven, while gravity and electricity would require separate carrier fields.',
+        noImpact: 'Prevents over-claiming and focuses effort where the theory shines strongest.',
+        svg: `<svg viewBox="0 0 80 64" class="w-20 h-16"><circle cx="20" cy="32" r="7" fill="var(--chart-1)"/><circle cx="60" cy="32" r="7" fill="var(--chart-3)"/><path d="M27 32 L53 32 M26 24 Q40 12 54 24 M26 40 Q40 52 54 40" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="3 2"/></svg>`
+      },
+      {
+        short: '3. New Lab Effect?',
+        tag: 'NEXT QUESTION 3 OF 4 · REAL-WORLD PROOF',
+        title: 'Can it predict a brand-new effect we can build or measure in a real lab?',
+        how: 'Translate our wide-open wave trap and compass-arrow rope into physical tabletop arrays (coupled pendulums, laser waveguides, or acoustic tubes) and look for predictions textbooks didn\'t already highlight.',
+        yes: 'Instant real-world payoff! Even before answering questions about the whole universe, it becomes a practical blueprint for ultra-stable light/sound traps and smart materials.',
+        yesImpact: 'Moves the theory from computer screen to physical experiment.',
+        no: 'Keeps us honest: if it only ever reproduces known textbook answers without simpler math or new effects, then it is a clever lens/translation — not a brand-new physical law.',
+        noImpact: 'Saves years chasing illusions while keeping the useful mental model.',
+        svg: `<svg viewBox="0 0 80 64" class="w-20 h-16"><rect x="18" y="14" width="44" height="36" rx="6" fill="none" stroke="var(--chart-2)" stroke-width="2.5"/><path d="M24 38 L34 24 L46 34 L56 20" fill="none" stroke="var(--chart-3)" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        short: '4. Quantum Jitter?',
+        tag: 'NEXT QUESTION 4 OF 4 · DEEPEST REALITY',
+        title: 'Does quantum fuzziness break the lumps — or make them identical?',
+        how: 'Add quantum uncertainty/jitter onto our constrained wave lattice and watch whether the heartbeat lumps dissolve into static OR lock into exact, repeatable energy steps.',
+        yes: 'Explains one of nature\'s biggest mysteries: why every particle of a type has the exact same discrete weight and size instead of random blurry sizes.',
+        yesImpact: 'Turns our classical prototype into a candidate quantum theory.',
+        no: 'Still clarifies the big picture: it places Constraint-First cleanly as a powerful "big-scale" emergent rule (like whirlpools, optics, and crystals), leaving quantum foundations underneath it.',
+        noImpact: 'Defines exactly which layer of reality this framework owns.',
+        svg: `<svg viewBox="0 0 80 64" class="w-20 h-16"><line x1="16" y1="48" x2="64" y2="48" stroke="var(--chart-1)" stroke-width="2.5"/><line x1="16" y1="32" x2="64" y2="32" stroke="var(--chart-2)" stroke-width="2.5"/><line x1="16" y1="16" x2="64" y2="16" stroke="var(--chart-3)" stroke-width="2.5"/><circle cx="40" cy="32" r="5" fill="var(--primary)"/></svg>`
+      }
+    ];
+    let curQ = 0;
+    function renderQ(idx) {
+      curQ = idx;
+      const q = QUESTIONS[idx];
+      document.querySelectorAll('.q-tab').forEach((b,i)=>{
+        const on = i === idx;
+        b.innerHTML = `<div class="font-semibold ${on?'text-[var(--primary)]':''}">${QUESTIONS[i].short}</div><div class="text-[var(--muted-foreground)] mt-0.5 truncate">${QUESTIONS[i].tag.split('·')[1].trim()}</div>`;
+        b.className = on
+          ? 'q-tab p-3 rounded-xl border border-[var(--primary)] bg-[var(--card)] text-left transition-colors'
+          : 'q-tab p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-left transition-colors';
+      });
+      document.getElementById('qSvg').innerHTML = q.svg;
+      document.getElementById('qTag').textContent = q.tag;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qHow').textContent = 'How to test it: ' + q.how;
+      document.getElementById('qYes').textContent = q.yes;
+      document.getElementById('qYesImpact').textContent = '→ ' + q.yesImpact;
+      document.getElementById('qNo').textContent = q.no;
+      document.getElementById('qNoImpact').textContent = '→ ' + q.noImpact;
+    }
+    document.querySelectorAll('.q-tab').forEach(b=>b.addEventListener('click',()=>renderQ(+b.dataset.q)));
+
+    // Boot & animation loop
+    window.addEventListener('themechange', ()=>{ drawCh1(); if(curCh==='2'){drawBigRope();drawRoom();drawLightRing();} });
+    window.addEventListener('resize', ()=>{ drawCh1(); if(curCh==='2'){drawBigRope();drawRoom();} });
+    rReset('beat');
+    renderQ(0);
+    setCh('1');
+
+    function tick() {
+      if (curCh === '1') drawCh1();
+      if (curCh === '2') {
+        if (rRun) { for (let k=0;k<4;k++) rStep(); rCalc(); drawBigRope(); }
+        drawRoom();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+  <div class="cft-floating-nav">
+    <a href="./index.html" title="Back to Visual Labs Hub">← All Labs</a>
+    <button id="cftThemeToggle" type="button" aria-label="Toggle Light/Dark Theme">Light Mode</button>
+  </div>
+  <script>
+    (function() {
+      const btn = document.getElementById("cftThemeToggle");
+      if (!btn) return;
+      const saved = localStorage.getItem("cft-theme");
+      if (saved === "light") document.documentElement.classList.add("light");
+      function sync() {
+        btn.textContent = document.documentElement.classList.contains("light") ? "Dark Mode" : "Light Mode";
+      }
+      sync();
+      btn.addEventListener("click", function() {
+        document.documentElement.classList.toggle("light");
+        localStorage.setItem("cft-theme", document.documentElement.classList.contains("light") ? "light" : "dark");
+        sync();
+        window.dispatchEvent(new Event("themechange"));
+      });
+    })();
+  </script>
+</body>
+</html>
