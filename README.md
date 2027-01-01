@@ -1,9 +1,10 @@
 # Constraint-First Theory of Objects, Locality, and Persistence
 
 ![Verify Stage I–V](https://github.com/Alexdere/constraint-first-theory/actions/workflows/verify.yml/badge.svg)
-![Version](https://img.shields.io/badge/version-v0.2-blue)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25868395.svg)](https://doi.org/10.5281/zenodo.25868395)
+![Version](https://img.shields.io/badge/version-v0.2.1-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B%20stdlib%20only-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-informational)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
 
 **Core question:** *Can enduring objects, locality, and interactions emerge purely from restrictions on possibilities — without adding "solid marbles" or primitive force laws?*
 

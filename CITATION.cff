@@ -12,8 +12,7 @@ url: "https://github.com/Alexdere/constraint-first-theory"
 license: "AGPL-3.0-or-later"
 version: "0.2.1"
 date-released: "2027-01-01"
-# After Zenodo mints a DOI, uncomment and fill:
-# doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.25868395"
 keywords:
   - constraint-first
   - solitons

@@ -7,19 +7,25 @@
     "license": "AGPL-3.0-or-later",
     "version": "0.2.1",
     "repository_url": "https://github.com/Alexdere/constraint-first-theory",
-    "doi": null
+    "doi": "10.5281/zenodo.25868395"
   },
   "git": {
     "remote_url": "https://github.com/Alexdere/constraint-first-theory.git",
     "branch": "main",
-    "parent_commit": "1f109a8527080ebd63d1895e45141e8b325c672d",
-    "milestone_tags": []
+    "parent_commit": "70f6ee386edabb0fb19e9e5575cd49d0f5e5c88e",
+    "milestone_tags": [
+      {
+        "tag": "v0.2.1",
+        "commit": "fcbcf1fb5e08eb0598c41f93cd142b9902b45cee",
+        "date": "2027-01-01T13:57:45Z"
+      }
+    ]
   },
   "summary": {
     "file_count": 35,
-    "total_bytes": 1844402
+    "total_bytes": 1847206
   },
-  "content_cve1_root": "5b498364012bd345b4cd0e03e6202b2adffb01b28d2da77cadb7360569ebd873",
+  "content_cve1_root": "2b7fa9cd0cf6a2923c1cdfee5b97ed2592bcb31ccd3d650fa29be75cfbbb9b37",
   "note": "content_cve1_root is a pure deterministic function of the sorted `files` inventory (excluding PROVENANCE_MANIFEST.json and detached timestamp proofs). Committing this manifest never invalidates the root.",
   "files": [
     {
@@ -44,8 +50,8 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1376,
-      "sha256": "eb36b0870fc420fd83e5806c218afd361e144d5877bd576b6d138b6e9dc70884"
+      "bytes": 1327,
+      "sha256": "8d04baf00a912f2fbac2c044f85270eed2e5c584c70f38453b757f27c258734c"
     },
     {
       "path": "COMMERCIAL_LICENSE.md",
@@ -54,8 +60,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 2605,
-      "sha256": "c6c46189c16a3a478abe3119fae5b2813af4e21222f739f1535e70fab76feae6"
+      "bytes": 3721,
+      "sha256": "f7c7be2ac837093a30e0632da3e233dff6fa583c5593eabd52ea7bd92e8c0b2d"
     },
     {
       "path": "LICENSE",
@@ -69,8 +75,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7472,
-      "sha256": "f58b187f0bcc6d7a8620afaf8c602f51fc0cb5947ea871ac306aa163266cce51"
+      "bytes": 7603,
+      "sha256": "9df5d0d27f9769bd3720046a361b1b947b9b01836ac0c9af50fee47d6bd89316"
     },
     {
       "path": "docs/README.md",
@@ -164,8 +170,8 @@
     },
     {
       "path": "tools/provenance_kit/stamp_repo.mjs",
-      "bytes": 20100,
-      "sha256": "4806358070732d7ce7cf093725b399e9b73678590311fce52ec70714d3f2e1a6"
+      "bytes": 21706,
+      "sha256": "712bfb5f1e1e68af628c00cc0e58354d191c0ed9e5401c956625e9cec72c158b"
     },
     {
       "path": "web/README.md",
