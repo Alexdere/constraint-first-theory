@@ -1,13 +1,19 @@
 cff-version: 1.2.0
 title: "A Constraint-First Theory of Objects, Locality, and Persistence (v0.2)"
-message: "If you use this framework, simulation suite, or interactive visual labs in your research, please cite it using this metadata."
+message: "If you use this framework, simulation suite, or interactive visual labs in your research, please cite it using the metadata below."
 type: software
+# Entity-style author validates cleanly on GitHub CFF 1.2.0.
 authors:
-  - alias: Alexdere
-version: 0.2.0
-date-released: 2026-12-27
-license: MIT
+  - name: "Alexdere"
+    alias: "Alexdere"
+    website: "https://github.com/Alexdere"
 repository-code: "https://github.com/Alexdere/constraint-first-theory"
+url: "https://github.com/Alexdere/constraint-first-theory"
+license: "AGPL-3.0-or-later"
+version: "0.2.1"
+date-released: "2027-01-01"
+# After Zenodo mints a DOI, uncomment and fill:
+# doi: "10.5281/zenodo.XXXXXXX"
 keywords:
   - constraint-first
   - solitons
@@ -17,9 +23,12 @@ keywords:
   - casimir-effect
   - cellular-automata
   - emergent-interactions
+  - provenance
+  - cve1
 abstract: >-
   Working formalization v0.2 of a Constraint-First Theory of Objects, Locality,
   and Persistence. Includes restored structural sections (§1, §8, §15, §18),
-  Propositions 13.2–13.4, a reproducible zero-dependency Python 3.12 simulation
-  suite covering Stages I–V (26/26 assertions verified), and standalone
-  interactive HTML visual labs.
+  Propositions 13.2-13.4, a reproducible zero-dependency Python 3.12 simulation
+  suite covering Stages I-V (26/26 assertions verified), and standalone
+  interactive HTML visual labs. Dual-licensed under GNU AGPL-3.0-or-later with
+  a separate commercial license option and deterministic CVE/1 provenance.
